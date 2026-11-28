@@ -1,5 +1,14 @@
 [
   {
+    "id": "21157103749",
+    "name": "Morning Ride",
+    "type": "Ride",
+    "startTime": "2026-11-28T10:20:59Z",
+    "duration": 6109,
+    "distance": 0,
+    "elevationGain": 0
+  },
+  {
     "id": "21145444486",
     "name": "Morning Swim",
     "type": "Swim",
@@ -1789,14 +1798,5 @@
     "duration": 423,
     "distance": 1843.5,
     "elevationGain": 3
-  },
-  {
-    "id": "19262908921",
-    "name": "Evening Pilates",
-    "type": "Workout",
-    "startTime": "2026-07-10T18:19:15Z",
-    "duration": 3795,
-    "distance": 0,
-    "elevationGain": 0
   }
 ]
