@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="IRONMAN 70.3 Victoria prep — Jan 1 to May 30, 2027." />
+    <meta name="theme-color" content="#121212" />
+    <title>70.3 Victoria Prep</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <header class="masthead">
+      <div class="masthead__top">
+        <a class="brand" href="#calendar">
+          <span class="brand__mark">70.3</span>
+          <span class="brand__text">Victoria Prep<small>Jan 1 → May 30, 2027</small></span>
+        </a>
+        <div class="countdown" id="countdown"></div>
+      </div>
+      <div class="archive-banner" id="archive-banner" hidden>
+        ARCHIVED · read-only record of the Victoria 70.3 build
+      </div>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#calendar" data-tab="calendar">Calendar</a>
+        <a href="#info" data-tab="info">Info</a>
+        <a href="#gear" data-tab="gear">Gear list</a>
+      </nav>
+      <div class="hazard" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="tab-panel" id="tab-calendar" data-panel="calendar">
+        <section class="panel progress" id="progress" aria-label="Prep progress"></section>
+        <section class="panel inbox" id="inbox" aria-label="Strava inbox"></section>
+        <div class="cal-toolbar">
+          <button type="button" class="btn btn--ghost" id="jump-today">Jump to today</button>
+          <button type="button" class="btn" id="add-workout">+ Add workout</button>
+          <span class="sync-pill" id="sync-pill">local</span>
+        </div>
+        <div class="calendar" id="calendar"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-info" data-panel="info" hidden></section>
+
+      <section class="tab-panel" id="tab-gear" data-panel="gear" hidden></section>
+    </main>
+
+    <dialog class="sheet" id="sheet">
+      <form method="dialog" class="sheet__close"><button aria-label="Close">✕</button></form>
+      <div class="sheet__body" id="sheet-body"></div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

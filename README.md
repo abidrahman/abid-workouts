@@ -89,6 +89,7 @@ npm run preview    # preview production build locally
 │   ├── fetch-strava.mjs   # Strava API fetch script (run by GitHub Actions)
 │   ├── export-plan.mjs    # plan.js → plan-export.json (self-validating)
 │   └── build-plan-xlsx.py # plan-export.json → the .xlsx tracker
+├── victoria-prep/         # 70.3 Victoria 2027 prep site (see below)
 ├── plan.js                # the training block: phases, weekly sessions, swim/run/strength data
 ├── app.js                 # main app logic
 ├── app-api.js             # Firebase/Firestore sync layer
@@ -165,3 +166,48 @@ To start a new block, rewrite `planWeeks` and update `calendarStartDate` /
   rescheduleLocked: true,             // optional — pins a race to its date
 }
 ```
+
+## Victoria 70.3 prep (`/victoria-prep/`)
+
+A separate app for the Jan 1 – May 30, 2027 block, hosted at
+`https://abidrahman.github.io/abid-workouts/victoria-prep/`. The fall site at
+`/` is untouched.
+
+- **Tabs:** Calendar (drag/move workouts, weekly stats per week, Strava inbox,
+  progress bars with a Workouts / Volume / Hours toggle), Info (race facts,
+  guardrails, every workout type) and Gear list (checkable, with custom items).
+- **Hours assumptions:** Strava moving time when linked; otherwise planned time,
+  or 2,500 yd swim, 6 mi run and 16 mi ride = 1 h when only distance is known.
+- **Unplanned workouts:** `+ Add workout`, the `+` on any day, or `+ Unplanned` on
+  a Strava inbox item. Big extras (ski, hike, ≥ 90 min) offer to move or skip the
+  rest of that day's plan.
+- **Storage:** `localStorage` key `vic27:state`, synced to Firestore doc
+  `users/abid-primary/blocks/victoria-2027`.
+
+| File | Purpose |
+|---|---|
+| `victoria-prep/plan-source.md` | The plan, as editable markdown tables — edit this |
+| `scripts/build-victoria-plan.mjs` | `plan-source.md` → `victoria-prep/plan-data.js` (`npm run victoria:plan`; `npm run build` also runs it) |
+| `victoria-prep/config.js` | Dates, Firestore block id, `status` (archive flag) |
+| `victoria-prep/content.js` | Info tab and gear list content |
+| `victoria-prep/app.js`, `styles.css`, `index.html` | The app |
+
+**Testing:** `?debug=1` keeps state in a separate local key with no cloud reads
+or writes, and exposes `window.vicDebug` (`addActivities`, `setToday`, `reset`).
+Add `&today=YYYY-MM-DD` to fake the date.
+
+**Archiving:** after the race set `status: 'archived'` in `config.js` (or append
+`?archive=1`). The site becomes read-only and shows every week. Linked Strava
+details are snapshotted into the saved state, so the archive survives the
+activity feed rolling over.
+
+**Making it the main site (after Jan 1):** in `scripts/build.mjs`, emit the
+Victoria build into `dist/` instead of `dist/victoria-prep/` (or add a redirect
+from `/` to `/victoria-prep/`). Keep the `/victoria-prep/` path working so the
+archive URL never changes.
+
+**Strava fields:** `fetch-strava.mjs` now also saves sport type, elapsed time,
+HR, power, speed, cadence, kudos and comment counts. Up to 15 detail calls per
+run add the description, calories and device, but only for activities whose
+visibility is *Everyone*. Descriptions of private activities are never written
+to this public repo, and comment text isn't fetched (count only).

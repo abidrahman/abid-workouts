@@ -1,0 +1,1048 @@
+import api from '../app-api.js';
+import { planData } from './plan-data.js';
+import { blockConfig } from './config.js';
+import { RACE, ZONES, KEY_DATES, GUARDRAILS, STRENGTH, WORKOUT_TYPES, GEAR } from './content.js';
+
+// ── Setup ────────────────────────────────────────────────────────────────────
+
+const params = new URLSearchParams(location.search);
+const DEBUG = params.get('debug') === '1';
+const READ_ONLY = blockConfig.status === 'archived' || params.get('archive') === '1';
+const CLOUD = !DEBUG;
+const STORAGE_KEY = DEBUG ? `vic27:debug-state` : `vic27:state`;
+
+const SWIM_YD_PER_HOUR = 2500;
+const RUN_MI_PER_HOUR = 6;
+const BIKE_MPH = 16;
+const M_PER_YD = 0.9144;
+const M_PER_MI = 1609.344;
+
+const CAT_LABEL = { swim: 'Swim', bike: 'Bike', run: 'Run', strength: 'Strength', other: 'Other', ski: 'Ski', hike: 'Hike', rest: 'Rest', travel: 'Travel', race: 'Race' };
+const ADD_CATS = ['swim', 'bike', 'run', 'strength', 'ski', 'hike', 'other'];
+const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
+const fmt1 = (n) => (Math.round(n * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 });
+
+// ── Dates ────────────────────────────────────────────────────────────────────
+
+const pad = (n) => String(n).padStart(2, '0');
+const keyToDate = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const dateToKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const addDays = (k, n) => { const d = keyToDate(k); d.setDate(d.getDate() + n); return dateToKey(d); };
+const diffDays = (a, b) => Math.round((keyToDate(b) - keyToDate(a)) / 86400000);
+const dowIndex = (k) => (keyToDate(k).getDay() + 6) % 7;
+const mondayOf = (k) => addDays(k, -dowIndex(k));
+const fmtDay = (k) => { const d = keyToDate(k); return `${DOW[dowIndex(k)]} ${MON[d.getMonth()]} ${d.getDate()}`; };
+const fmtDur = (min) => { const m = Math.round(min); return m >= 60 ? `${Math.floor(m / 60)}:${pad(m % 60)}` : `${m} min`; };
+const clampKey = (k) => (k < blockConfig.startKey ? blockConfig.startKey : k > blockConfig.raceKey ? blockConfig.raceKey : k);
+
+let todayKey = (DEBUG && params.get('today')) || dateToKey(new Date());
+
+// ── State ────────────────────────────────────────────────────────────────────
+
+function emptyState() {
+  return { updatedAt: 0, sessions: {}, extras: {}, activities: {}, gear: {}, customGear: [], ui: { progressMode: 'count' } };
+}
+function normalizeState(s) {
+  const base = emptyState();
+  if (!s || typeof s !== 'object') return base;
+  return {
+    ...base, ...s,
+    sessions: s.sessions || {}, extras: s.extras || {}, activities: s.activities || {},
+    gear: s.gear || {}, customGear: Array.isArray(s.customGear) ? s.customGear : [],
+    ui: { ...base.ui, ...(s.ui || {}) },
+  };
+}
+function readLocal() {
+  try { return normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')); } catch { return emptyState(); }
+}
+
+let state = readLocal();
+let liveActivities = new Map();
+let activitiesLoaded = false;
+
+function commit({ render = true } = {}) {
+  if (READ_ONLY) return;
+  state.updatedAt = Date.now();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  scheduleCloudSave();
+  if (render) renderAll();
+}
+
+// ── Cloud sync (last writer wins on updatedAt) ───────────────────────────────
+
+let cloudTimer = null;
+function setSync(text) { const pill = $('#sync-pill'); if (pill) { pill.textContent = text; pill.dataset.state = text; } }
+
+function scheduleCloudSave() {
+  if (!CLOUD || READ_ONLY) return;
+  setSync('saving…');
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(async () => {
+    const r = await api.saveBlockState(blockConfig.id, state);
+    setSync(r.success ? 'synced' : 'offline');
+  }, 1200);
+}
+
+async function pullCloud() {
+  if (!CLOUD) { setSync(DEBUG ? 'debug · local only' : 'local'); return; }
+  const r = await api.loadBlockState(blockConfig.id);
+  if (!r.ok) { setSync('offline'); return; }
+  const cloudAt = r.state?.updatedAt || 0;
+  if (r.state && cloudAt > state.updatedAt) {
+    state = normalizeState(r.state);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    renderAll();
+  } else if (state.updatedAt > cloudAt && !READ_ONLY) {
+    scheduleCloudSave();
+    return;
+  }
+  setSync('synced');
+}
+
+// ── Strava activities ────────────────────────────────────────────────────────
+
+function activityCategory(a) {
+  const t = String(a.sportType || a.type || '').toLowerCase();
+  if (t.includes('swim')) return 'swim';
+  if (/ski|snowboard/.test(t)) return 'ski';
+  if (/ride|cycl|bike|velomobile|handcycle/.test(t)) return 'bike';
+  if (/run/.test(t)) return 'run';
+  if (/hike|walk/.test(t)) return 'hike';
+  if (/weight|workout|crossfit|yoga|pilates|hiit|training/.test(t)) return 'strength';
+  return 'other';
+}
+
+function normalizeActivity(a) {
+  const startTime = String(a.startTime || a.start_date_local || '');
+  return {
+    id: String(a.id),
+    name: a.name || 'Activity',
+    type: a.sportType || a.type || 'Workout',
+    category: activityCategory(a),
+    startTime,
+    dateKey: startTime.slice(0, 10),
+    duration: Number(a.duration) || 0,
+    elapsed: Number(a.elapsed) || null,
+    distance: Number(a.distance) || 0,
+    elevationGain: Number(a.elevationGain) || 0,
+    avgHr: a.avgHr ?? null, maxHr: a.maxHr ?? null,
+    avgWatts: a.avgWatts ?? null, weightedWatts: a.weightedWatts ?? null,
+    avgSpeed: a.avgSpeed ?? null, cadence: a.cadence ?? null,
+    calories: a.calories ?? null, kudos: a.kudosCount ?? null, comments: a.commentCount ?? null,
+    trainer: !!a.trainer, deviceName: a.deviceName || '', description: a.description || '',
+  };
+}
+
+async function loadActivities() {
+  try {
+    const res = await fetch(`${blockConfig.activitiesUrl}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    const raw = await res.json();
+    const list = Array.isArray(raw) ? raw : raw.activities || [];
+    for (const a of list) {
+      const act = normalizeActivity(a);
+      if (act.dateKey >= blockConfig.startKey && act.dateKey <= blockConfig.endKey) liveActivities.set(act.id, act);
+    }
+  } catch (e) {
+    console.warn('[victoria] activities fetch failed', e);
+  }
+  activitiesLoaded = true;
+}
+
+const getActivity = (aid) => liveActivities.get(aid) || state.activities[aid]?.snapshot || null;
+
+/** Keep linked snapshots fresh (e.g. a description added later on Strava). */
+function refreshSnapshots() {
+  let changed = false;
+  for (const [aid, entry] of Object.entries(state.activities)) {
+    const live = liveActivities.get(aid);
+    if (!live || !entry.snapshot) continue;
+    if (JSON.stringify(live) !== JSON.stringify(entry.snapshot)) { entry.snapshot = live; changed = true; }
+  }
+  return changed;
+}
+
+// ── Sessions model ───────────────────────────────────────────────────────────
+
+function partsForExtra(x) {
+  const minutes = Number(x.minutes) || 0;
+  if (x.cat === 'swim') return [{ cat: 'swim', yards: Number(x.yards) || 0, minutes }];
+  if (x.cat === 'bike' || x.cat === 'run') return [{ cat: x.cat, miles: Number(x.miles) || 0, minutes }];
+  if (x.cat === 'strength') return [{ cat: 'strength', minutes }];
+  return [{ cat: 'other', minutes }];
+}
+
+let model = null;
+function buildModel() {
+  const links = {};
+  for (const [aid, e] of Object.entries(state.activities)) {
+    if (e.status === 'linked' && e.sessionId) (links[e.sessionId] ||= []).push(aid);
+  }
+  const planned = planData.sessions.map((s, order) => {
+    const st = state.sessions[s.id] || {};
+    const dateKey = st.dateKey || s.dateKey;
+    const linked = links[s.id] || [];
+    const status = st.status === 'skipped' ? 'skipped' : st.status === 'done' || linked.length ? 'done' : null;
+    return { ...s, order, origKey: s.dateKey, dateKey, moved: dateKey !== s.dateKey, status, note: st.note || '', linked };
+  });
+  const extras = Object.entries(state.extras).map(([id, x], i) => ({
+    id, extra: true, order: 10000 + i, dateKey: x.dateKey, origKey: x.dateKey, category: x.cat, title: x.title || CAT_LABEL[x.cat],
+    label: x.title || CAT_LABEL[x.cat], details: '', note: x.note || '', parts: partsForExtra(x), flags: {}, status: 'done',
+    linked: x.activityId ? [x.activityId] : [], activityId: x.activityId || null,
+  }));
+  const all = [...planned, ...extras];
+  const byDay = {};
+  for (const s of all) (byDay[s.dateKey] ||= []).push(s);
+  Object.values(byDay).forEach((list) => list.sort((a, b) => a.order - b.order));
+  model = { planned, extras, all, byDay, byId: Object.fromEntries(all.map((s) => [s.id, s])) };
+  return model;
+}
+
+const isTrainable = (s) => s.parts.length > 0 || s.category === 'ski';
+const isMissed = (s) => !s.extra && isTrainable(s) && !s.status && s.dateKey < todayKey;
+
+function activityPart(act, plannedParts) {
+  const minutes = act.duration / 60;
+  const plannedOf = (cat) => plannedParts.find((p) => p.cat === cat);
+  switch (act.category) {
+    case 'swim': return { cat: 'swim', yards: act.distance ? act.distance / M_PER_YD : plannedOf('swim')?.yards || 0, minutes };
+    case 'bike': return { cat: 'bike', miles: act.distance ? act.distance / M_PER_MI : plannedOf('bike')?.miles || (minutes / 60) * BIKE_MPH, minutes };
+    case 'run': return { cat: 'run', miles: act.distance ? act.distance / M_PER_MI : plannedOf('run')?.miles || (minutes / 60) * RUN_MI_PER_HOUR, minutes };
+    case 'strength': return { cat: 'strength', minutes };
+    default: return { cat: 'other', minutes };
+  }
+}
+
+/** Parts actually completed for a session (Strava data wins over the plan). */
+function actualParts(s) {
+  if (s.status !== 'done') return [];
+  const acts = s.linked.map(getActivity).filter(Boolean);
+  if (acts.length) return acts.map((a) => activityPart(a, s.parts));
+  if (s.category === 'ski' && !s.parts.length) return [{ cat: 'other', minutes: 0 }];
+  return s.parts;
+}
+
+// ── Matching ─────────────────────────────────────────────────────────────────
+
+function sessionCats(s) { return s.category === 'ski' ? ['ski'] : s.parts.map((p) => p.cat); }
+
+function scoreMatch(act, s) {
+  if (s.extra || !isTrainable(s) || s.status === 'skipped') return 0;
+  const dd = Math.abs(diffDays(act.dateKey, s.dateKey));
+  if (dd > 3) return 0;
+  const catHit = sessionCats(s).includes(act.category);
+  let score = catHit ? 60 : 0;
+  score += [30, 15, 6, 0][dd];
+  const planMin = s.parts.filter((p) => p.cat === act.category).reduce((a, p) => a + (p.minutes || 0), 0);
+  if (catHit && planMin && act.duration) {
+    const diff = Math.abs(act.duration / 60 - planMin);
+    score += diff <= 10 ? 12 : diff <= 25 ? 6 : 0;
+  }
+  if (s.linked.length && s.category !== 'race') score -= 40;
+  return Math.max(score, 1);
+}
+
+function rankCandidates(act) {
+  return model.planned
+    .map((s) => ({ s, score: scoreMatch(act, s) }))
+    .filter((c) => c.score > 0)
+    .sort((a, b) => b.score - a.score || Math.abs(diffDays(act.dateKey, a.s.dateKey)) - Math.abs(diffDays(act.dateKey, b.s.dateKey)));
+}
+
+function autoMatch() {
+  if (READ_ONLY) return false;
+  let changed = false;
+  const fresh = [...liveActivities.values()].filter((a) => !state.activities[a.id]).sort((a, b) => a.startTime.localeCompare(b.startTime));
+  for (const act of fresh) {
+    buildModel();
+    const best = rankCandidates(act)[0];
+    if (best && best.score >= 90 && sessionCats(best.s).includes(act.category)) {
+      linkActivity(act.id, best.s.id, { auto: true, silent: true });
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+function linkActivity(aid, sid, { auto = false } = {}) {
+  const act = getActivity(aid);
+  state.activities[aid] = { status: 'linked', sessionId: sid, auto, snapshot: act };
+  const st = state.sessions[sid];
+  if (st?.status === 'skipped') delete st.status;
+}
+
+function unlinkActivity(aid) {
+  const entry = state.activities[aid];
+  if (entry?.status === 'extra' && entry.extraId) delete state.extras[entry.extraId];
+  state.activities[aid] = { status: 'manual', snapshot: entry?.snapshot || getActivity(aid) };
+}
+
+function inboxActivities() {
+  return [...liveActivities.values()]
+    .filter((a) => !state.activities[a.id] || state.activities[a.id].status === 'manual')
+    .sort((a, b) => b.startTime.localeCompare(a.startTime));
+}
+
+// ── Mutations ────────────────────────────────────────────────────────────────
+
+function sessionState(id) { return (state.sessions[id] ||= {}); }
+
+function moveSession(id, toKey) {
+  const s = model.byId[id];
+  if (!s || s.flags?.locked || READ_ONLY) return;
+  const key = clampKey(toKey);
+  if (key === s.dateKey) return;
+  const from = s.dateKey;
+  if (s.extra) state.extras[id].dateKey = key;
+  else {
+    const st = sessionState(id);
+    if (key === s.origKey) delete st.dateKey; else st.dateKey = key;
+  }
+  commit();
+  toast(`Moved ${s.label} → ${fmtDay(key)}`, { label: 'Undo', run: () => moveSession(id, from) });
+}
+
+function setStatus(id, status) {
+  const st = sessionState(id);
+  if (status) st.status = status; else delete st.status;
+  if (!status) {
+    for (const [aid, e] of Object.entries(state.activities)) if (e.sessionId === id && e.status === 'linked') unlinkActivity(aid);
+  }
+  commit();
+}
+
+function suggestMoveDay(s, fromKey) {
+  for (let n = 1; n <= 6; n++) {
+    const k = addDays(fromKey, n);
+    if (k >= blockConfig.raceKey) break;
+    if (k < todayKey) continue;
+    const day = model.byDay[k] || [];
+    if (day.some((o) => o.id !== s.id && o.category === s.category && o.status !== 'skipped')) continue;
+    if (day.some((o) => o.category === 'ski' || o.category === 'travel')) continue;
+    return k;
+  }
+  return null;
+}
+
+// ── Totals ───────────────────────────────────────────────────────────────────
+
+const PROGRESS_CATS = ['swim', 'bike', 'run', 'strength', 'other'];
+
+function emptyTotals() {
+  const t = {};
+  for (const c of PROGRESS_CATS) t[c] = { count: 0, volume: 0, hours: 0 };
+  return t;
+}
+function addParts(totals, parts) {
+  const seen = new Set();
+  for (const p of parts) {
+    const t = totals[p.cat];
+    if (!t) continue;
+    if (!seen.has(p.cat)) { t.count += 1; seen.add(p.cat); }
+    t.volume += p.cat === 'swim' ? p.yards || 0 : p.cat === 'bike' || p.cat === 'run' ? p.miles || 0 : p.cat === 'strength' ? 1 : (p.minutes || 0) / 60;
+    t.hours += (p.minutes || 0) / 60;
+  }
+}
+function computeTotals(filter = () => true) {
+  const planned = emptyTotals(), plannedToDate = emptyTotals(), done = emptyTotals();
+  for (const s of model.all) {
+    if (!filter(s)) continue;
+    if (!s.extra && s.status !== 'skipped') {
+      addParts(planned, s.parts);
+      if (s.dateKey <= todayKey) addParts(plannedToDate, s.parts);
+    }
+    addParts(done, actualParts(s));
+  }
+  return { planned, plannedToDate, done };
+}
+
+const VOLUME_UNIT = { swim: 'yd', bike: 'mi', run: 'mi', strength: 'sessions', other: 'h' };
+function fmtMetric(cat, mode, v) {
+  if (mode === 'count') return fmtInt(v);
+  if (mode === 'hours') return fmt1(v);
+  return cat === 'swim' ? fmtInt(v) : cat === 'strength' ? fmtInt(v) : fmt1(v);
+}
+const unitFor = (cat, mode) => (mode === 'count' ? 'sessions' : mode === 'hours' ? 'h' : VOLUME_UNIT[cat]);
+
+// ── Render: header + progress ────────────────────────────────────────────────
+
+function currentWeek() {
+  return planData.weeks.find((w) => todayKey >= w.startKey && todayKey <= w.endKey) || null;
+}
+
+function renderHeader() {
+  const days = diffDays(todayKey, blockConfig.raceKey);
+  const wk = currentWeek();
+  let text;
+  if (days < 0) text = `<b>Race done</b><span>${fmtDay(blockConfig.raceKey)}, 2027</span>`;
+  else if (days === 0) text = `<b>RACE DAY</b><span>Go get it</span>`;
+  else text = `<b>${days}</b><span>days to race${wk ? ` · Wk ${wk.n} ${esc(wk.phase)}` : todayKey < blockConfig.startKey ? ' · starts Jan 1' : ''}</span>`;
+  $('#countdown').innerHTML = text;
+  $('#archive-banner').hidden = !READ_ONLY;
+  document.body.classList.toggle('is-archived', READ_ONLY);
+}
+
+function renderProgress() {
+  const mode = state.ui.progressMode || 'count';
+  const { planned, plannedToDate, done } = computeTotals();
+  const rows = PROGRESS_CATS.map((cat) => {
+    const goal = planned[cat][mode];
+    const got = done[cat][mode];
+    const due = plannedToDate[cat][mode];
+    if (cat === 'other') {
+      if (!got) return '';
+      return `<div class="prog prog--other"><span class="prog__label">Other</span><div class="prog__bar"><i style="width:100%"></i></div>
+        <span class="prog__num"><b>${fmtMetric(cat, mode, got)}</b> ${mode === 'count' && got === 1 ? 'session' : unitFor(cat, mode)} · ski / hikes / extras</span></div>`;
+    }
+    const pct = goal ? Math.min(100, (got / goal) * 100) : 0;
+    const duePct = goal ? Math.min(100, (due / goal) * 100) : 0;
+    return `<div class="prog prog--${cat}">
+      <span class="prog__label">${CAT_LABEL[cat]}</span>
+      <div class="prog__bar" title="Due by today: ${fmtMetric(cat, mode, due)}"><i style="width:${pct}%"></i>${duePct > 0 && duePct < 100 ? `<s style="left:${duePct}%"></s>` : ''}</div>
+      <span class="prog__num"><b>${fmtMetric(cat, mode, got)}</b> / ${fmtMetric(cat, mode, goal)} ${unitFor(cat, mode)}</span>
+    </div>`;
+  }).join('');
+  const modes = [['count', 'Workouts'], ['volume', 'Volume'], ['hours', 'Hours']];
+  $('#progress').innerHTML = `
+    <div class="panel__head">
+      <h2>Prep progress</h2>
+      <div class="seg" role="group" aria-label="Progress units">
+        ${modes.map(([m, l]) => `<button type="button" data-progress-mode="${m}" class="${m === mode ? 'is-on' : ''}">${l}</button>`).join('')}
+      </div>
+    </div>
+    <div class="prog-list">${rows}</div>
+    <p class="fine">Tick = where you should be by today. ${mode === 'hours' ? `Hours use Strava moving time when linked, else ${fmtInt(SWIM_YD_PER_HOUR)} yd swim / ${RUN_MI_PER_HOUR} mi run / planned bike time per hour.` : mode === 'volume' ? 'Indoor rides without distance count at 16 mph.' : 'Race day counts once in each discipline.'}</p>`;
+}
+
+// ── Render: inbox ────────────────────────────────────────────────────────────
+
+function actSummary(a) {
+  const bits = [];
+  if (a.distance) bits.push(a.category === 'swim' ? `${fmtInt(a.distance / M_PER_YD)} yd` : `${fmt1(a.distance / M_PER_MI)} mi`);
+  if (a.duration) bits.push(fmtDur(a.duration / 60));
+  if (a.avgHr) bits.push(`${Math.round(a.avgHr)} bpm`);
+  return bits.join(' · ');
+}
+const shortSession = (s) => `${fmtDay(s.dateKey)} · ${s.label}`;
+
+function renderInbox() {
+  const el = $('#inbox');
+  const items = inboxActivities();
+  const ignored = Object.entries(state.activities).filter(([, e]) => e.status === 'ignored');
+  if (!activitiesLoaded) { el.innerHTML = `<div class="panel__head"><h2>Strava inbox</h2></div><p class="fine">Loading activities…</p>`; return; }
+  if (!items.length) {
+    const before = todayKey < blockConfig.startKey;
+    el.innerHTML = `<div class="panel__head"><h2>Strava inbox</h2><span class="tag tag--ok">All matched</span></div>
+      <p class="fine">${before ? 'Activities from Jan 1 show up here (Strava syncs hourly). Matches are automatic when the sport, day and duration line up.' : 'Everything from Strava is matched. New activities sync hourly.'}
+      ${ignored.length ? `<button type="button" class="linkish" data-action="unignore-all">Restore ${ignored.length} ignored</button>` : ''}</p>`;
+    return;
+  }
+  el.innerHTML = `<div class="panel__head"><h2>Strava inbox</h2><span class="tag tag--warn">${items.length} to sort</span></div>
+    <ul class="inbox-list">${items.map((a) => {
+      const cands = rankCandidates(a);
+      const best = cands[0] && cands[0].score >= 60 ? cands[0].s : null;
+      const others = cands.filter((c) => c.s !== best).slice(0, 12);
+      return `<li class="inbox-item cat-${a.category}">
+        <div class="inbox-item__info">
+          <span class="badge badge--${a.category}">${CAT_LABEL[a.category]}</span>
+          <b>${esc(a.name)}</b>
+          <span class="muted">${fmtDay(a.dateKey)} · ${actSummary(a)}</span>
+        </div>
+        <div class="inbox-item__actions" ${READ_ONLY ? 'hidden' : ''}>
+          ${best ? `<button type="button" class="btn btn--go" data-action="link" data-aid="${a.id}" data-sid="${best.id}">✓ That’s ${esc(shortSession(best))}</button>` : ''}
+          ${others.length ? `<select data-action="link-select" data-aid="${a.id}" aria-label="Match to another workout">
+            <option value="">${best ? 'Something else…' : 'Match to planned…'}</option>
+            ${others.map((c) => `<option value="${c.s.id}">${esc(shortSession(c.s))}</option>`).join('')}
+          </select>` : ''}
+          <button type="button" class="btn" data-action="add-from-activity" data-aid="${a.id}">+ Unplanned</button>
+          <button type="button" class="btn btn--ghost" data-action="ignore" data-aid="${a.id}">Ignore</button>
+        </div>
+      </li>`;
+    }).join('')}</ul>`;
+}
+
+// ── Render: calendar ─────────────────────────────────────────────────────────
+
+function chipMeta(s) {
+  const parts = s.status === 'done' && s.linked.length ? actualParts(s) : s.parts;
+  if (s.category === 'race') return '70.3';
+  const p = parts[0];
+  if (!p) return '';
+  if (p.cat === 'swim') return `${fmtInt(p.yards)} yd`;
+  if (p.cat === 'run') return `${fmt1(p.miles)} mi`;
+  if (p.cat === 'bike') return fmtDur(p.minutes);
+  if (p.minutes) return fmtDur(p.minutes);
+  return '';
+}
+
+function chip(s) {
+  const cat = s.category;
+  const cls = ['chip', `chip--${cat}`];
+  if (s.status === 'done') cls.push('is-done');
+  if (s.status === 'skipped') cls.push('is-skipped');
+  if (isMissed(s)) cls.push('is-missed');
+  if (s.flags?.optional) cls.push('is-optional');
+  if (s.extra) cls.push('is-extra');
+  if (s.moved) cls.push('is-moved');
+  const icon = s.status === 'done' ? '✓' : s.status === 'skipped' ? '⤼' : isMissed(s) ? '!' : '';
+  const draggable = !READ_ONLY && !s.flags?.locked;
+  return `<button type="button" class="${cls.join(' ')}" data-sid="${esc(s.id)}" ${draggable ? 'draggable="true"' : ''}>
+    <span class="chip__label">${icon ? `<i>${icon}</i>` : ''}${esc(s.label)}</span>
+    <span class="chip__meta">${chipMeta(s)}${s.linked.length ? ' <em>STRAVA</em>' : ''}${s.extra ? ' <em>UNPLANNED</em>' : ''}${s.moved ? ' <em>MOVED</em>' : ''}${s.note ? ' <em>NOTE</em>' : ''}</span>
+  </button>`;
+}
+
+function weekStats(mon) {
+  const sun = addDays(mon, 6);
+  const inWeek = (s) => s.dateKey >= mon && s.dateKey <= sun;
+  const { planned, done } = computeTotals(inWeek);
+  const week = planData.weeks.find((w) => w.endKey >= mon && w.startKey <= sun);
+  const extras = model.extras.filter(inWeek);
+  const row = (cat, label, f) => `<li class="st st--${cat}"><span>${label}</span><b>${f(done[cat])}</b><small>/ ${f(planned[cat])}</small></li>`;
+  return `<aside class="wstats">
+    <div class="wstats__head"><b>WK ${week?.n ?? '–'}</b><span>${esc(week?.phase || '')}</span></div>
+    <ul>
+      ${row('swim', 'Swim yd', (t) => fmtInt(t.volume))}
+      ${row('bike', 'Bike h', (t) => fmt1(t.hours))}
+      ${row('run', 'Run mi', (t) => fmt1(t.volume))}
+      ${row('strength', 'Lift', (t) => fmtInt(t.count))}
+    </ul>
+    ${week?.target ? `<p class="wstats__long">Long run <b>${esc(week.target.longRun)}</b> · Long ride <b>${esc(week.target.longRide)}</b></p>` : ''}
+    ${extras.length ? `<p class="wstats__extra">+ ${extras.map((x) => esc(x.label)).join(', ')}</p>` : ''}
+    ${week?.target?.notes ? `<p class="wstats__notes">${esc(week.target.notes)}</p>` : ''}
+  </aside>`;
+}
+
+let showPastWeeks = false;
+
+function renderCalendar() {
+  const first = mondayOf(blockConfig.startKey);
+  const last = blockConfig.raceKey;
+  // Collapse weeks older than last week so the page opens on what matters now.
+  const cutoff = READ_ONLY || todayKey > blockConfig.raceKey || showPastWeeks ? first : addDays(mondayOf(clampKey(todayKey)), -7);
+  let html = '';
+  let hidden = 0;
+  for (let mon = first; mon <= last; mon = addDays(mon, 7)) {
+    if (mon < cutoff) { hidden++; continue; }
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const k = addDays(mon, i);
+      const out = k < blockConfig.startKey || k > blockConfig.endKey;
+      const d = keyToDate(k);
+      const list = model.byDay[k] || [];
+      const cls = ['day'];
+      if (out) cls.push('day--out');
+      if (k === todayKey) cls.push('is-today');
+      if (k < todayKey) cls.push('is-past');
+      if (k === blockConfig.raceKey) cls.push('is-race');
+      days.push(`<div class="${cls.join(' ')}" data-key="${k}">
+        <div class="day__head">
+          <span class="day__dow">${DOW[i]}</span>
+          <span class="day__num">${d.getDate() === 1 || k === first ? `${MON[d.getMonth()]} ` : ''}${d.getDate()}</span>
+          ${!out && !READ_ONLY ? `<button type="button" class="day__add" data-action="add" data-key="${k}" aria-label="Add workout on ${fmtDay(k)}">+</button>` : ''}
+        </div>
+        <div class="day__body">${out ? '<span class="day__fall">fall block</span>' : list.map(chip).join('')}</div>
+      </div>`);
+    }
+    const isCurrent = todayKey >= mon && todayKey <= addDays(mon, 6);
+    html += `<section class="week ${isCurrent ? 'is-current' : ''}" data-week="${mon}">
+      <div class="week__days">${days.join('')}</div>
+      ${weekStats(mon)}
+    </section>`;
+  }
+  const toggle = hidden ? `<button type="button" class="btn btn--ghost show-past" data-action="show-past">Show ${hidden} earlier week${hidden === 1 ? '' : 's'}</button>` : '';
+  $('#calendar').innerHTML = toggle + html;
+}
+
+// ── Render: info + gear ──────────────────────────────────────────────────────
+
+function phaseRuns() {
+  const runs = [];
+  for (const w of planData.weeks) {
+    const phase = w.phase.split(' / ')[0];
+    const lastRun = runs.at(-1);
+    if (lastRun && lastRun.phase === phase) { lastRun.end = w.endKey; lastRun.weeks.push(w.n); }
+    else runs.push({ phase, start: w.startKey, end: w.endKey, weeks: [w.n] });
+  }
+  return runs;
+}
+
+function renderInfo() {
+  const totalDays = diffDays(blockConfig.startKey, blockConfig.raceKey) + 1;
+  const pctTime = Math.max(0, Math.min(100, (diffDays(blockConfig.startKey, todayKey) / totalDays) * 100));
+  const counts = {};
+  planData.sessions.forEach((s) => { counts[s.category] = (counts[s.category] || 0) + 1; });
+  $('#tab-info').innerHTML = `
+  <div class="info-grid">
+    <article class="panel race-card">
+      <p class="eyebrow">Target race</p>
+      <h2>${esc(RACE.name)}</h2>
+      <p class="race-card__when">${esc(RACE.dateLabel)} · ${esc(RACE.location)}</p>
+      <div class="legs">${RACE.legs.map((l) => `<div class="leg leg--${l.cat}"><b>${l.label}</b><span>${esc(l.dist)}</span><small>${esc(l.note)}</small></div>`).join('')}</div>
+      <dl class="facts">${RACE.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    </article>
+
+    <article class="panel">
+      <h2>Zones &amp; numbers</h2>
+      <div class="zones">${ZONES.map((z) => `<div class="zone zone--${z.cat}"><h3>${z.label}</h3><dl>${z.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('')}</div>
+    </article>
+
+    <article class="panel">
+      <h2>The build</h2>
+      <p class="fine">${counts.swim + 1} swims · ${counts.bike + 1} rides · ${counts.run + 1} runs · ${counts.strength} lifts (race counted in each) across ${planData.weeks.length - 1} weeks + a 3-day on-ramp.</p>
+      <div class="timeline">
+        <div class="timeline__now" style="left:${pctTime}%"></div>
+        ${phaseRuns().map((r) => {
+          const w = ((diffDays(r.start, r.end) + 1) / totalDays) * 100;
+          return `<div class="phase phase--${r.phase.toLowerCase().replace(/[^a-z]+/g, '-')}" style="width:${w}%" title="${esc(r.phase)}: ${fmtDay(r.start)} – ${fmtDay(r.end)}"><span>${esc(r.phase)}</span></div>`;
+        }).join('')}
+      </div>
+      <ul class="keydates">${KEY_DATES.map(([k, t]) => `<li class="${k < todayKey ? 'is-past' : ''}"><time>${fmtDay(k)}</time><span>${esc(t)}</span></li>`).join('')}</ul>
+    </article>
+
+    <article class="panel">
+      <h2>Guardrails</h2>
+      <dl class="rails">${GUARDRAILS.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    </article>
+  </div>
+
+  <h2 class="section-title">Workout types</h2>
+  <div class="types">${WORKOUT_TYPES.map((t) => {
+    const n = planData.sessions.filter((s) => typeFor(s) === t).length;
+    return `<article class="type type--${t.cat}">
+      <header><h3>${esc(t.name)}</h3><span>${n}×</span></header>
+      <p>${esc(t.why)}</p>
+      <ul>${t.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+    </article>`;
+  }).join('')}</div>
+
+  <article class="panel">
+    <h2>Strength menus</h2>
+    <div class="zones">${Object.entries(STRENGTH).map(([k, list]) => `<div class="zone zone--strength"><h3>${k}</h3><ol>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>
+  </article>`;
+}
+
+const typeCache = new Map();
+function typeFor(s) {
+  const key = s.id;
+  if (!typeCache.has(key)) typeCache.set(key, WORKOUT_TYPES.find((t) => t.match(s)) || null);
+  return typeCache.get(key);
+}
+
+function allGear() {
+  const groups = GEAR.map((g) => ({ group: g.group, items: g.items.map((i) => ({ ...i })) }));
+  for (const c of state.customGear) {
+    let g = groups.find((x) => x.group === c.group);
+    if (!g) { g = { group: c.group, items: [] }; groups.push(g); }
+    g.items.push({ ...c, custom: true });
+  }
+  return groups;
+}
+
+function renderGear() {
+  const groups = allGear();
+  const all = groups.flatMap((g) => g.items);
+  const got = all.filter((i) => state.gear[i.id]?.done).length;
+  $('#tab-gear').innerHTML = `
+  <article class="panel">
+    <div class="panel__head"><h2>Gear &amp; logistics</h2><span class="tag">${got} / ${all.length} sorted</span></div>
+    <div class="prog__bar prog__bar--big"><i style="width:${all.length ? (got / all.length) * 100 : 0}%"></i></div>
+    ${READ_ONLY ? '' : `<form class="gear-add" data-form="gear-add">
+      <input name="name" placeholder="Add an item…" required maxlength="80" />
+      <select name="group">${groups.map((g) => `<option>${esc(g.group)}</option>`).join('')}</select>
+      <button class="btn" type="submit">Add</button>
+    </form>`}
+  </article>
+  <div class="gear-grid">${groups.map((g) => {
+    const done = g.items.filter((i) => state.gear[i.id]?.done).length;
+    return `<article class="panel gear-group">
+      <div class="panel__head"><h3>${esc(g.group)}</h3><span class="muted">${done}/${g.items.length}</span></div>
+      <ul>${g.items.sort((a, b) => (a.by || '9').localeCompare(b.by || '9')).map((i) => {
+        const isDone = !!state.gear[i.id]?.done;
+        const late = !isDone && i.by && i.by < todayKey;
+        return `<li class="gear-item ${isDone ? 'is-done' : ''}">
+          <label><input type="checkbox" data-gear="${esc(i.id)}" ${isDone ? 'checked' : ''} ${READ_ONLY ? 'disabled' : ''} />
+            <span><b>${esc(i.name)}</b>${i.note ? `<small>${esc(i.note)}</small>` : ''}</span></label>
+          ${i.by ? `<span class="by ${late ? 'is-late' : ''}">by ${fmtDay(i.by).slice(4)}</span>` : ''}
+          ${i.custom && !READ_ONLY ? `<button type="button" class="linkish" data-action="gear-remove" data-id="${esc(i.id)}" aria-label="Remove">✕</button>` : ''}
+        </li>`;
+      }).join('')}</ul>
+    </article>`;
+  }).join('')}</div>`;
+}
+
+// ── Sheet: session detail ────────────────────────────────────────────────────
+
+const sheet = $('#sheet');
+let sheetCtx = null;
+
+function openSheet(html, ctx) {
+  sheetCtx = ctx;
+  $('#sheet-body').innerHTML = html;
+  if (!sheet.open) sheet.showModal();
+}
+function closeSheet() { if (sheet.open) sheet.close(); sheetCtx = null; }
+
+function activityCard(a, { unlink = true } = {}) {
+  const rows = [];
+  const mins = a.duration / 60;
+  if (a.distance) {
+    if (a.category === 'swim') {
+      const yd = a.distance / M_PER_YD;
+      rows.push(['Distance', `${fmtInt(yd)} yd`]);
+      if (mins) { const sec = (a.duration / yd) * 100; rows.push(['Pace', `${Math.floor(sec / 60)}:${pad(Math.round(sec % 60))} /100yd`]); }
+    } else {
+      const mi = a.distance / M_PER_MI;
+      rows.push(['Distance', `${fmt1(mi)} mi`]);
+      if (mins && a.category === 'bike') rows.push(['Speed', `${fmt1(mi / (mins / 60))} mph`]);
+      else if (mins) { const sec = a.duration / mi; rows.push(['Pace', `${Math.floor(sec / 60)}:${pad(Math.round(sec % 60))} /mi`]); }
+    }
+  }
+  if (mins) rows.push(['Moving time', fmtDur(mins)]);
+  if (a.avgHr) rows.push(['Heart rate', `${Math.round(a.avgHr)} avg${a.maxHr ? ` · ${Math.round(a.maxHr)} max` : ''}`]);
+  if (a.avgWatts) rows.push(['Power', `${Math.round(a.avgWatts)} W avg${a.weightedWatts ? ` · ${Math.round(a.weightedWatts)} W NP` : ''}`]);
+  if (a.cadence) rows.push(['Cadence', `${Math.round(a.cadence)}`]);
+  if (a.elevationGain) rows.push(['Elevation', `${fmtInt(a.elevationGain * 3.28084)} ft`]);
+  if (a.calories) rows.push(['Calories', fmtInt(a.calories)]);
+  if (a.deviceName) rows.push(['Device', a.deviceName]);
+  const social = [a.kudos != null ? `${a.kudos} kudos` : '', a.comments ? `${a.comments} comment${a.comments === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ');
+  return `<div class="act-card">
+    <div class="act-card__head"><span class="badge badge--${a.category}">${esc(a.type)}</span><b>${esc(a.name)}</b></div>
+    <p class="muted">${fmtDay(a.dateKey)}${a.startTime ? ` · ${a.startTime.slice(11, 16)}` : ''}</p>
+    ${a.description ? `<blockquote class="act-card__desc">${esc(a.description)}</blockquote>` : ''}
+    <dl class="act-card__stats">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <div class="act-card__foot">
+      ${social ? `<span class="muted">${social}</span>` : ''}
+      <a href="https://www.strava.com/activities/${esc(a.id)}" target="_blank" rel="noopener">Open in Strava ↗</a>
+      ${unlink && !READ_ONLY ? `<button type="button" class="linkish" data-action="unlink" data-aid="${esc(a.id)}">Unlink</button>` : ''}
+    </div>
+  </div>`;
+}
+
+function openSession(id) {
+  buildModel();
+  const s = model.byId[id];
+  if (!s) return;
+  const type = s.extra ? null : typeFor(s);
+  const statusLabel = s.status === 'done' ? 'Done' : s.status === 'skipped' ? 'Skipped' : isMissed(s) ? 'Missed' : s.dateKey === todayKey ? 'Today' : s.dateKey < todayKey ? '' : 'Planned';
+  const acts = s.linked.map(getActivity).filter(Boolean);
+  const linkable = READ_ONLY || s.extra || !isTrainable(s) ? [] : [...liveActivities.values()]
+    .filter((a) => (!state.activities[a.id] || ['manual', 'ignored'].includes(state.activities[a.id].status)) && Math.abs(diffDays(a.dateKey, s.dateKey)) <= 3)
+    .sort((a, b) => scoreMatch(b, s) - scoreMatch(a, s));
+  const canEdit = !READ_ONLY && !s.flags?.locked;
+  const trainable = isTrainable(s);
+  openSheet(`
+    <header class="sheet__head sheet__head--${s.category}">
+      <span class="badge badge--${s.category}">${CAT_LABEL[s.category] || s.category}${s.flags?.optional ? ' · optional' : ''}${s.extra ? ' · unplanned' : ''}</span>
+      ${statusLabel ? `<span class="tag ${s.status === 'done' ? 'tag--ok' : isMissed(s) ? 'tag--warn' : ''}">${statusLabel}</span>` : ''}
+      <h2>${esc(s.title)}</h2>
+      <p class="muted">${fmtDay(s.dateKey)}${s.moved ? ` · moved from ${fmtDay(s.origKey)}` : ''}${s.week != null ? ` · Week ${s.week}` : ''}</p>
+    </header>
+    ${s.details ? `<p class="sheet__details">${esc(s.details)}</p>` : ''}
+    ${s.parts.length && !s.extra ? `<p class="sheet__plan">Planned: ${s.parts.map((p) => p.cat === 'swim' ? `${fmtInt(p.yards)} yd swim` : p.cat === 'bike' ? `${fmtDur(p.minutes)} bike (≈${fmt1(p.miles)} mi)` : p.cat === 'run' ? `${fmt1(p.miles)} mi run` : p.minutes ? fmtDur(p.minutes) : '').filter(Boolean).join(' + ')}</p>` : ''}
+    ${s.extra && !acts.length ? `<p class="sheet__plan">${s.parts.map((p) => [p.yards ? `${fmtInt(p.yards)} yd` : '', p.miles ? `${fmt1(p.miles)} mi` : '', p.minutes ? fmtDur(p.minutes) : ''].filter(Boolean).join(' · ')).join('')}</p>` : ''}
+
+    ${canEdit && trainable && !s.extra ? `<div class="btn-row">
+      <button type="button" class="btn ${s.status === 'done' ? 'btn--go' : ''}" data-action="status" data-status="done">✓ Done</button>
+      <button type="button" class="btn ${s.status === 'skipped' ? 'btn--rust' : ''}" data-action="status" data-status="skipped">⤼ Skip</button>
+      ${s.status ? `<button type="button" class="btn btn--ghost" data-action="status" data-status="">Reset</button>` : ''}
+    </div>` : ''}
+
+    ${acts.length ? `<h3 class="sheet__sub">From Strava</h3>${acts.map((a) => activityCard(a)).join('')}` : ''}
+    ${linkable.length ? `<label class="field"><span>Link a Strava activity</span>
+      <select data-action="link-to-session"><option value="">Choose…</option>${linkable.map((a) => `<option value="${a.id}">${fmtDay(a.dateKey)} · ${esc(a.name)} · ${actSummary(a)}</option>`).join('')}</select></label>` : ''}
+
+    ${canEdit ? `<div class="move">
+      <span class="move__label">Move</span>
+      <button type="button" class="btn btn--ghost" data-action="nudge" data-days="-1">◀ 1 day</button>
+      <button type="button" class="btn btn--ghost" data-action="nudge" data-days="1">1 day ▶</button>
+      <button type="button" class="btn btn--ghost" data-action="nudge" data-days="2">2 days ▶</button>
+      <input type="date" value="${s.dateKey}" min="${blockConfig.startKey}" max="${addDays(blockConfig.raceKey, -1)}" data-action="move-date" aria-label="Move to date" />
+      ${s.moved && !s.extra ? `<button type="button" class="linkish" data-action="move-back">Back to ${fmtDay(s.origKey)}</button>` : ''}
+    </div>` : ''}
+
+    ${READ_ONLY
+      ? (s.note ? `<div class="field"><span>Notes</span><blockquote class="act-card__desc">${esc(s.note)}</blockquote></div>` : '')
+      : `<label class="field"><span>Notes</span>
+      <textarea rows="3" data-action="note" placeholder="How did it feel? Shins? Fuelling?">${esc(s.note)}</textarea></label>`}
+
+    ${type ? `<details class="howto" ${s.extra ? '' : 'open'}><summary>${esc(type.name)} — how to</summary><p>${esc(type.why)}</p><ul>${type.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></details>` : ''}
+
+    ${s.extra && !READ_ONLY ? `<div class="btn-row"><button type="button" class="btn btn--ghost" data-action="edit-extra">Edit</button><button type="button" class="btn btn--rust" data-action="delete-extra">Delete workout</button></div>` : ''}
+  `, { kind: 'session', id });
+}
+
+// ── Sheet: add workout + adjust ──────────────────────────────────────────────
+
+function openAddForm({ dateKey, activityId, extraId } = {}) {
+  const act = activityId ? getActivity(activityId) : null;
+  const existing = extraId ? state.extras[extraId] : null;
+  const cat = existing?.cat || (act ? act.category : 'ski');
+  const date = existing?.dateKey || act?.dateKey || dateKey || clampKey(todayKey);
+  const minutes = existing?.minutes ?? (act ? Math.round(act.duration / 60) : '');
+  const dist = existing ? existing.yards || existing.miles || '' : act?.distance ? (act.category === 'swim' ? Math.round(act.distance / M_PER_YD) : Math.round((act.distance / M_PER_MI) * 10) / 10) : '';
+  openSheet(`
+    <header class="sheet__head"><h2>${existing ? 'Edit workout' : act ? 'Add unplanned activity' : 'Add a workout'}</h2>
+      <p class="muted">${act ? `From Strava: ${esc(act.name)}` : 'Ski days, hikes, pickup games, bonus sessions…'}</p></header>
+    <form class="form" data-form="add">
+      <label class="field"><span>Date</span><input type="date" name="dateKey" value="${date}" min="${blockConfig.startKey}" max="${blockConfig.endKey}" required /></label>
+      <fieldset class="field"><legend>Discipline</legend><div class="pills">
+        ${ADD_CATS.map((c) => `<label class="pill pill--${c}"><input type="radio" name="cat" value="${c}" ${c === cat ? 'checked' : ''} /><span>${CAT_LABEL[c]}</span></label>`).join('')}
+      </div></fieldset>
+      <label class="field"><span>Title</span><input name="title" value="${esc(existing?.title || act?.name || '')}" placeholder="e.g. Ski day — Crystal" maxlength="80" /></label>
+      <div class="field-row">
+        <label class="field"><span>Minutes</span><input type="number" name="minutes" min="0" step="1" value="${minutes}" inputmode="numeric" /></label>
+        <label class="field"><span>Distance <small data-unit>${cat === 'swim' ? '(yd)' : '(mi)'}</small></span><input type="number" name="distance" min="0" step="any" value="${dist}" inputmode="decimal" /></label>
+      </div>
+      <label class="field"><span>Notes</span><textarea name="note" rows="2">${esc(existing?.note || '')}</textarea></label>
+      <input type="hidden" name="activityId" value="${esc(activityId || existing?.activityId || '')}" />
+      <input type="hidden" name="extraId" value="${esc(extraId || '')}" />
+      <div class="btn-row"><button class="btn btn--go" type="submit">${existing ? 'Save' : 'Add to plan'}</button></div>
+    </form>`, { kind: 'add' });
+}
+
+function saveExtra(form) {
+  const f = new FormData(form);
+  const cat = f.get('cat');
+  const dateKey = clampKey(f.get('dateKey'));
+  const minutesRaw = f.get('minutes');
+  const dist = Number(f.get('distance')) || 0;
+  let minutes = minutesRaw === '' ? null : Number(minutesRaw);
+  if (minutes == null) minutes = cat === 'swim' ? (dist / SWIM_YD_PER_HOUR) * 60 : cat === 'run' ? (dist / RUN_MI_PER_HOUR) * 60 : cat === 'bike' ? (dist / BIKE_MPH) * 60 : 0;
+  const id = f.get('extraId') || `x-${Date.now().toString(36)}`;
+  const activityId = f.get('activityId') || null;
+  state.extras[id] = {
+    dateKey, cat, title: String(f.get('title') || '').trim() || CAT_LABEL[cat], minutes: Math.round(minutes),
+    ...(cat === 'swim' ? { yards: dist } : ['bike', 'run', 'hike'].includes(cat) ? { miles: dist } : {}),
+    note: String(f.get('note') || '').trim(), ...(activityId ? { activityId } : {}),
+  };
+  if (activityId) state.activities[activityId] = { status: 'extra', extraId: id, snapshot: getActivity(activityId) };
+  commit();
+  return { id, dateKey, cat, isEdit: !!f.get('extraId') };
+}
+
+function openAdjust(extraId) {
+  buildModel();
+  const x = model.byId[extraId];
+  const conflicts = (model.byDay[x.dateKey] || []).filter((s) => !s.extra && isTrainable(s) && !s.status && !s.flags?.locked);
+  if (!conflicts.length) { closeSheet(); toast(`Added ${x.label} on ${fmtDay(x.dateKey)}`); return; }
+  const heavy = ['ski', 'hike', 'other'].includes(x.category) || (x.parts[0]?.minutes || 0) >= 90;
+  openSheet(`
+    <header class="sheet__head"><h2>Adjust ${fmtDay(x.dateKey)}?</h2>
+      <p class="muted">${esc(x.label)} is on the plan. What should happen to the rest of the day?</p></header>
+    <form class="form" data-form="adjust">
+      ${conflicts.map((s) => {
+        const sug = suggestMoveDay(s, x.dateKey);
+        const def = heavy ? (sug && (s.category === 'run' || s.category === 'bike' || /long|quality|pyramid|threshold|test/i.test(s.title)) ? 'move' : 'skip') : 'keep';
+        return `<div class="adjust-row chip--${s.category}">
+          <b>${esc(s.label)}</b>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="${s.id}" value="keep" ${def === 'keep' ? 'checked' : ''} /><span>Keep</span></label>
+            <label class="pill"><input type="radio" name="${s.id}" value="skip" ${def === 'skip' ? 'checked' : ''} /><span>Skip</span></label>
+            ${sug ? `<label class="pill"><input type="radio" name="${s.id}" value="move:${sug}" ${def === 'move' ? 'checked' : ''} /><span>Move → ${fmtDay(sug)}</span></label>` : ''}
+          </div>
+        </div>`;
+      }).join('')}
+      <div class="btn-row"><button class="btn btn--go" type="submit">Apply</button><button class="btn btn--ghost" type="button" data-action="close">Leave as is</button></div>
+    </form>`, { kind: 'adjust', id: extraId });
+}
+
+function applyAdjust(form) {
+  const f = new FormData(form);
+  let moved = 0, skipped = 0;
+  for (const [sid, val] of f.entries()) {
+    if (val === 'skip') { sessionState(sid).status = 'skipped'; skipped++; }
+    else if (val.startsWith('move:')) { sessionState(sid).dateKey = val.slice(5); moved++; }
+  }
+  commit();
+  closeSheet();
+  toast(`Plan adjusted${moved ? ` · ${moved} moved` : ''}${skipped ? ` · ${skipped} skipped` : ''}`);
+}
+
+// ── Toasts ───────────────────────────────────────────────────────────────────
+
+function toast(msg, action) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button">${esc(action.label)}</button>` : ''}`;
+  if (action) el.querySelector('button').addEventListener('click', () => { action.run(); el.remove(); });
+  $('#toasts').append(el);
+  setTimeout(() => el.remove(), action ? 6000 : 3000);
+}
+
+// ── Render all + tabs ────────────────────────────────────────────────────────
+
+function renderAll() {
+  buildModel();
+  renderHeader();
+  renderProgress();
+  renderInbox();
+  renderCalendar();
+  renderInfo();
+  renderGear();
+  if (sheet.open && sheetCtx?.kind === 'session' && model.byId[sheetCtx.id]) {
+    const scroll = $('#sheet-body').scrollTop;
+    openSession(sheetCtx.id);
+    $('#sheet-body').scrollTop = scroll;
+  }
+}
+
+function showTab() {
+  const tab = (location.hash || '#calendar').slice(1);
+  const valid = ['calendar', 'info', 'gear'].includes(tab) ? tab : 'calendar';
+  document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== valid; });
+  document.querySelectorAll('[data-tab]').forEach((a) => a.classList.toggle('is-active', a.dataset.tab === valid));
+  if (valid !== 'calendar') window.scrollTo(0, 0);
+}
+
+function jumpToToday(smooth = true) {
+  const key = clampKey(todayKey);
+  const row = document.querySelector(`[data-week="${mondayOf(key)}"]`);
+  row?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+}
+
+// ── Events ───────────────────────────────────────────────────────────────────
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-action], [data-sid], [data-progress-mode]');
+  if (!t) return;
+  if (t.dataset.progressMode) { state.ui.progressMode = t.dataset.progressMode; READ_ONLY ? renderProgress() : commit(); return; }
+  const action = t.dataset.action;
+  if (!action && t.dataset.sid) { openSession(t.dataset.sid); return; }
+  const sid = sheetCtx?.id;
+  switch (action) {
+    case 'add': openAddForm({ dateKey: t.dataset.key }); break;
+    case 'link': linkActivity(t.dataset.aid, t.dataset.sid); commit(); toast('Matched'); break;
+    case 'ignore': state.activities[t.dataset.aid] = { status: 'ignored', snapshot: getActivity(t.dataset.aid) }; commit(); break;
+    case 'unignore-all':
+      for (const [aid, e2] of Object.entries(state.activities)) if (e2.status === 'ignored') state.activities[aid] = { status: 'manual' };
+      commit(); break;
+    case 'add-from-activity': openAddForm({ activityId: t.dataset.aid }); break;
+    case 'unlink': unlinkActivity(t.dataset.aid); commit(); toast('Unlinked — back in the inbox'); break;
+    case 'status': setStatus(sid, t.dataset.status || null); break;
+    case 'nudge': moveSession(sid, addDays(model.byId[sid].dateKey, Number(t.dataset.days))); break;
+    case 'move-back': moveSession(sid, model.byId[sid].origKey); break;
+    case 'delete-extra': {
+      const x = state.extras[sid];
+      if (x?.activityId) state.activities[x.activityId] = { status: 'manual', snapshot: getActivity(x.activityId) };
+      delete state.extras[sid]; closeSheet(); commit(); toast('Workout deleted'); break;
+    }
+    case 'edit-extra': openAddForm({ extraId: sid }); break;
+    case 'gear-remove':
+      state.customGear = state.customGear.filter((g) => g.id !== t.dataset.id); delete state.gear[t.dataset.id]; commit(); break;
+    case 'close': closeSheet(); break;
+    case 'show-past': showPastWeeks = true; renderCalendar(); break;
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.matches('[data-gear]')) {
+    if (t.checked) state.gear[t.dataset.gear] = { done: true, at: todayKey }; else delete state.gear[t.dataset.gear];
+    commit();
+  } else if (t.matches('[data-action="link-select"]') && t.value) {
+    linkActivity(t.dataset.aid, t.value); commit(); toast('Matched');
+  } else if (t.matches('[data-action="link-to-session"]') && t.value) {
+    linkActivity(t.value, sheetCtx.id); commit(); toast('Linked');
+  } else if (t.matches('[data-action="move-date"]') && t.value) {
+    moveSession(sheetCtx.id, t.value);
+  } else if (t.matches('[data-action="note"]')) {
+    const id = sheetCtx.id;
+    if (state.extras[id]) state.extras[id].note = t.value.trim(); else sessionState(id).note = t.value.trim();
+    commit({ render: false });
+    buildModel();
+    renderCalendar();
+  } else if (t.matches('[data-form="add"] [name="cat"]')) {
+    const unit = t.form.querySelector('[data-unit]');
+    unit.textContent = t.value === 'swim' ? '(yd)' : '(mi)';
+  }
+});
+
+document.addEventListener('submit', (e) => {
+  const form = e.target.closest('[data-form]');
+  if (!form) return;
+  e.preventDefault();
+  if (form.dataset.form === 'add') {
+    const { id, isEdit } = saveExtra(form);
+    if (isEdit) { closeSheet(); toast('Saved'); } else openAdjust(id);
+  } else if (form.dataset.form === 'adjust') applyAdjust(form);
+  else if (form.dataset.form === 'gear-add') {
+    const f = new FormData(form);
+    state.customGear.push({ id: `c-${Date.now().toString(36)}`, name: String(f.get('name')).trim(), group: f.get('group') });
+    commit();
+  }
+});
+
+sheet.addEventListener('close', () => { sheetCtx = null; });
+sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
+
+// Desktop drag-and-drop
+const cal = $('#calendar');
+cal.addEventListener('dragstart', (e) => {
+  const c = e.target.closest('.chip[draggable="true"]');
+  if (!c) return;
+  e.dataTransfer.setData('text/plain', c.dataset.sid);
+  e.dataTransfer.effectAllowed = 'move';
+  c.classList.add('is-dragging');
+});
+cal.addEventListener('dragend', (e) => {
+  e.target.closest?.('.chip')?.classList.remove('is-dragging');
+  cal.querySelectorAll('.is-drop').forEach((d) => d.classList.remove('is-drop'));
+});
+cal.addEventListener('dragover', (e) => {
+  const day = e.target.closest('.day:not(.day--out)');
+  if (!day || READ_ONLY || day.dataset.key >= blockConfig.raceKey) return;
+  e.preventDefault();
+  cal.querySelectorAll('.is-drop').forEach((d) => d !== day && d.classList.remove('is-drop'));
+  day.classList.add('is-drop');
+});
+cal.addEventListener('drop', (e) => {
+  const day = e.target.closest('.day:not(.day--out)');
+  const id = e.dataTransfer.getData('text/plain');
+  if (!day || !id) return;
+  e.preventDefault();
+  moveSession(id, day.dataset.key);
+});
+
+$('#jump-today').addEventListener('click', () => jumpToToday());
+$('#add-workout').addEventListener('click', () => openAddForm({}));
+$('#add-workout').hidden = READ_ONLY;
+window.addEventListener('hashchange', showTab);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullCloud(); });
+
+// ── Debug hook (?debug=1): local-only state, fake activities, fake today ─────
+
+if (DEBUG) {
+  window.vicDebug = {
+    get state() { return state; },
+    get model() { return buildModel(); },
+    addActivities(list) {
+      for (const a of list) { const act = normalizeActivity(a); liveActivities.set(act.id, act); }
+      autoMatch(); commit();
+    },
+    setToday(k) { todayKey = k; renderAll(); },
+    reset() { state = emptyState(); localStorage.removeItem(STORAGE_KEY); renderAll(); },
+  };
+}
+
+// ── Boot ─────────────────────────────────────────────────────────────────────
+
+async function boot() {
+  if (CLOUD) api.initializeAPI(blockConfig.userId);
+  showTab();
+  renderAll();
+  await pullCloud();
+  await loadActivities();
+  buildModel();
+  const snap = refreshSnapshots();
+  const matched = autoMatch();
+  if ((snap || matched) && !READ_ONLY) commit(); else renderAll();
+  if (matched) toast('New Strava activities matched');
+}
+
+boot();

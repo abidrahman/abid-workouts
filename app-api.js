@@ -192,6 +192,26 @@ export async function loadStrengthLogs(dateKey) {
   } catch (e) { console.error('[Firebase] loadStrengthLogs:', e); return {}; }
 }
 
+// ── Training-block state (e.g. /victoria-prep) ───────────────────────────────
+// One document per block holds the whole block's tracking state. The client
+// resolves conflicts with last-writer-wins on state.updatedAt (epoch ms).
+
+export async function saveBlockState(blockId, state) {
+  try {
+    await setDoc(userDoc('blocks', blockId), { ...JSON.parse(JSON.stringify(state)), savedAt: serverTimestamp() });
+    return { success: true };
+  } catch (e) { console.error('[Firebase] saveBlockState:', e); return { success: false }; }
+}
+
+export async function loadBlockState(blockId) {
+  try {
+    const snap = await getDoc(userDoc('blocks', blockId));
+    if (!snap.exists()) return { ok: true, state: null };
+    const { savedAt, ...state } = snap.data();
+    return { ok: true, state };
+  } catch (e) { console.error('[Firebase] loadBlockState:', e); return { ok: false, state: null }; }
+}
+
 // ── Bulk load ─────────────────────────────────────────────────────────────────
 
 export async function loadAllUserData() {
@@ -266,5 +286,6 @@ export default {
   saveExtraWorkout, loadExtraWorkouts, removeExtraWorkout,
   saveStrengthLogs, loadStrengthLogs,
   loadSyncMeta, markSeeded,
+  saveBlockState, loadBlockState,
   loadAllUserData, shutdown, getDebugInfo, clearSyncQueue
 };
