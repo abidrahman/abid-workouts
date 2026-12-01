@@ -37,14 +37,17 @@ export const ZONES = [
   ] },
 ];
 
+export const OUTDOOR_RIDE_GOAL = 15;
+export const OUTDOOR_WINDOW_START = '2027-03-01';
+
 export const KEY_DATES = [
   ['2027-01-05', 'FTP retest #1'],
   ['2027-02-08', 'CSS retest #1'],
   ['2027-02-19', 'Japan ski trip (→ Mar 1)'],
+  ['2027-03-02', 'Outdoor-ride window opens (goal: 15 outside by race day)'],
   ['2027-03-26', 'Whistler ski weekend (→ Mar 28)'],
   ['2027-04-06', 'FTP retest #2 → sets race power'],
   ['2027-04-12', 'CSS retest #2'],
-  ['2027-04-24', 'First outdoor ride'],
   ['2027-04-30', 'First open-water swim (Pine Lake)'],
   ['2027-05-09', 'Peak long run — 10 mi'],
   ['2027-05-14', 'Race-distance OWS'],
@@ -59,7 +62,7 @@ export const GUARDRAILS = [
   ['Swim streak', 'Mon + Wed + Fri clear ~6,000 yd in most weeks. The Sunday technique swim is the first to drop. Japan week (Wk 8) is a planned pause.'],
   ['Strength', '2×/wk Jan–mid-Apr (S-FULL-B becomes a 30-min lite version from March), 1×/wk late Apr–May. Last session Mon May 17.'],
   ['Fuelling', 'Practise race nutrition on every ride ≥ 2 h. Build to 60–80 g carbs/hr by April.'],
-  ['Unplanned days', 'Skiing or a big hike counts as the day’s training. Move the key session (long run, long ride, quality) to the next free day; drop easy extras instead of stacking them.'],
+  ['Unplanned days', 'Skiing or a big hike counts as the day’s training. Move the key session (long run, long ride, tempo) to the next free day; drop easy extras instead of stacking them.'],
 ];
 
 export const STRENGTH = {
@@ -93,21 +96,18 @@ export const WORKOUT_TYPES = [
   { id: 'ows', cat: 'swim', name: 'Open-water swim', match: (s) => s.flags?.ows,
     why: 'Wetsuit, cold water, sighting and starts. The race-day skills you can’t get in a pool.',
     how: ['Never alone: buddy + tow float.', 'Neoprene cap/booties under 58°F; under 55°F cut it short.', 'Sight every 6–8 strokes on a fixed shore target.'] },
-  { id: 'ftp-test', cat: 'bike', name: 'FTP test', match: (s) => s.category === 'bike' && /ftp retest/i.test(s.details),
-    why: 'Re-cuts every bike zone. The April test sets race power.',
+  { id: 'ftp-test', cat: 'bike', name: 'FTP test', match: (s) => s.category === 'bike' && /ftp test/i.test(s.title),
+    why: 'Re-cuts every bike zone. The April test sets race power. Indoor on the Keiser.',
     how: ['20 min warm-up with openers.', '5 min hard, 10 easy, then 20 min all-out.', 'FTP = 95% of the 20-min average.'] },
-  { id: 'bike-quality', cat: 'bike', name: 'Keiser quality ride', match: (s) => /indoor quality/i.test(s.title),
-    why: 'Sweet-spot / tempo work that builds the race engine.',
+  { id: 'tempo', cat: 'bike', name: 'Tempo', match: (s) => s.category === 'bike' && /tempo/i.test(s.title),
+    why: 'Sweet-spot / race-power work that builds the race engine. Indoor on the Keiser so the power is controlled.',
     how: ['Sweet spot 164–173 W unless the plan says otherwise.', 'Cadence 85–95.', 'Brick run straight after.'] },
-  { id: 'long-ride', cat: 'bike', name: 'Long ride', match: (s) => /long ride|Z2/i.test(s.title),
-    why: 'Aerobic base and fuelling practice.',
-    how: ['Z2 104–140 W / 130–145 bpm.', 'Eat on a timer: 60–80 g carbs/hr by April.', 'Note avg HR at 130 W to track drift.'] },
-  { id: 'easy-spin', cat: 'bike', name: 'Easy spin', match: (s) => /easy spin/i.test(s.title),
-    why: 'Extra aerobic time with low stress.',
-    how: ['Z2 the whole time.', 'Single-leg drills for pedal stroke.', 'Should feel easier at the end than the start.'] },
-  { id: 'outdoor', cat: 'bike', name: 'Outdoor ride', match: (s) => s.flags?.outdoor,
-    why: 'Bike handling, gearing, drinking on the move.',
-    how: ['Weather fallback: same duration on the Keiser.', 'Practise bottle grabs and corners.', 'Full race-day nutrition rehearsal.'] },
+  { id: 'long-ride', cat: 'bike', name: 'Long', match: (s) => s.category === 'bike' && /long ride/i.test(s.title),
+    why: 'Aerobic base, fuelling practice and, outside, bike handling. Can go outside: counts toward the outdoor-ride goal.',
+    how: ['Z2 104–140 W / 130–145 bpm.', 'Eat on a timer: 60–80 g carbs/hr by April.', 'Outside: practise bottle grabs, corners and gearing; Keiser is the weather fallback.'] },
+  { id: 'easy-ride', cat: 'bike', name: 'Easy', match: (s) => s.category === 'bike' && /easy/i.test(s.title),
+    why: 'Extra aerobic time with low stress. Can go outside: counts toward the outdoor-ride goal.',
+    how: ['Z2 the whole time.', 'Indoors: single-leg drills for pedal stroke.', 'Should feel easier at the end than the start.'] },
   { id: 'brick', cat: 'run', name: 'Brick run', match: (s) => s.flags?.brick,
     why: 'Teaches the legs to run off the bike.',
     how: ['Out the door within 5 min of the ride.', 'Easy (~9:30–10:00/mi), short quick stride.', 'Shins talk → walk it in.'] },

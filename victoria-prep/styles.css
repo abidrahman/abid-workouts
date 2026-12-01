@@ -129,6 +129,13 @@ textarea { width: 100%; resize: vertical; }
 .prog--run { --c: var(--run); }
 .prog--strength { --c: var(--strength); }
 .prog--other { --c: var(--other); }
+.prog--outdoor { padding-top: 0.45rem; border-top: 1px dashed var(--line); }
+.prog--outdoor .prog__label { color: var(--bike); }
+.prog--outdoor .prog__bar i { background: repeating-linear-gradient(135deg, var(--bike) 0 6px, color-mix(in srgb, var(--bike) 70%, #fff) 6px 12px); }
+.outdoor-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.75rem 0; }
+.outdoor-hint { margin: 0.4rem 0; font-size: 0.8rem; color: var(--bike); }
+.chip__meta em.em-out { background: color-mix(in srgb, var(--bike) 18%, #fff); color: var(--bike); }
+.chip__sun { font-size: 0.7rem; opacity: 0.8; }
 
 /* Inbox */
 .inbox-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }

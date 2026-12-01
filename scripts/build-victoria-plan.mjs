@@ -102,7 +102,8 @@ function parseSession(raw, dateKey) {
     flags: {
       brick: /brick/.test(title.toLowerCase()),
       ows: /^ows/i.test(title),
-      outdoor: /outdoor/i.test(title),
+      // Long and easy rides can be done outside; they count toward the outdoor-ride goal.
+      outdoorOk: category === "bike" && /long ride|easy/i.test(title),
       test: /(ftp retest|css test)/i.test(lower),
       optional: /\boptional\b/i.test(details) && category === "swim",
       locked: category === "race",

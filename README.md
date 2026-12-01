@@ -184,6 +184,12 @@ A separate app for the Jan 1 – May 30, 2027 block, hosted at
 - **Unplanned workouts:** `+ Add workout`, the `+` on any day, or `+ Unplanned` on
   a Strava inbox item. Big extras (ski, hike, ≥ 90 min) offer to move or skip the
   rest of that day's plan.
+- **Bike types:** FTP test, Tempo, Long, Easy. Long and Easy rides can go
+  outside — goal is 15 outdoor rides (`OUTDOOR_RIDE_GOAL` in `content.js`). A
+  done ride counts as outside if its linked Strava ride isn't a trainer/virtual
+  ride, or if you flip the Indoors / Outside toggle on the ride (manual wins).
+  The "Outside" bar sits under the progress bars; ☀ marks upcoming candidates
+  from March 1.
 - **Storage:** `localStorage` key `vic27:state`, synced to Firestore doc
   `users/abid-primary/blocks/victoria-2027`.
 

@@ -104,7 +104,7 @@ export const planData = {
     "longRun": "5.5 mi",
     "longRide": "2:15 (≈36)",
     "strength": 2,
-    "notes": "Third weekly ride added (Fri easy spin)"
+    "notes": "Third weekly ride added (Fri easy ride)"
    }
   },
   {
@@ -291,7 +291,7 @@ export const planData = {
     "longRun": "6.0 mi",
     "longRide": "2:00 (≈30)",
     "strength": 1,
-    "notes": "Down week. Outdoor ride #1 (fallback indoor)"
+    "notes": "Down week. Good first outdoor ride"
    }
   },
   {
@@ -325,7 +325,7 @@ export const planData = {
     "longRun": "10.0 mi",
     "longRide": "3:15 (≈50)",
     "strength": 1,
-    "notes": "Outdoor ride #2 (~50 mi). Peak long run 10 mi"
+    "notes": "Long ride ~50 mi (outside if dry). Peak long run 10 mi"
    }
   },
   {
@@ -342,7 +342,7 @@ export const planData = {
     "longRun": "9.0 mi",
     "longRide": "3:00 (≈48)",
     "strength": 1,
-    "notes": "Race-distance OWS + race-sim brick (outdoor ride #3). Last big week"
+    "notes": "Race-distance OWS + race-sim brick. Last big week"
    }
   },
   {
@@ -397,7 +397,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -407,8 +407,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-02",
-   "title": "Bike — long ride (Keiser) 1:15 (≈20 mi)",
-   "label": "long ride (Keiser) 1:15 (≈20 mi)",
+   "title": "Bike — long ride 1:15 (≈20 mi)",
+   "label": "long ride 1:15 (≈20 mi)",
    "category": "bike",
    "details": "New-year on-ramp: Z2 104–140 W. Note avg HR at 130 W — the baseline for aerobic drift",
    "parts": [
@@ -421,7 +421,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -445,7 +445,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -469,7 +469,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -493,7 +493,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -516,7 +516,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -526,8 +526,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-05",
-   "title": "Bike — indoor quality (Keiser) 1:00 (≈16 mi)",
-   "label": "indoor quality (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — FTP test (Keiser) 1:00 (≈16 mi)",
+   "label": "FTP test (Keiser) 1:00 (≈16 mi)",
    "category": "bike",
    "details": "FTP RETEST (Keiser): WU 20 incl. 3 × 1 min high cadence · 5 min hard · 10 easy · 20-min all-out · CD. FTP = 95% of 20-min avg; re-cut all zones",
    "parts": [
@@ -540,7 +540,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": true,
     "optional": false,
     "locked": false
@@ -564,7 +564,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -588,7 +588,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -611,7 +611,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -629,7 +629,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -653,7 +653,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -663,8 +663,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-09",
-   "title": "Bike — long ride (Keiser) 1:30 (≈24 mi)",
-   "label": "long ride (Keiser) 1:30 (≈24 mi)",
+   "title": "Bike — long ride 1:30 (≈24 mi)",
+   "label": "long ride 1:30 (≈24 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, last 20 min at top of Z2. Fuel 40–60 g carbs/hr",
    "parts": [
@@ -677,7 +677,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -701,7 +701,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -725,7 +725,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -749,7 +749,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -772,7 +772,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -782,8 +782,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-12",
-   "title": "Bike — indoor quality (Keiser) 1:00 (≈16 mi)",
-   "label": "indoor quality (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — tempo (Keiser) 1:00 (≈16 mi)",
+   "label": "tempo (Keiser) 1:00 (≈16 mi)",
    "category": "bike",
    "details": "WU 15 · 2 × 12 min sweet spot 164–173 W (5 min easy between) · rest Z2 104–140 W",
    "parts": [
@@ -796,7 +796,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -820,7 +820,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -844,7 +844,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -867,7 +867,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -885,7 +885,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -909,7 +909,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -919,8 +919,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-16",
-   "title": "Bike — long ride (Keiser) 1:45 (≈28 mi)",
-   "label": "long ride (Keiser) 1:45 (≈28 mi)",
+   "title": "Bike — long ride 1:45 (≈28 mi)",
+   "label": "long ride 1:45 (≈28 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 3 × 10 min upper Z2 (135–140 W)",
    "parts": [
@@ -933,7 +933,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -957,7 +957,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -981,7 +981,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -1005,7 +1005,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1028,7 +1028,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1038,8 +1038,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-19",
-   "title": "Bike — indoor quality (Keiser) 1:00 (≈16 mi)",
-   "label": "indoor quality (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — tempo (Keiser) 1:00 (≈16 mi)",
+   "label": "tempo (Keiser) 1:00 (≈16 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 10 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W",
    "parts": [
@@ -1052,7 +1052,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1076,7 +1076,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1100,7 +1100,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1123,7 +1123,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1141,7 +1141,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1165,7 +1165,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1175,8 +1175,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-23",
-   "title": "Bike — long ride (Keiser) 2:00 (≈32 mi)",
-   "label": "long ride (Keiser) 2:00 (≈32 mi)",
+   "title": "Bike — long ride 2:00 (≈32 mi)",
+   "label": "long ride 2:00 (≈32 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; practise drinking every 15 min",
    "parts": [
@@ -1189,7 +1189,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -1213,7 +1213,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1237,7 +1237,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -1261,7 +1261,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1284,7 +1284,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1294,8 +1294,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-26",
-   "title": "Bike — indoor quality (Keiser) 45 min (≈12 mi)",
-   "label": "indoor quality (Keiser) 45 min (≈12 mi)",
+   "title": "Bike — easy ride 45 min (≈12 mi)",
+   "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
    "details": "Easy Z2 104–140 W, cadence 85–95; 4 × 1 min high-cadence spin-ups",
    "parts": [
@@ -1308,7 +1308,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -1332,7 +1332,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1356,7 +1356,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1374,7 +1374,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1398,7 +1398,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1408,8 +1408,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-30",
-   "title": "Bike — long ride (Keiser) 1:30 (≈24 mi)",
-   "label": "long ride (Keiser) 1:30 (≈24 mi)",
+   "title": "Bike — long ride 1:30 (≈24 mi)",
+   "label": "long ride 1:30 (≈24 mi)",
    "category": "bike",
    "details": "Easy Z2 104–140 W",
    "parts": [
@@ -1422,7 +1422,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -1446,7 +1446,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1470,7 +1470,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -1494,7 +1494,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1517,7 +1517,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1527,8 +1527,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-02",
-   "title": "Bike — indoor quality (Keiser) 1:15 (≈20 mi)",
-   "label": "indoor quality (Keiser) 1:15 (≈20 mi)",
+   "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
+   "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
    "details": "WU 15 · 2 × 15 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W",
    "parts": [
@@ -1541,7 +1541,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1565,7 +1565,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1589,7 +1589,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1612,7 +1612,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1630,7 +1630,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1654,7 +1654,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1664,8 +1664,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-05",
-   "title": "Bike — easy spin (Keiser) 45 min (≈12 mi)",
-   "label": "easy spin (Keiser) 45 min (≈12 mi)",
+   "title": "Bike — easy ride 45 min (≈12 mi)",
+   "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
@@ -1678,7 +1678,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -1688,8 +1688,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-06",
-   "title": "Bike — long ride (Keiser) 2:15 (≈36 mi)",
-   "label": "long ride (Keiser) 2:15 (≈36 mi)",
+   "title": "Bike — long ride 2:15 (≈36 mi)",
+   "label": "long ride 2:15 (≈36 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 2 × 15 min tempo 145–155 W",
    "parts": [
@@ -1702,7 +1702,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -1726,7 +1726,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1750,7 +1750,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -1774,7 +1774,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": true,
     "optional": false,
     "locked": false
@@ -1797,7 +1797,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1807,8 +1807,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-09",
-   "title": "Bike — indoor quality (Keiser) 1:15 (≈20 mi)",
-   "label": "indoor quality (Keiser) 1:15 (≈20 mi)",
+   "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
+   "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W",
    "parts": [
@@ -1821,7 +1821,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1845,7 +1845,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1869,7 +1869,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1892,7 +1892,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1910,7 +1910,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1934,7 +1934,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -1944,8 +1944,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-12",
-   "title": "Bike — easy spin (Keiser) 45 min (≈12 mi)",
-   "label": "easy spin (Keiser) 45 min (≈12 mi)",
+   "title": "Bike — easy ride 45 min (≈12 mi)",
+   "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
@@ -1958,7 +1958,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -1968,8 +1968,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-13",
-   "title": "Bike — long ride (Keiser) 2:30 (≈40 mi)",
-   "label": "long ride (Keiser) 2:30 (≈40 mi)",
+   "title": "Bike — long ride 2:30 (≈40 mi)",
+   "label": "long ride 2:30 (≈40 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W",
    "parts": [
@@ -1982,7 +1982,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -2006,7 +2006,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2030,7 +2030,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -2054,7 +2054,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2077,7 +2077,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2087,8 +2087,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-16",
-   "title": "Bike — indoor quality (Keiser) 1:15 (≈20 mi)",
-   "label": "indoor quality (Keiser) 1:15 (≈20 mi)",
+   "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
+   "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W",
    "parts": [
@@ -2101,7 +2101,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2125,7 +2125,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2149,7 +2149,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2173,7 +2173,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2197,7 +2197,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2207,8 +2207,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-18",
-   "title": "Bike — Z2 (Keiser) 1:00 (≈16 mi)",
-   "label": "Z2 (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
    "details": "Z2 104–140 W. Last ride before the trip",
    "parts": [
@@ -2221,7 +2221,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -2239,7 +2239,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2262,7 +2262,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2285,7 +2285,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2308,7 +2308,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2331,7 +2331,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2354,7 +2354,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2377,7 +2377,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2400,7 +2400,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2423,7 +2423,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2446,7 +2446,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2464,7 +2464,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2488,7 +2488,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2498,8 +2498,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-02",
-   "title": "Bike — Z2 (Keiser) 45 min (≈12 mi)",
-   "label": "Z2 (Keiser) 45 min (≈12 mi)",
+   "title": "Bike — easy ride 45 min (≈12 mi)",
+   "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
    "details": "Easy Z2 104–140 W, jet-lag flush",
    "parts": [
@@ -2512,7 +2512,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -2536,7 +2536,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2560,7 +2560,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2578,7 +2578,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2602,7 +2602,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2625,7 +2625,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2635,8 +2635,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-06",
-   "title": "Bike — long ride (Keiser) 1:45 (≈28 mi)",
-   "label": "long ride (Keiser) 1:45 (≈28 mi)",
+   "title": "Bike — long ride 1:45 (≈28 mi)",
+   "label": "long ride 1:45 (≈28 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, steady",
    "parts": [
@@ -2649,7 +2649,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -2673,7 +2673,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2697,7 +2697,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -2721,7 +2721,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2744,7 +2744,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2754,8 +2754,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-09",
-   "title": "Bike — indoor quality (Keiser) 1:15 (≈20 mi)",
-   "label": "indoor quality (Keiser) 1:15 (≈20 mi)",
+   "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
+   "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W",
    "parts": [
@@ -2768,7 +2768,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2792,7 +2792,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2816,7 +2816,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2839,7 +2839,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2857,7 +2857,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2881,7 +2881,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2891,8 +2891,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-12",
-   "title": "Bike — easy spin (Keiser) 1:00 (≈16 mi)",
-   "label": "easy spin (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
@@ -2905,7 +2905,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -2915,8 +2915,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-13",
-   "title": "Bike — long ride (Keiser) 2:30 (≈40 mi)",
-   "label": "long ride (Keiser) 2:30 (≈40 mi)",
+   "title": "Bike — long ride 2:30 (≈40 mi)",
+   "label": "long ride 2:30 (≈40 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W",
    "parts": [
@@ -2929,7 +2929,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -2953,7 +2953,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -2977,7 +2977,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -3001,7 +3001,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3024,7 +3024,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3034,8 +3034,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-16",
-   "title": "Bike — indoor quality (Keiser) 1:15 (≈20 mi)",
-   "label": "indoor quality (Keiser) 1:15 (≈20 mi)",
+   "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
+   "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
    "details": "WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W",
    "parts": [
@@ -3048,7 +3048,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3072,7 +3072,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3096,7 +3096,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3119,7 +3119,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3137,7 +3137,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3161,7 +3161,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3171,8 +3171,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-19",
-   "title": "Bike — easy spin (Keiser) 1:00 (≈16 mi)",
-   "label": "easy spin (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
@@ -3185,7 +3185,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -3195,8 +3195,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-20",
-   "title": "Bike — long ride (Keiser) 2:45 (≈44 mi)",
-   "label": "long ride (Keiser) 2:45 (≈44 mi)",
+   "title": "Bike — long ride 2:45 (≈44 mi)",
+   "label": "long ride 2:45 (≈44 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W",
    "parts": [
@@ -3209,7 +3209,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -3233,7 +3233,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3257,7 +3257,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -3281,7 +3281,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3304,7 +3304,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3314,8 +3314,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-23",
-   "title": "Bike — indoor quality (Keiser) 1:15 (≈20 mi)",
-   "label": "indoor quality (Keiser) 1:15 (≈20 mi)",
+   "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
+   "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
    "details": "WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W",
    "parts": [
@@ -3328,7 +3328,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3352,7 +3352,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3376,7 +3376,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3399,7 +3399,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3423,7 +3423,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3433,8 +3433,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-25",
-   "title": "Bike — long ride (Keiser) 1:45 (≈28 mi)",
-   "label": "long ride (Keiser) 1:45 (≈28 mi)",
+   "title": "Bike — long ride 1:45 (≈28 mi)",
+   "label": "long ride 1:45 (≈28 mi)",
    "category": "bike",
    "details": "Long ride pulled forward from Sat: Z2 104–140 W",
    "parts": [
@@ -3447,7 +3447,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -3465,7 +3465,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3488,7 +3488,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3511,7 +3511,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3535,7 +3535,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3558,7 +3558,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3568,8 +3568,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-30",
-   "title": "Bike — indoor quality (Keiser) 1:30 (≈24 mi)",
-   "label": "indoor quality (Keiser) 1:30 (≈24 mi)",
+   "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
+   "label": "tempo (Keiser) 1:30 (≈24 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 15 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W",
    "parts": [
@@ -3582,7 +3582,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3606,7 +3606,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3630,7 +3630,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3653,7 +3653,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3671,7 +3671,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3695,7 +3695,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3705,8 +3705,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-02",
-   "title": "Bike — easy spin (Keiser) 1:00 (≈16 mi)",
-   "label": "easy spin (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
@@ -3719,7 +3719,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -3729,8 +3729,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-03",
-   "title": "Bike — long ride (Keiser) 2:45 (≈44 mi)",
-   "label": "long ride (Keiser) 2:45 (≈44 mi)",
+   "title": "Bike — long ride 2:45 (≈44 mi)",
+   "label": "long ride 2:45 (≈44 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W. Any dry Saturday in Apr/May can go outside",
    "parts": [
@@ -3743,7 +3743,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -3767,7 +3767,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3791,7 +3791,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -3815,7 +3815,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3838,7 +3838,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3848,8 +3848,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-06",
-   "title": "Bike — indoor quality (Keiser) 1:00 (≈16 mi)",
-   "label": "indoor quality (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — FTP test (Keiser) 1:00 (≈16 mi)",
+   "label": "FTP test (Keiser) 1:00 (≈16 mi)",
    "category": "bike",
    "details": "FTP RETEST (Keiser): WU 20 incl. 3 × 1 min high cadence · 5 min hard · 10 easy · 20-min all-out · CD. FTP = 95% of 20-min avg; re-cut all zones",
    "parts": [
@@ -3862,7 +3862,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": true,
     "optional": false,
     "locked": false
@@ -3886,7 +3886,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3910,7 +3910,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3933,7 +3933,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3951,7 +3951,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3975,7 +3975,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -3985,8 +3985,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-09",
-   "title": "Bike — easy spin (Keiser) 1:00 (≈16 mi)",
-   "label": "easy spin (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
@@ -3999,7 +3999,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -4009,8 +4009,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-10",
-   "title": "Bike — long ride (Keiser) 3:00 (≈48 mi)",
-   "label": "long ride (Keiser) 3:00 (≈48 mi)",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 3 × 15 min @ race power 150–160 W. Fuel 60–80 g/hr",
    "parts": [
@@ -4023,7 +4023,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -4047,7 +4047,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4071,7 +4071,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4095,7 +4095,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -4119,7 +4119,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": true,
     "optional": false,
     "locked": false
@@ -4142,7 +4142,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4152,8 +4152,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-13",
-   "title": "Bike — indoor quality (Keiser) 1:30 (≈24 mi)",
-   "label": "indoor quality (Keiser) 1:30 (≈24 mi)",
+   "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
+   "label": "tempo (Keiser) 1:30 (≈24 mi)",
    "category": "bike",
    "details": "WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W",
    "parts": [
@@ -4166,7 +4166,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4190,7 +4190,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4214,7 +4214,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4237,7 +4237,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4255,7 +4255,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4279,7 +4279,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4289,8 +4289,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-16",
-   "title": "Bike — easy spin (Keiser) 1:00 (≈16 mi)",
-   "label": "easy spin (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
@@ -4303,7 +4303,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -4313,8 +4313,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-17",
-   "title": "Bike — long ride (Keiser) 3:00 (≈48 mi)",
-   "label": "long ride (Keiser) 3:00 (≈48 mi)",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 2 × 25 min @ race power",
    "parts": [
@@ -4327,7 +4327,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -4351,7 +4351,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4375,7 +4375,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4399,7 +4399,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -4423,7 +4423,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4446,7 +4446,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4456,8 +4456,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-20",
-   "title": "Bike — indoor quality (Keiser) 1:00 (≈16 mi)",
-   "label": "indoor quality (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
    "details": "Easy Z2 104–140 W, cadence 85–95; 4 × 1 min high-cadence spin-ups",
    "parts": [
@@ -4470,7 +4470,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -4494,7 +4494,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4518,7 +4518,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4536,7 +4536,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4560,7 +4560,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4570,10 +4570,10 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-24",
-   "title": "Bike — long ride OUTDOOR 2:00 (≈30 mi)",
-   "label": "long ride OUTDOOR 2:00 (≈30 mi)",
+   "title": "Bike — long ride 2:00 (≈30 mi)",
+   "label": "long ride 2:00 (≈30 mi)",
    "category": "bike",
-   "details": "First OUTDOOR ride of the season (weather permitting): easy Z2, bike-handling, cornering, drinking from bottles, ~30 mi (e.g. East Lake Sammamish Trail / Issaquah loop). Fallback: 2:00 Keiser Z2",
+   "details": "Good first outdoor ride of the season (weather permitting): easy Z2, bike-handling, cornering, drinking from bottles, ~30 mi (e.g. East Lake Sammamish Trail / Issaquah loop). Fallback: 2:00 Keiser Z2",
    "parts": [
     {
      "cat": "bike",
@@ -4584,7 +4584,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": true,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -4608,7 +4608,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4632,7 +4632,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": true,
     "locked": false
@@ -4656,7 +4656,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4679,7 +4679,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4689,8 +4689,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-27",
-   "title": "Bike — indoor quality (Keiser) 1:30 (≈24 mi)",
-   "label": "indoor quality (Keiser) 1:30 (≈24 mi)",
+   "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
+   "label": "tempo (Keiser) 1:30 (≈24 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 20 min @ 70.3 race power 150–160 W (≈80–84% FTP, re-cut after April test), 5 min easy · practise fuelling every 20 min",
    "parts": [
@@ -4703,7 +4703,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4727,7 +4727,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4751,7 +4751,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4769,7 +4769,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4793,7 +4793,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": true,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4803,8 +4803,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-30",
-   "title": "Bike — easy spin (Keiser) 45 min (≈12 mi)",
-   "label": "easy spin (Keiser) 45 min (≈12 mi)",
+   "title": "Bike — easy ride 45 min (≈12 mi)",
+   "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
@@ -4817,7 +4817,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -4827,8 +4827,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-01",
-   "title": "Bike — long ride (Keiser) 3:00 (≈48 mi)",
-   "label": "long ride (Keiser) 3:00 (≈48 mi)",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 3 × 20 min @ race power 150–160 W (outdoor if dry)",
    "parts": [
@@ -4841,7 +4841,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -4865,7 +4865,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4889,7 +4889,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4913,7 +4913,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4937,7 +4937,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4960,7 +4960,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -4970,8 +4970,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-04",
-   "title": "Bike — indoor quality (Keiser) 1:30 (≈24 mi)",
-   "label": "indoor quality (Keiser) 1:30 (≈24 mi)",
+   "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
+   "label": "tempo (Keiser) 1:30 (≈24 mi)",
    "category": "bike",
    "details": "WU 15 · 2 × 25 min @ race power 150–160 W + 10 min sweet spot · aero/low position on Keiser, fuel as on race day",
    "parts": [
@@ -4984,7 +4984,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5008,7 +5008,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5032,7 +5032,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": true,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5050,7 +5050,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5074,7 +5074,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": true,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5084,8 +5084,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-07",
-   "title": "Bike — easy spin (Keiser) 45 min (≈12 mi)",
-   "label": "easy spin (Keiser) 45 min (≈12 mi)",
+   "title": "Bike — easy ride 45 min (≈12 mi)",
+   "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
@@ -5098,7 +5098,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -5108,10 +5108,10 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-08",
-   "title": "Bike — long ride OUTDOOR 3:15 (≈50 mi)",
-   "label": "long ride OUTDOOR 3:15 (≈50 mi)",
+   "title": "Bike — long ride 3:15 (≈50 mi)",
+   "label": "long ride 3:15 (≈50 mi)",
    "category": "bike",
-   "details": "LONG OUTDOOR RIDE ~50 mi: mostly Z2, rolling terrain (e.g. Sammamish–Issaquah–Fall City). Last 45 min @ race power. Full race nutrition + bottles. Fallback: 3:15 Keiser",
+   "details": "Best done outside, ~50 mi: mostly Z2, rolling terrain (e.g. Sammamish–Issaquah–Fall City). Last 45 min @ race power. Full race nutrition + bottles. Fallback: 3:15 Keiser",
    "parts": [
     {
      "cat": "bike",
@@ -5122,7 +5122,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": true,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -5146,7 +5146,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5170,7 +5170,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5194,7 +5194,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5218,7 +5218,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5241,7 +5241,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5251,8 +5251,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-11",
-   "title": "Bike — indoor quality (Keiser) 1:30 (≈24 mi)",
-   "label": "indoor quality (Keiser) 1:30 (≈24 mi)",
+   "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
+   "label": "tempo (Keiser) 1:30 (≈24 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 20 min @ 70.3 race power 150–160 W (≈80–84% FTP, re-cut after April test), 5 min easy · practise fuelling every 20 min",
    "parts": [
@@ -5265,7 +5265,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5289,7 +5289,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5313,7 +5313,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": true,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5331,7 +5331,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5355,7 +5355,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": true,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5365,8 +5365,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-14",
-   "title": "Bike — easy spin (Keiser) 45 min (≈12 mi)",
-   "label": "easy spin (Keiser) 45 min (≈12 mi)",
+   "title": "Bike — easy ride 45 min (≈12 mi)",
+   "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
@@ -5379,7 +5379,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -5389,10 +5389,10 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-15",
-   "title": "Bike — long ride OUTDOOR 3:00 (≈48 mi)",
-   "label": "long ride OUTDOOR 3:00 (≈48 mi)",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
    "category": "bike",
-   "details": "RACE-SIM OUTDOOR ~48 mi: 30 min Z2 · 2 × 45 min @ race power 150–160 W · Z2 to finish. Race kit, race nutrition, race-morning breakfast. Fallback: Keiser",
+   "details": "RACE SIM, outside if possible, ~48 mi: 30 min Z2 · 2 × 45 min @ race power 150–160 W · Z2 to finish. Race kit, race nutrition, race-morning breakfast. Fallback: Keiser",
    "parts": [
     {
      "cat": "bike",
@@ -5403,7 +5403,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": true,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -5427,7 +5427,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5451,7 +5451,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5475,7 +5475,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5499,7 +5499,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5522,7 +5522,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5532,8 +5532,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-18",
-   "title": "Bike — indoor quality (Keiser) 1:00 (≈16 mi)",
-   "label": "indoor quality (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — tempo (Keiser) 1:00 (≈16 mi)",
+   "label": "tempo (Keiser) 1:00 (≈16 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 8 min @ race power (4 min easy) · easy spin out",
    "parts": [
@@ -5546,7 +5546,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5570,7 +5570,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5594,7 +5594,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": true,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5612,7 +5612,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5636,7 +5636,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": true,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5646,8 +5646,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-22",
-   "title": "Bike — long ride OUTDOOR 1:45 (≈28 mi)",
-   "label": "long ride OUTDOOR 1:45 (≈28 mi)",
+   "title": "Bike — long ride 1:45 (≈28 mi)",
+   "label": "long ride 1:45 (≈28 mi)",
    "category": "bike",
    "details": "Outdoor taper ride ~28 mi: Z2 with 3 × 10 min @ race power. Final check of the race bike setup. Fallback: Keiser",
    "parts": [
@@ -5660,7 +5660,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": true,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -5684,7 +5684,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5708,7 +5708,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5732,7 +5732,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5756,7 +5756,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5766,8 +5766,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-25",
-   "title": "Bike — indoor quality (Keiser) 45 min (≈12 mi)",
-   "label": "indoor quality (Keiser) 45 min (≈12 mi)",
+   "title": "Bike — tempo (Keiser) 45 min (≈12 mi)",
+   "label": "tempo (Keiser) 45 min (≈12 mi)",
    "category": "bike",
    "details": "Openers: WU 15 · 3 × 3 min @ race power + 3 × 30 s fast spin · easy",
    "parts": [
@@ -5780,7 +5780,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5804,7 +5804,7 @@ export const planData = {
    "flags": {
     "brick": true,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5828,7 +5828,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": true,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5846,7 +5846,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5864,7 +5864,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5888,7 +5888,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5912,7 +5912,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": true,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": false
@@ -5922,8 +5922,8 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-29",
-   "title": "Bike — shakeout OUTDOOR 20 min (≈5 mi)",
-   "label": "shakeout OUTDOOR 20 min (≈5 mi)",
+   "title": "Bike — easy shakeout 20 min (≈5 mi)",
+   "label": "easy shakeout 20 min (≈5 mi)",
    "category": "bike",
    "details": "20 min easy with 3 × 30 s at race power; check gears, then bike check-in",
    "parts": [
@@ -5936,7 +5936,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": true,
+    "outdoorOk": true,
     "test": false,
     "optional": false,
     "locked": false
@@ -5970,7 +5970,7 @@ export const planData = {
    "flags": {
     "brick": false,
     "ows": false,
-    "outdoor": false,
+    "outdoorOk": false,
     "test": false,
     "optional": false,
     "locked": true

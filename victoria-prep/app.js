@@ -1,7 +1,7 @@
 import api from '../app-api.js';
 import { planData } from './plan-data.js';
 import { blockConfig } from './config.js';
-import { RACE, ZONES, KEY_DATES, GUARDRAILS, STRENGTH, WORKOUT_TYPES, GEAR } from './content.js';
+import { RACE, ZONES, KEY_DATES, GUARDRAILS, STRENGTH, WORKOUT_TYPES, GEAR, OUTDOOR_RIDE_GOAL, OUTDOOR_WINDOW_START } from './content.js';
 
 // ── Setup ────────────────────────────────────────────────────────────────────
 
@@ -188,12 +188,12 @@ function buildModel() {
     const dateKey = st.dateKey || s.dateKey;
     const linked = links[s.id] || [];
     const status = st.status === 'skipped' ? 'skipped' : st.status === 'done' || linked.length ? 'done' : null;
-    return { ...s, order, origKey: s.dateKey, dateKey, moved: dateKey !== s.dateKey, status, note: st.note || '', linked };
+    return { ...s, order, origKey: s.dateKey, dateKey, moved: dateKey !== s.dateKey, status, note: st.note || '', linked, outdoorSet: st.outdoor };
   });
   const extras = Object.entries(state.extras).map(([id, x], i) => ({
     id, extra: true, order: 10000 + i, dateKey: x.dateKey, origKey: x.dateKey, category: x.cat, title: x.title || CAT_LABEL[x.cat],
     label: x.title || CAT_LABEL[x.cat], details: '', note: x.note || '', parts: partsForExtra(x), flags: {}, status: 'done',
-    linked: x.activityId ? [x.activityId] : [], activityId: x.activityId || null,
+    linked: x.activityId ? [x.activityId] : [], activityId: x.activityId || null, outdoorSet: x.outdoor,
   }));
   const all = [...planned, ...extras];
   const byDay = {};
@@ -205,6 +205,23 @@ function buildModel() {
 
 const isTrainable = (s) => s.parts.length > 0 || s.category === 'ski';
 const isMissed = (s) => !s.extra && isTrainable(s) && !s.status && s.dateKey < todayKey;
+
+// ── Outdoor rides ────────────────────────────────────────────────────────────
+
+const isOutdoorActivity = (a) => a.category === 'bike' && !a.trainer && !/virtual/i.test(a.type);
+const isRide = (s) => s.category === 'bike';
+/** Done ride that happened outside: manual toggle wins, else any linked outdoor Strava ride. */
+function rodeOutside(s) {
+  if (!isRide(s) || s.status !== 'done') return false;
+  if (typeof s.outdoorSet === 'boolean') return s.outdoorSet;
+  return s.linked.map(getActivity).some((a) => a && isOutdoorActivity(a));
+}
+const outdoorCandidate = (s) => !s.extra && s.flags?.outdoorOk && !s.status && s.dateKey >= OUTDOOR_WINDOW_START && s.dateKey >= todayKey;
+
+function setOutdoor(id, value) {
+  if (state.extras[id]) state.extras[id].outdoor = value; else sessionState(id).outdoor = value;
+  commit();
+}
 
 function activityPart(act, plannedParts) {
   const minutes = act.duration / 60;
@@ -407,6 +424,14 @@ function renderProgress() {
       <span class="prog__num"><b>${fmtMetric(cat, mode, got)}</b> / ${fmtMetric(cat, mode, goal)} ${unitFor(cat, mode)}</span>
     </div>`;
   }).join('');
+  const outsideDone = model.all.filter(rodeOutside).length;
+  const outsideLeft = model.all.filter(outdoorCandidate).length;
+  const outsidePct = Math.min(100, (outsideDone / OUTDOOR_RIDE_GOAL) * 100);
+  const outdoorRow = `<div class="prog prog--bike prog--outdoor">
+      <span class="prog__label">Outside</span>
+      <div class="prog__bar" title="Outdoor rides — goal ${OUTDOOR_RIDE_GOAL} by race day"><i style="width:${outsidePct}%"></i></div>
+      <span class="prog__num"><b>${outsideDone}</b> / ${OUTDOOR_RIDE_GOAL} rides${outsideDone >= OUTDOOR_RIDE_GOAL ? ' ✓' : ''}</span>
+    </div>`;
   const modes = [['count', 'Workouts'], ['volume', 'Volume'], ['hours', 'Hours']];
   $('#progress').innerHTML = `
     <div class="panel__head">
@@ -415,8 +440,8 @@ function renderProgress() {
         ${modes.map(([m, l]) => `<button type="button" data-progress-mode="${m}" class="${m === mode ? 'is-on' : ''}">${l}</button>`).join('')}
       </div>
     </div>
-    <div class="prog-list">${rows}</div>
-    <p class="fine">Tick = where you should be by today. ${mode === 'hours' ? `Hours use Strava moving time when linked, else ${fmtInt(SWIM_YD_PER_HOUR)} yd swim / ${RUN_MI_PER_HOUR} mi run / planned bike time per hour.` : mode === 'volume' ? 'Indoor rides without distance count at 16 mph.' : 'Race day counts once in each discipline.'}</p>`;
+    <div class="prog-list">${rows}${outdoorRow}</div>
+    <p class="fine">Tick = where you should be by today. ${mode === 'hours' ? `Hours use Strava moving time when linked, else ${fmtInt(SWIM_YD_PER_HOUR)} yd swim / ${RUN_MI_PER_HOUR} mi run / planned bike time per hour.` : mode === 'volume' ? 'Indoor rides without distance count at 16 mph.' : 'Race day counts once in each discipline.'} Outside = done rides ridden outdoors${outsideLeft ? ` · ${outsideLeft} long/easy rides left that can go outside` : ''}.</p>`;
 }
 
 // ── Render: today ────────────────────────────────────────────────────────────
@@ -447,9 +472,11 @@ function renderToday() {
         <h3>${esc(s.title)}</h3>
         ${s.details ? `<p class="today-card__details">${esc(s.details)}</p>` : ''}
         ${s.note ? `<p class="today-card__note">“${esc(s.note)}”</p>` : ''}
+        ${outdoorCandidate(s) ? `<p class="outdoor-hint">☀ Can go outside — counts toward your ${OUTDOOR_RIDE_GOAL} outdoor rides</p>` : ''}
         <div class="btn-row">
           ${can ? `<button type="button" class="btn ${s.status === 'done' ? 'btn--go' : ''}" data-action="today-status" data-id="${esc(s.id)}" data-status="${s.status === 'done' ? '' : 'done'}">${s.status === 'done' ? '✓ Done' : 'Mark done'}</button>
           ${s.status !== 'done' ? `<button type="button" class="btn btn--ghost" data-action="today-status" data-id="${esc(s.id)}" data-status="${s.status === 'skipped' ? '' : 'skipped'}">${s.status === 'skipped' ? 'Undo skip' : 'Skip'}</button>` : ''}` : ''}
+          ${!READ_ONLY && isRide(s) && s.status === 'done' && !s.flags?.locked ? `<button type="button" class="btn ${rodeOutside(s) ? 'btn--go' : 'btn--ghost'}" data-action="today-outdoor" data-id="${esc(s.id)}" data-val="${rodeOutside(s) ? '0' : '1'}">${rodeOutside(s) ? '☀ Outside' : 'Rode outside?'}</button>` : ''}
           <button type="button" class="btn btn--ghost" data-sid="${esc(s.id)}">Details</button>
         </div>
       </article>`;
@@ -530,7 +557,7 @@ function chip(s) {
   const draggable = !READ_ONLY && !s.flags?.locked;
   return `<button type="button" class="${cls.join(' ')}" data-sid="${esc(s.id)}" ${draggable ? 'draggable="true"' : ''}>
     <span class="chip__label">${icon ? `<i>${icon}</i>` : ''}${esc(s.label)}</span>
-    <span class="chip__meta">${chipMeta(s)}${s.linked.length ? ' <em>STRAVA</em>' : ''}${s.extra ? ' <em>UNPLANNED</em>' : ''}${s.moved ? ' <em>MOVED</em>' : ''}${s.note ? ' <em>NOTE</em>' : ''}</span>
+    <span class="chip__meta">${chipMeta(s)}${rodeOutside(s) ? ' <em class="em-out">OUTSIDE</em>' : outdoorCandidate(s) ? ' <span class="chip__sun" title="Can go outside">☀</span>' : ''}${s.linked.length ? ' <em>STRAVA</em>' : ''}${s.extra ? ' <em>UNPLANNED</em>' : ''}${s.moved ? ' <em>MOVED</em>' : ''}${s.note ? ' <em>NOTE</em>' : ''}</span>
   </button>`;
 }
 
@@ -827,6 +854,16 @@ function openSession(id) {
       ${s.status ? `<button type="button" class="btn btn--ghost" data-action="status" data-status="">Reset</button>` : ''}
     </div>` : ''}
 
+    ${isRide(s) && s.status === 'done' && !s.flags?.locked ? `<div class="outdoor-row">
+      <span class="move__label">Where</span>
+      <div class="seg" role="group" aria-label="Indoor or outdoor">
+        <button type="button" ${READ_ONLY ? 'disabled' : ''} data-action="outdoor" data-val="0" class="${rodeOutside(s) ? '' : 'is-on'}">Indoors</button>
+        <button type="button" ${READ_ONLY ? 'disabled' : ''} data-action="outdoor" data-val="1" class="${rodeOutside(s) ? 'is-on' : ''}">☀ Outside</button>
+      </div>
+      ${typeof s.outdoorSet !== 'boolean' && rodeOutside(s) ? '<span class="fine">from Strava</span>' : ''}
+    </div>` : ''}
+    ${outdoorCandidate(s) ? `<p class="outdoor-hint">☀ Can go outside — counts toward your ${OUTDOOR_RIDE_GOAL} outdoor rides</p>` : ''}
+
     ${acts.length ? `<h3 class="sheet__sub">From Strava</h3>${acts.map((a) => activityCard(a)).join('')}` : ''}
     ${linkable.length ? `<label class="field"><span>Link a Strava activity</span>
       <select data-action="link-to-session"><option value="">Choose…</option>${linkable.map((a) => `<option value="${a.id}">${fmtDay(a.dateKey)} · ${esc(a.name)} · ${actSummary(a)}</option>`).join('')}</select></label>` : ''}
@@ -912,7 +949,7 @@ function openAdjust(extraId) {
     <form class="form" data-form="adjust">
       ${conflicts.map((s) => {
         const sug = suggestMoveDay(s, x.dateKey);
-        const def = heavy ? (sug && (s.category === 'run' || s.category === 'bike' || /long|quality|pyramid|threshold|test/i.test(s.title)) ? 'move' : 'skip') : 'keep';
+        const def = heavy ? (sug && (s.category === 'run' || s.category === 'bike' || /long|tempo|pyramid|threshold|test/i.test(s.title)) ? 'move' : 'skip') : 'keep';
         return `<div class="adjust-row chip--${s.category}">
           <b>${esc(s.label)}</b>
           <div class="pills">
@@ -1000,6 +1037,8 @@ document.addEventListener('click', (e) => {
     case 'add-from-activity': openAddForm({ activityId: t.dataset.aid }); break;
     case 'unlink': unlinkActivity(t.dataset.aid); commit(); toast('Unlinked — back in the inbox'); break;
     case 'status': setStatus(sid, t.dataset.status || null); break;
+    case 'outdoor': setOutdoor(sid, t.dataset.val === '1'); break;
+    case 'today-outdoor': setOutdoor(t.dataset.id, t.dataset.val === '1'); break;
     case 'nudge': moveSession(sid, addDays(model.byId[sid].dateKey, Number(t.dataset.days))); break;
     case 'move-back': moveSession(sid, model.byId[sid].origKey); break;
     case 'delete-extra': {
