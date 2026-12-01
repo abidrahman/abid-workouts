@@ -45,7 +45,7 @@ let todayKey = (DEBUG && params.get('today')) || dateToKey(new Date());
 // ── State ────────────────────────────────────────────────────────────────────
 
 function emptyState() {
-  return { updatedAt: 0, sessions: {}, extras: {}, activities: {}, gear: {}, customGear: [], ui: { progressMode: 'count' } };
+  return { updatedAt: 0, sessions: {}, extras: {}, activities: {}, gear: {}, customGear: [], gearHidden: {}, ui: { progressMode: 'count' } };
 }
 function normalizeState(s) {
   const base = emptyState();
@@ -53,7 +53,7 @@ function normalizeState(s) {
   return {
     ...base, ...s,
     sessions: s.sessions || {}, extras: s.extras || {}, activities: s.activities || {},
-    gear: s.gear || {}, customGear: Array.isArray(s.customGear) ? s.customGear : [],
+    gear: s.gear || {}, customGear: Array.isArray(s.customGear) ? s.customGear : [], gearHidden: s.gearHidden || {},
     ui: { ...base.ui, ...(s.ui || {}) },
   };
 }
@@ -419,6 +419,43 @@ function renderProgress() {
     <p class="fine">Tick = where you should be by today. ${mode === 'hours' ? `Hours use Strava moving time when linked, else ${fmtInt(SWIM_YD_PER_HOUR)} yd swim / ${RUN_MI_PER_HOUR} mi run / planned bike time per hour.` : mode === 'volume' ? 'Indoor rides without distance count at 16 mph.' : 'Race day counts once in each discipline.'}</p>`;
 }
 
+// ── Render: today ────────────────────────────────────────────────────────────
+
+function renderToday() {
+  const el = $('#today');
+  if (todayKey > blockConfig.raceKey) { el.hidden = true; return; }
+  el.hidden = false;
+  const before = todayKey < blockConfig.startKey;
+  const key = before ? blockConfig.startKey : todayKey;
+  const list = (model.byDay[key] || []);
+  const trainable = list.filter(isTrainable);
+  const done = trainable.filter((s) => s.status === 'done').length;
+  el.innerHTML = `
+    <div class="panel__head">
+      <div><h2>${before ? 'First workouts' : 'Today’s workouts'}</h2>
+      <p class="muted">${fmtDay(key)}${trainable.length ? ` · ${done}/${trainable.length} complete` : ''}</p></div>
+    </div>
+    ${list.length ? `<div class="today-list">${list.map((s) => {
+      const can = !READ_ONLY && isTrainable(s) && !s.extra && !before;
+      const meta = chipMeta(s);
+      return `<article class="today-card today-card--${s.category} ${s.status === 'done' ? 'is-done' : ''} ${s.status === 'skipped' ? 'is-skipped' : ''}">
+        <div class="today-card__top">
+          <span class="badge badge--${s.category}">${CAT_LABEL[s.category] || s.category}${s.flags?.optional ? ' · optional' : ''}</span>
+          ${meta ? `<span class="pill">${meta}</span>` : ''}
+          ${s.status === 'done' ? '<span class="tag tag--ok">Done</span>' : s.status === 'skipped' ? '<span class="tag">Skipped</span>' : ''}
+        </div>
+        <h3>${esc(s.title)}</h3>
+        ${s.details ? `<p class="today-card__details">${esc(s.details)}</p>` : ''}
+        ${s.note ? `<p class="today-card__note">“${esc(s.note)}”</p>` : ''}
+        <div class="btn-row">
+          ${can ? `<button type="button" class="btn ${s.status === 'done' ? 'btn--go' : ''}" data-action="today-status" data-id="${esc(s.id)}" data-status="${s.status === 'done' ? '' : 'done'}">${s.status === 'done' ? '✓ Done' : 'Mark done'}</button>
+          ${s.status !== 'done' ? `<button type="button" class="btn btn--ghost" data-action="today-status" data-id="${esc(s.id)}" data-status="${s.status === 'skipped' ? '' : 'skipped'}">${s.status === 'skipped' ? 'Undo skip' : 'Skip'}</button>` : ''}` : ''}
+          <button type="button" class="btn btn--ghost" data-sid="${esc(s.id)}">Details</button>
+        </div>
+      </article>`;
+    }).join('')}</div>` : '<p class="fine">No planned workouts — rest up.</p>'}`;
+}
+
 // ── Render: inbox ────────────────────────────────────────────────────────────
 
 function actSummary(a) {
@@ -594,14 +631,22 @@ function renderInfo() {
 
     <article class="panel">
       <h2>The build</h2>
-      <p class="fine">${counts.swim + 1} swims · ${counts.bike + 1} rides · ${counts.run + 1} runs · ${counts.strength} lifts (race counted in each) across ${planData.weeks.length - 1} weeks + a 3-day on-ramp.</p>
-      <div class="timeline">
-        <div class="timeline__now" style="left:${pctTime}%"></div>
-        ${phaseRuns().map((r) => {
-          const w = ((diffDays(r.start, r.end) + 1) / totalDays) * 100;
-          return `<div class="phase phase--${r.phase.toLowerCase().replace(/[^a-z]+/g, '-')}" style="width:${w}%" title="${esc(r.phase)}: ${fmtDay(r.start)} – ${fmtDay(r.end)}"><span>${esc(r.phase)}</span></div>`;
-        }).join('')}
-      </div>
+      <p class="fine">${counts.swim + 1} swims · ${counts.bike + 1} rides · ${counts.run + 1} runs · ${counts.strength} lifts across ${planData.weeks.length - 1} weeks + a 3-day on-ramp.</p>
+      <div class="build-bar" aria-hidden="true"><i style="width:${pctTime}%"></i></div>
+      <ol class="phases">${phaseRuns().map((r) => {
+        const now = todayKey >= r.start && todayKey <= r.end;
+        const past = todayKey > r.end;
+        const wks = r.weeks.filter((n) => n > 0);
+        return `<li class="phase ${now ? 'is-now' : ''} ${past ? 'is-past' : ''}">
+          <b>${esc(r.phase)}</b>
+          <span>${fmtDay(r.start)} – ${fmtDay(r.end)}</span>
+          <small>${wks.length ? `Wk ${wks[0]}${wks.length > 1 ? `–${wks.at(-1)}` : ''}` : 'On-ramp'}${now ? ' · now' : ''}</small>
+        </li>`;
+      }).join('')}</ol>
+    </article>
+
+    <article class="panel">
+      <h2>Key dates</h2>
       <ul class="keydates">${KEY_DATES.map(([k, t]) => `<li class="${k < todayKey ? 'is-past' : ''}"><time>${fmtDay(k)}</time><span>${esc(t)}</span></li>`).join('')}</ul>
     </article>
 
@@ -612,13 +657,19 @@ function renderInfo() {
   </div>
 
   <h2 class="section-title">Workout types</h2>
-  <div class="types">${WORKOUT_TYPES.map((t) => {
-    const n = planData.sessions.filter((s) => typeFor(s) === t).length;
-    return `<article class="type type--${t.cat}">
-      <header><h3>${esc(t.name)}</h3><span>${n}×</span></header>
-      <p>${esc(t.why)}</p>
-      <ul>${t.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
-    </article>`;
+  <div class="type-groups">${TYPE_GROUPS.map(([label, cats]) => {
+    const list = WORKOUT_TYPES.filter((t) => cats.includes(t.cat) && t.cat !== 'race');
+    return `<section class="type-group type-group--${cats[0]}">
+      <h3 class="type-group__title">${label}</h3>
+      ${list.map((t) => {
+        const n = planData.sessions.filter((s) => typeFor(s) === t).length;
+        return `<details class="type type--${t.cat}">
+          <summary><span class="type__name">${esc(t.name)}</span><span class="type__n">${n}×</span></summary>
+          <p>${esc(t.why)}</p>
+          <ul>${t.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+        </details>`;
+      }).join('')}
+    </section>`;
   }).join('')}</div>
 
   <article class="panel">
@@ -627,6 +678,8 @@ function renderInfo() {
   </article>`;
 }
 
+const TYPE_GROUPS = [['Swim', ['swim']], ['Bike', ['bike']], ['Run', ['run']], ['Strength &amp; other', ['strength', 'other', 'rest']]];
+
 const typeCache = new Map();
 function typeFor(s) {
   const key = s.id;
@@ -634,46 +687,67 @@ function typeFor(s) {
   return typeCache.get(key);
 }
 
+const gearHasItem = (g) => g.items.length > 0;
+
 function allGear() {
-  const groups = GEAR.map((g) => ({ group: g.group, items: g.items.map((i) => ({ ...i })) }));
+  const sections = GEAR.map((sec) => ({
+    ...sec,
+    groups: sec.groups.map((g) => ({ group: g.group, items: g.items.filter((i) => !state.gearHidden[i.id]).map((i) => ({ ...i })) })),
+  }));
   for (const c of state.customGear) {
-    let g = groups.find((x) => x.group === c.group);
-    if (!g) { g = { group: c.group, items: [] }; groups.push(g); }
+    const sec = sections.find((x) => x.section === (c.section || 'prep')) || sections[0];
+    let g = sec.groups.find((x) => x.group === c.group);
+    if (!g) { g = { group: c.group, items: [] }; sec.groups.push(g); }
     g.items.push({ ...c, custom: true });
   }
-  return groups;
+  return sections;
+}
+
+function gearItem(i) {
+  const isDone = !!state.gear[i.id]?.done;
+  const late = !isDone && i.by && i.by < todayKey;
+  return `<li class="gear-item ${isDone ? 'is-done' : ''}">
+    <label><input type="checkbox" data-gear="${esc(i.id)}" ${isDone ? 'checked' : ''} ${READ_ONLY ? 'disabled' : ''} />
+      <span><b>${esc(i.name)}</b>${i.note ? `<small>${esc(i.note)}</small>` : ''}</span></label>
+    ${i.by ? `<span class="by ${late ? 'is-late' : ''}">${fmtDay(i.by).slice(4)}</span>` : ''}
+    ${READ_ONLY ? '' : `<button type="button" class="gear-x" data-action="gear-remove" data-id="${esc(i.id)}" ${i.custom ? 'data-custom="1"' : ''} aria-label="Remove ${esc(i.name)}" title="Remove">×</button>`}
+  </li>`;
 }
 
 function renderGear() {
-  const groups = allGear();
-  const all = groups.flatMap((g) => g.items);
+  const sections = allGear();
+  const all = sections.flatMap((sec) => sec.groups.flatMap((g) => g.items));
   const got = all.filter((i) => state.gear[i.id]?.done).length;
+  const hiddenN = Object.keys(state.gearHidden).length;
   $('#tab-gear').innerHTML = `
-  <article class="panel">
-    <div class="panel__head"><h2>Gear &amp; logistics</h2><span class="tag">${got} / ${all.length} sorted</span></div>
+  <article class="panel gear-summary">
+    <div class="panel__head"><h2>Gear &amp; logistics</h2><span class="muted">${got} of ${all.length} sorted</span></div>
     <div class="prog__bar prog__bar--big"><i style="width:${all.length ? (got / all.length) * 100 : 0}%"></i></div>
-    ${READ_ONLY ? '' : `<form class="gear-add" data-form="gear-add">
-      <input name="name" placeholder="Add an item…" required maxlength="80" />
-      <select name="group">${groups.map((g) => `<option>${esc(g.group)}</option>`).join('')}</select>
-      <button class="btn" type="submit">Add</button>
-    </form>`}
+    ${hiddenN && !READ_ONLY ? `<p class="fine">${hiddenN} default item${hiddenN === 1 ? '' : 's'} removed · <button type="button" class="linkish" data-action="gear-restore">Restore</button></p>` : ''}
   </article>
-  <div class="gear-grid">${groups.map((g) => {
-    const done = g.items.filter((i) => state.gear[i.id]?.done).length;
-    return `<article class="panel gear-group">
-      <div class="panel__head"><h3>${esc(g.group)}</h3><span class="muted">${done}/${g.items.length}</span></div>
-      <ul>${g.items.sort((a, b) => (a.by || '9').localeCompare(b.by || '9')).map((i) => {
-        const isDone = !!state.gear[i.id]?.done;
-        const late = !isDone && i.by && i.by < todayKey;
-        return `<li class="gear-item ${isDone ? 'is-done' : ''}">
-          <label><input type="checkbox" data-gear="${esc(i.id)}" ${isDone ? 'checked' : ''} ${READ_ONLY ? 'disabled' : ''} />
-            <span><b>${esc(i.name)}</b>${i.note ? `<small>${esc(i.note)}</small>` : ''}</span></label>
-          ${i.by ? `<span class="by ${late ? 'is-late' : ''}">by ${fmtDay(i.by).slice(4)}</span>` : ''}
-          ${i.custom && !READ_ONLY ? `<button type="button" class="linkish" data-action="gear-remove" data-id="${esc(i.id)}" aria-label="Remove">✕</button>` : ''}
-        </li>`;
-      }).join('')}</ul>
-    </article>`;
-  }).join('')}</div>`;
+  ${sections.map((sec) => {
+    const items = sec.groups.flatMap((g) => g.items);
+    const done = items.filter((i) => state.gear[i.id]?.done).length;
+    return `<section class="gear-section" data-section="${sec.section}">
+      <header class="gear-section__head">
+        <div><h2>${esc(sec.label)}</h2><p class="muted">${esc(sec.blurb)}</p></div>
+        <span class="muted">${done} / ${items.length}</span>
+      </header>
+      <div class="gear-grid">${sec.groups.map((g) => {
+        const gd = g.items.filter((i) => state.gear[i.id]?.done).length;
+        return `<article class="panel gear-group">
+          <div class="panel__head"><h3>${esc(g.group)}</h3><span class="muted">${gd}/${g.items.length}</span></div>
+          <ul>${[...g.items].sort((a, b) => (a.by || '9').localeCompare(b.by || '9')).map(gearItem).join('')}</ul>
+          ${READ_ONLY ? '' : `<form class="gear-add" data-form="gear-add">
+            <input type="hidden" name="section" value="${sec.section}" />
+            <input type="hidden" name="group" value="${esc(g.group)}" />
+            <input name="name" placeholder="Add item…" required maxlength="80" aria-label="Add to ${esc(sec.label)} ${esc(g.group)}" />
+            <button class="gear-add__btn" type="submit" aria-label="Add">+</button>
+          </form>`}
+        </article>`;
+      }).join('')}</div>
+    </section>`;
+  }).join('')}`;
 }
 
 // ── Sheet: session detail ────────────────────────────────────────────────────
@@ -880,6 +954,7 @@ function toast(msg, action) {
 function renderAll() {
   buildModel();
   renderHeader();
+  renderToday();
   renderProgress();
   renderInbox();
   renderCalendar();
@@ -934,7 +1009,11 @@ document.addEventListener('click', (e) => {
     }
     case 'edit-extra': openAddForm({ extraId: sid }); break;
     case 'gear-remove':
-      state.customGear = state.customGear.filter((g) => g.id !== t.dataset.id); delete state.gear[t.dataset.id]; commit(); break;
+      if (t.dataset.custom) state.customGear = state.customGear.filter((g) => g.id !== t.dataset.id);
+      else state.gearHidden[t.dataset.id] = true;
+      delete state.gear[t.dataset.id]; commit(); break;
+    case 'gear-restore': state.gearHidden = {}; commit(); break;
+    case 'today-status': setStatus(t.dataset.id, t.dataset.status || null); break;
     case 'close': closeSheet(); break;
     case 'show-past': showPastWeeks = true; renderCalendar(); break;
   }
@@ -973,8 +1052,11 @@ document.addEventListener('submit', (e) => {
   } else if (form.dataset.form === 'adjust') applyAdjust(form);
   else if (form.dataset.form === 'gear-add') {
     const f = new FormData(form);
-    state.customGear.push({ id: `c-${Date.now().toString(36)}`, name: String(f.get('name')).trim(), group: f.get('group') });
+    const name = String(f.get('name')).trim();
+    if (!name) return;
+    state.customGear.push({ id: `c-${Date.now().toString(36)}`, name, section: f.get('section'), group: f.get('group') });
     commit();
+    document.querySelector(`[data-section="${f.get('section')}"] [name="group"][value="${CSS.escape(f.get('group'))}"]`)?.form.querySelector('[name="name"]').focus();
   }
 });
 

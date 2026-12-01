@@ -173,9 +173,12 @@ A separate app for the Jan 1 – May 30, 2027 block, hosted at
 `https://abidrahman.github.io/abid-workouts/victoria-prep/`. The fall site at
 `/` is untouched.
 
-- **Tabs:** Calendar (drag/move workouts, weekly stats per week, Strava inbox,
-  progress bars with a Workouts / Volume / Hours toggle), Info (race facts,
-  guardrails, every workout type) and Gear list (checkable, with custom items).
+- **Tabs:** Calendar (Today's workouts panel, drag/move workouts, weekly stats
+  per week, Strava inbox, progress bars with a Workouts / Volume / Hours
+  toggle), Info (race facts, phases, key dates, guardrails, workout types by
+  discipline) and Gear list (Prep and Race day sections; check off, add or
+  remove items inline in each group).
+- **Theme:** white minimalist, Inter font, discipline colours only as accents.
 - **Hours assumptions:** Strava moving time when linked; otherwise planned time,
   or 2,500 yd swim, 6 mi run and 16 mi ride = 1 h when only distance is known.
 - **Unplanned workouts:** `+ Add workout`, the `+` on any day, or `+ Unplanned` on

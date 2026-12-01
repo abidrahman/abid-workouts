@@ -5949,7 +5949,7 @@ export const planData = {
    "title": "IRONMAN 70.3 Victoria",
    "label": "RACE DAY — 70.3 Victoria",
    "category": "race",
-   "details": "1.2 mi swim (Elk Lake, wetsuit) · 56 mi bike · 13.1 mi run. Swim: start controlled, sight every 6–8 strokes, settle to aerobic-plus. Bike: race power 150–160 W (re-cut from the Apr 6 FTP test), first 20 min at ~145 W, cap HR ~150, fuel 60–80 g carbs/hr from minute 15. Run: first 3 mi at easy-plus (~9:00–9:30/mi), walk aid stations, only press after mile 9 if shins are quiet. Victoria is the dress rehearsal for Tri-Cities — finish strong, not wrecked.",
+   "details": "1.2 mi swim (Elk Lake, wetsuit) · 56 mi bike · 13.1 mi run. Swim: start controlled, sight every 6–8 strokes, settle to aerobic-plus. Bike: race power 150–160 W (re-cut from the Apr 6 FTP test), first 20 min at ~145 W, cap HR ~150, fuel 60–80 g carbs/hr from minute 15. Run: first 3 mi at easy-plus (~9:00–9:30/mi), walk aid stations, only press after mile 9 if shins are quiet. Finish strong, not wrecked.",
    "parts": [
     {
      "cat": "swim",

@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="IRONMAN 70.3 Victoria prep — Jan 1 to May 30, 2027." />
-    <meta name="theme-color" content="#121212" />
+    <meta name="theme-color" content="#ffffff" />
     <title>70.3 Victoria Prep</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
@@ -26,18 +26,18 @@
         <div class="countdown" id="countdown"></div>
       </div>
       <div class="archive-banner" id="archive-banner" hidden>
-        ARCHIVED · read-only record of the Victoria 70.3 build
+        Archived · read-only record of the Victoria 70.3 build
       </div>
       <nav class="tabs" aria-label="Sections">
         <a href="#calendar" data-tab="calendar">Calendar</a>
         <a href="#info" data-tab="info">Info</a>
         <a href="#gear" data-tab="gear">Gear list</a>
       </nav>
-      <div class="hazard" aria-hidden="true"></div>
     </header>
 
     <main>
       <section class="tab-panel" id="tab-calendar" data-panel="calendar">
+        <section class="panel today" id="today" aria-label="Today's workouts"></section>
         <section class="panel progress" id="progress" aria-label="Prep progress"></section>
         <section class="panel inbox" id="inbox" aria-label="Strava inbox"></section>
         <div class="cal-toolbar">

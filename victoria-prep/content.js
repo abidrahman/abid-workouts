@@ -13,7 +13,6 @@ export const RACE = {
     ['Typical cutoffs', 'Swim ~1:10 · bike ~5:30 cumulative · finish 8:30 (verify in the athlete guide)'],
     ['Water temp', 'Usually ~60–64°F late May'],
     ['Getting there', 'Ferry (Tsawwassen → Swartz Bay or Port Angeles → Victoria) or floatplane; passport needed'],
-    ['Next race', 'IRONMAN 70.3 Tri-Cities, late Sep 2027 — Victoria is the stepping stone'],
   ],
 };
 
@@ -133,66 +132,87 @@ export const WORKOUT_TYPES = [
 ];
 
 // `by` = date it should be sorted by (drives the "needed by" badge).
+// Item ids are stable keys for saved check-offs — don't rename them.
 export const GEAR = [
-  { group: 'Bike', items: [
-    { id: 'bike-tune', name: 'Bike tune-up', note: 'Before outdoor season: drivetrain, cables, brake pads', by: '2027-04-15' },
-    { id: 'bike-tires', name: 'Race tires + spare tubes', note: 'Fresh tires for race day; 2 tubes', by: '2027-05-01' },
-    { id: 'bike-flat-kit', name: 'Saddle bag + CO2 + levers + multitool', note: 'Practise a tube change once', by: '2027-04-20' },
-    { id: 'bike-bottles', name: 'Bottle cages + 2–3 bottles', note: 'Rear or frame; hydration for 3 h', by: '2027-04-20' },
-    { id: 'bike-aero', name: 'Clip-on aero bars', note: 'Fit them early and ride them indoors', by: '2027-03-01' },
-    { id: 'bike-fit', name: 'Bike fit (with aero bars)', note: 'After the aero bars go on', by: '2027-03-15' },
-    { id: 'bike-computer', name: 'GPS bike computer', note: 'Race power + nutrition alerts', by: '2027-04-01' },
-    { id: 'bike-power', name: 'Power pedals / power meter', note: 'Outdoor power for pacing 150–160 W', by: '2027-04-01' },
-    { id: 'bike-lights', name: 'Front + rear lights', note: 'Spring roads', by: '2027-04-20' },
-    { id: 'bike-helmet', name: 'Helmet check / replace', note: 'Race-legal, under ~5 yrs old', by: '2027-04-20' },
-    { id: 'bike-shoes', name: 'Bike shoes + cleats check', note: 'Match the pedals', by: '2027-04-01' },
+  { section: 'prep', label: 'Prep', blurb: 'What you need to train well between now and race week.', groups: [
+    { group: 'Swim', items: [
+      { id: 'swim-fins', name: 'Short fins', note: 'Technique days', by: '2027-01-03' },
+      { id: 'swim-snorkel', name: 'Centre-mount snorkel', note: 'Technique days', by: '2027-01-03' },
+      { id: 'swim-paddles', name: 'Small paddles', note: 'For pull sets', by: '2027-01-04' },
+      { id: 'swim-wetsuit', name: 'Full-sleeve wetsuit', note: 'Get it before the first OWS (Apr 30); try it in the pool', by: '2027-04-15' },
+      { id: 'swim-neoprene', name: 'Neoprene cap + booties', note: 'For lake swims under 58°F', by: '2027-04-25' },
+      { id: 'swim-towfloat', name: 'Tow float', note: 'Every lake swim', by: '2027-04-25' },
+      { id: 'swim-antifog', name: 'Anti-fog spray', note: '', by: '2027-04-25' },
+    ] },
+    { group: 'Bike', items: [
+      { id: 'bike-aero', name: 'Clip-on aero bars', note: 'Fit them early and ride them indoors', by: '2027-03-01' },
+      { id: 'bike-fit', name: 'Bike fit (with aero bars)', note: 'After the aero bars go on', by: '2027-03-15' },
+      { id: 'bike-power', name: 'Power pedals / power meter', note: 'Outdoor power for pacing 150–160 W', by: '2027-04-01' },
+      { id: 'bike-computer', name: 'GPS bike computer', note: 'Race power + nutrition alerts', by: '2027-04-01' },
+      { id: 'bike-shoes', name: 'Bike shoes + cleats check', note: 'Match the pedals', by: '2027-04-01' },
+      { id: 'bike-tune', name: 'Bike tune-up', note: 'Before outdoor season: drivetrain, cables, brake pads', by: '2027-04-15' },
+      { id: 'bike-flat-kit', name: 'Saddle bag + CO2 + levers + multitool', note: 'Practise a tube change once', by: '2027-04-20' },
+      { id: 'bike-bottles', name: 'Bottle cages + 2–3 bottles', note: 'Hydration for 3 h', by: '2027-04-20' },
+      { id: 'bike-lights', name: 'Front + rear lights', note: 'Spring roads', by: '2027-04-20' },
+      { id: 'bike-helmet', name: 'Helmet check / replace', note: 'Race-legal, under ~5 yrs old', by: '2027-04-20' },
+    ] },
+    { group: 'Run', items: [
+      { id: 'run-shoes', name: 'Training shoes (fit orthotics)', note: 'New pair for the build', by: '2027-01-01' },
+    ] },
+    { group: 'Nutrition', items: [
+      { id: 'nut-recovery', name: 'Recovery protein', note: 'After long days', by: '2027-01-01' },
+      { id: 'nut-gels', name: 'Gels / chews to test', note: 'Test on every ride ≥ 2 h. Find out what the course serves', by: '2027-02-01' },
+      { id: 'nut-drink', name: 'Drink mix / electrolytes', note: 'Carb drink for the bike', by: '2027-02-01' },
+      { id: 'nut-salt', name: 'Salt tabs', note: '', by: '2027-04-01' },
+    ] },
+    { group: 'Tech & recovery', items: [
+      { id: 'rec-roller', name: 'Foam roller', note: '', by: '2027-01-01' },
+      { id: 'tech-hr', name: 'Chest HR strap', note: 'Accurate HR on the Keiser and bricks', by: '2027-01-04' },
+      { id: 'rec-massage', name: 'Massage gun', note: 'Calves and shins', by: '2027-02-01' },
+      { id: 'rec-compression', name: 'Compression socks', note: 'Long days and travel', by: '2027-02-15' },
+      { id: 'tech-watch', name: 'Watch multisport mode set up', note: 'Practise transitions on bricks', by: '2027-04-01' },
+    ] },
+    { group: 'Logistics', items: [
+      { id: 'log-register-vic', name: 'Register for 70.3 Victoria', note: '', by: '2027-01-01' },
+      { id: 'log-hotel', name: 'Book accommodation (Victoria)', note: 'Near Elk Lake or downtown', by: '2027-01-31' },
+      { id: 'log-passport', name: 'Passport valid', note: '', by: '2027-02-01' },
+      { id: 'log-ferry', name: 'Book ferry / travel', note: 'Bike-friendly sailing May 28', by: '2027-03-01' },
+      { id: 'log-bike-travel', name: 'Bike transport plan', note: 'Rack or bike box', by: '2027-04-15' },
+      { id: 'log-insurance', name: 'Travel / medical insurance (Canada)', note: '', by: '2027-05-15' },
+    ] },
   ] },
-  { group: 'Swim', items: [
-    { id: 'swim-wetsuit', name: 'Full-sleeve wetsuit', note: 'Get it before the first OWS (Apr 30); try it in the pool', by: '2027-04-15' },
-    { id: 'swim-neoprene', name: 'Neoprene cap + booties', note: 'For lake swims under 58°F', by: '2027-04-25' },
-    { id: 'swim-goggles', name: 'Tinted + clear open-water goggles', note: 'Sunny vs overcast race morning', by: '2027-04-25' },
-    { id: 'swim-antifog', name: 'Anti-fog spray', note: '', by: '2027-04-25' },
-    { id: 'swim-paddles', name: 'Small paddles', note: 'For pull sets', by: '2027-01-04' },
-    { id: 'swim-fins', name: 'Short fins', note: 'Technique days', by: '2027-01-03' },
-    { id: 'swim-snorkel', name: 'Centre-mount snorkel', note: 'Technique days', by: '2027-01-03' },
-    { id: 'swim-towfloat', name: 'Tow float', note: 'Every lake swim', by: '2027-04-25' },
-    { id: 'swim-glide', name: 'Anti-chafe (neck) + wetsuit lube', note: '', by: '2027-04-25' },
-  ] },
-  { group: 'Run', items: [
-    { id: 'run-shoes', name: 'Run shoes (fit orthotics)', note: 'New pair for the build; second pair for race day', by: '2027-01-01' },
-    { id: 'run-laces', name: 'Elastic laces', note: 'Faster T2', by: '2027-04-01' },
-    { id: 'run-belt', name: 'Race belt', note: 'Number + gels', by: '2027-05-01' },
-    { id: 'run-visor', name: 'Visor / cap', note: '', by: '2027-05-01' },
-  ] },
-  { group: 'Race kit', items: [
-    { id: 'kit-trisuit', name: 'Tri suit', note: 'Wear it on long brick days and OWS #7', by: '2027-04-15' },
-    { id: 'kit-sunglasses', name: 'Sunglasses', note: '', by: '2027-04-20' },
-    { id: 'kit-bag', name: 'Transition bag + towel', note: '', by: '2027-05-15' },
-    { id: 'kit-sunscreen', name: 'Sport sunscreen', note: '', by: '2027-05-15' },
-  ] },
-  { group: 'Nutrition', items: [
-    { id: 'nut-gels', name: 'Gels / chews (race brand)', note: 'Test on every ride ≥ 2 h. Find out what the race course serves', by: '2027-02-01' },
-    { id: 'nut-drink', name: 'Drink mix / electrolytes', note: 'Carb drink for the bike', by: '2027-02-01' },
-    { id: 'nut-salt', name: 'Salt tabs', note: '', by: '2027-04-01' },
-    { id: 'nut-recovery', name: 'Recovery protein', note: 'After long days', by: '2027-01-01' },
-    { id: 'nut-plan', name: 'Written race nutrition plan', note: 'g carbs/hr, when and what', by: '2027-05-01' },
-  ] },
-  { group: 'Tech', items: [
-    { id: 'tech-hr', name: 'Chest HR strap', note: 'For accurate HR on Keiser and bricks', by: '2027-01-04' },
-    { id: 'tech-watch', name: 'Watch multisport mode set up', note: 'Practise transitions on bricks', by: '2027-04-01' },
-  ] },
-  { group: 'Logistics', items: [
-    { id: 'log-register-vic', name: 'Register for 70.3 Victoria', note: '', by: '2027-01-01' },
-    { id: 'log-hotel', name: 'Book accommodation (Victoria)', note: 'Near Elk Lake or downtown', by: '2027-01-31' },
-    { id: 'log-ferry', name: 'Book ferry / travel', note: 'Bike-friendly sailing May 28', by: '2027-03-01' },
-    { id: 'log-passport', name: 'Passport valid', note: '', by: '2027-02-01' },
-    { id: 'log-bike-travel', name: 'Bike transport plan', note: 'Rack or bike box', by: '2027-04-15' },
-    { id: 'log-register-tc', name: 'Register for 70.3 Tri-Cities', note: 'Late Sep 2027', by: '2027-03-01' },
-    { id: 'log-insurance', name: 'Travel / medical insurance (Canada)', note: '', by: '2027-05-15' },
-  ] },
-  { group: 'Recovery', items: [
-    { id: 'rec-roller', name: 'Foam roller', note: '', by: '2027-01-01' },
-    { id: 'rec-massage', name: 'Massage gun', note: 'Calves and shins', by: '2027-02-01' },
-    { id: 'rec-compression', name: 'Compression socks', note: 'Long days and travel', by: '2027-02-15' },
+  { section: 'race', label: 'Race day', blurb: 'Packed, tested and ready by race week.', groups: [
+    { group: 'Swim', items: [
+      { id: 'swim-goggles', name: 'Tinted + clear open-water goggles', note: 'Sunny vs overcast race morning', by: '2027-04-25' },
+      { id: 'swim-glide', name: 'Anti-chafe (neck) + wetsuit lube', note: '', by: '2027-04-25' },
+      { id: 'race-swim-pack', name: 'Swim bag packed', note: 'Wetsuit, both goggles, race cap, timing chip', by: '2027-05-27' },
+    ] },
+    { group: 'Bike', items: [
+      { id: 'bike-tires', name: 'Race tires + spare tubes', note: 'Fresh tires, ~50 mi on them before race day', by: '2027-05-01' },
+      { id: 'race-bike-check', name: 'Race-week bike check', note: 'Gears, brakes, bolts, tire pressure, chain lubed', by: '2027-05-24' },
+      { id: 'race-bike-pump', name: 'Floor pump for race morning', note: '', by: '2027-05-27' },
+    ] },
+    { group: 'Run', items: [
+      { id: 'race-run-shoes', name: 'Race shoes broken in', note: '~30 mi in them, orthotics fitted', by: '2027-05-01' },
+      { id: 'run-laces', name: 'Elastic laces', note: 'Faster T2', by: '2027-04-01' },
+      { id: 'run-belt', name: 'Race belt', note: 'Number + gels', by: '2027-05-01' },
+      { id: 'run-visor', name: 'Visor / cap', note: '', by: '2027-05-01' },
+    ] },
+    { group: 'Nutrition', items: [
+      { id: 'nut-plan', name: 'Written race nutrition plan', note: 'g carbs/hr, when and what', by: '2027-05-01' },
+      { id: 'race-nut-breakfast', name: 'Race-morning breakfast', note: 'Same as your long-brick breakfast, ~3 h before the start', by: '2027-05-15' },
+      { id: 'race-nut-pack', name: 'Race nutrition packed', note: 'Bottles mixed, gels on the bike, gels in the belt', by: '2027-05-29' },
+    ] },
+    { group: 'Kit', items: [
+      { id: 'kit-trisuit', name: 'Tri suit', note: 'Wear it on long brick days and OWS', by: '2027-04-15' },
+      { id: 'kit-sunglasses', name: 'Sunglasses', note: '', by: '2027-04-20' },
+      { id: 'kit-bag', name: 'Transition bag + towel', note: '', by: '2027-05-15' },
+      { id: 'kit-sunscreen', name: 'Sport sunscreen', note: '', by: '2027-05-15' },
+    ] },
+    { group: 'Logistics', items: [
+      { id: 'race-guide', name: 'Read the athlete guide', note: 'Cutoffs, course maps, check-in times, transition rules', by: '2027-05-20' },
+      { id: 'race-docs', name: 'Passport + ID + race confirmation packed', note: '', by: '2027-05-27' },
+      { id: 'race-checkin', name: 'Athlete + bike check-in', note: 'Saturday May 29', by: '2027-05-29' },
+    ] },
   ] },
 ];

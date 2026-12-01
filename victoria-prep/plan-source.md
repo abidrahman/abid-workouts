@@ -5,7 +5,7 @@
 <!-- Day lines must keep the format: - **Mon Jan 4:** **Title** (details) **+** **Title 2** (details) -->
 
 
-Stepping-stone build toward Tri-Cities 70.3 (Sep 2027): aerobic, swim-led, run-light. Working numbers: CSS 1:45/100 yd · Bike Z2 104–140 W / 130–145 bpm, sweet spot 164–173 W (FTP ~190 W, retested Jan 5 and Apr 6) · Run easy ~9:30–10:15/mi. Indoor rides are on the gym Keiser bikes.
+Five-month build to IRONMAN 70.3 Victoria (May 30, 2027): aerobic, swim-led, run-light. Working numbers: CSS 1:45/100 yd · Bike Z2 104–140 W / 130–145 bpm, sweet spot 164–173 W (FTP ~190 W, retested Jan 5 and Apr 6) · Run easy ~9:30–10:15/mi. Indoor rides are on the gym Keiser bikes.
 
 **Weekly shape:** Mon swim threshold + S-FULL-A · Tue Keiser quality ride + short brick run · Wed 50s swim + strength B · **Thu rest** · Fri long swim (+ easy spin from Feb) · Sat long ride (+ short brick from Apr) · Sun long run + optional technique swim.
 
@@ -309,4 +309,4 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 - **Thu May 27:** **Rest** (Rest + pack. Bike check: tyres, chain, bottles, nutrition laid out)
 - **Fri May 28:** **Travel → Victoria** (Ferry/flight to Victoria. Athlete check-in if open) **+** **Run — shakeout 1.5 mi** (15 min very easy + 4 × 20 s strides)
 - **Sat May 29:** **OWS #9 — Elk Lake practice swim 600 yd** (10–15 min at the race venue: feel the water temp, sight the buoys/exit) **+** **Bike — shakeout OUTDOOR 20 min (≈5 mi)** (20 min easy with 3 × 30 s at race power; check gears, then bike check-in)
-- **Sun May 30:** **IRONMAN 70.3 Victoria** (1.2 mi swim (Elk Lake, wetsuit) · 56 mi bike · 13.1 mi run. Swim: start controlled, sight every 6–8 strokes, settle to aerobic-plus. Bike: race power 150–160 W (re-cut from the Apr 6 FTP test), first 20 min at ~145 W, cap HR ~150, fuel 60–80 g carbs/hr from minute 15. Run: first 3 mi at easy-plus (~9:00–9:30/mi), walk aid stations, only press after mile 9 if shins are quiet. Victoria is the dress rehearsal for Tri-Cities — finish strong, not wrecked.)
+- **Sun May 30:** **IRONMAN 70.3 Victoria** (1.2 mi swim (Elk Lake, wetsuit) · 56 mi bike · 13.1 mi run. Swim: start controlled, sight every 6–8 strokes, settle to aerobic-plus. Bike: race power 150–160 W (re-cut from the Apr 6 FTP test), first 20 min at ~145 W, cap HR ~150, fuel 60–80 g carbs/hr from minute 15. Run: first 3 mi at easy-plus (~9:00–9:30/mi), walk aid stations, only press after mile 9 if shins are quiet. Finish strong, not wrecked.)
