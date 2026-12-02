@@ -1,5 +1,24 @@
 [
   {
+    "id": "21196316535",
+    "name": "Afternoon Run",
+    "type": "Run",
+    "sportType": "Run",
+    "startTime": "2026-12-01T16:09:01Z",
+    "duration": 1627,
+    "elapsed": 1627,
+    "distance": 5021.4,
+    "elevationGain": 0,
+    "avgHr": 161.1,
+    "maxHr": 195,
+    "avgWatts": 253.2,
+    "weightedWatts": 258,
+    "avgSpeed": 3.086,
+    "cadence": 81.6,
+    "kudosCount": 1,
+    "commentCount": 0
+  },
+  {
     "id": "21179606387",
     "name": "Lunch Swim",
     "type": "Swim",
