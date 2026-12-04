@@ -1,5 +1,22 @@
 [
   {
+    "id": "21221877041",
+    "name": "Afternoon Weight Training",
+    "type": "WeightTraining",
+    "sportType": "WeightTraining",
+    "startTime": "2026-12-03T17:23:06Z",
+    "duration": 3657,
+    "elapsed": 3657,
+    "distance": 0,
+    "elevationGain": 0,
+    "avgHr": 107.2,
+    "maxHr": 145,
+    "avgSpeed": 0,
+    "kudosCount": 0,
+    "commentCount": 0,
+    "trainer": true
+  },
+  {
     "id": "21209166895",
     "name": "Afternoon Swim",
     "type": "Swim",
