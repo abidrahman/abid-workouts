@@ -1,5 +1,24 @@
 [
   {
+    "id": "21241055655",
+    "name": "Morning Run",
+    "type": "Run",
+    "sportType": "Run",
+    "startTime": "2026-12-05T09:35:42Z",
+    "duration": 2457,
+    "elapsed": 2473,
+    "distance": 7944.7,
+    "elevationGain": 98.5,
+    "avgHr": 162.7,
+    "maxHr": 182,
+    "avgWatts": 268.5,
+    "weightedWatts": 272,
+    "avgSpeed": 3.233,
+    "cadence": 80.7,
+    "kudosCount": 1,
+    "commentCount": 0
+  },
+  {
     "id": "21230354349",
     "name": "Lunch Swim",
     "type": "Swim",
