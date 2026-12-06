@@ -15,8 +15,8 @@
     "weightedWatts": 272,
     "avgSpeed": 3.233,
     "cadence": 80.7,
-    "kudosCount": 1,
-    "commentCount": 0
+    "kudosCount": 2,
+    "commentCount": 1
   },
   {
     "id": "21230354349",
@@ -32,7 +32,7 @@
     "maxHr": 170,
     "avgSpeed": 0.799,
     "cadence": 20,
-    "kudosCount": 0,
+    "kudosCount": 1,
     "commentCount": 0,
     "trainer": true
   },
