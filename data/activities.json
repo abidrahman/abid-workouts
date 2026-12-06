@@ -1,5 +1,22 @@
 [
   {
+    "id": "21254314526",
+    "name": "Morning Ride",
+    "type": "Ride",
+    "sportType": "Ride",
+    "startTime": "2026-12-06T10:26:21Z",
+    "duration": 6402,
+    "elapsed": 6402,
+    "distance": 0,
+    "elevationGain": 0,
+    "avgHr": 136,
+    "maxHr": 164,
+    "avgSpeed": 0,
+    "kudosCount": 0,
+    "commentCount": 0,
+    "trainer": true
+  },
+  {
     "id": "21241055655",
     "name": "Morning Run",
     "type": "Run",
