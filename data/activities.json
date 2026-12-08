@@ -1,5 +1,23 @@
 [
   {
+    "id": "21267803535",
+    "name": "Afternoon Swim",
+    "type": "Swim",
+    "sportType": "Swim",
+    "startTime": "2026-12-07T16:33:14Z",
+    "duration": 2718,
+    "elapsed": 3256,
+    "distance": 2194.6,
+    "elevationGain": 0,
+    "avgHr": 142.6,
+    "maxHr": 168,
+    "avgSpeed": 0.807,
+    "cadence": 20.4,
+    "kudosCount": 0,
+    "commentCount": 0,
+    "trainer": true
+  },
+  {
     "id": "21254314526",
     "name": "Morning Ride",
     "type": "Ride",
