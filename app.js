@@ -2370,6 +2370,103 @@ function getSessionDetailBlocks(session, workoutBlocks) {
   return [{ title: "The session", items: ["Follow the session as written on the calendar."] }];
 }
 
+const stravaSummaryEmojiByCategory = {
+  swim: "🏊",
+  run: "🏃",
+  bike: "🚴",
+  strength: "🏋️",
+  cardio: "🥾",
+  mobility: "🧘",
+};
+
+// "A1 · Smith Bulgarian split squat — 4 × 8 per leg, heavier than Full body A"
+// becomes "Smith Bulgarian split squat 4 × 8 per leg".
+function formatStrengthExerciseForSummary(exercise) {
+  return String(exercise)
+    .replace(/^[^·]*·\s*/, "")
+    .replace(/\s+—\s+/, " ")
+    .split(",")[0]
+    .trim();
+}
+
+function getStravaSummaryPlanLines(session) {
+  if (session.categories.includes("strength")) {
+    const template = getStrengthTemplateForSession(session);
+    if (template) {
+      return template.exercises
+        .filter((exercise) => !/^warm-?up\b/i.test(exercise))
+        .map(formatStrengthExerciseForSummary);
+    }
+  }
+
+  const sentences = splitNoteIntoSentences(session.note);
+  const steps = sentences.filter((sentence) => prescriptionStepPattern.test(sentence));
+  return steps.length ? steps : sentences.slice(0, 2);
+}
+
+// Context + plan only: Strava already has the time, distance and pace.
+function buildSessionStravaSummary(session) {
+  const plannedDateKey = session.plannedDateKey ?? session.dateKey;
+  const weekEntry = weekByDateKey[plannedDateKey];
+  const emoji = stravaSummaryEmojiByCategory[getCalendarSessionCompactCategory(session)] ?? "💪";
+  const date = parseCalendarDateKey(session.dateKey);
+  const dayLabel = `${calendarWeekdayNames[date.getDay()]}, ${calendarMonthNames[date.getMonth()].slice(0, 3)} ${date.getDate()}`;
+  const weekLabel = weekEntry ? `Week ${weekEntry.week} of ${planWeeks.length} · ${weekEntry.theme}` : null;
+  const planLines = getStravaSummaryPlanLines(session);
+
+  return [
+    `${emoji} ${session.title}`,
+    [dayLabel, weekLabel].filter(Boolean).join(" · "),
+    ...(planLines.length ? ["", ...planLines.map((line) => `• ${line.replace(/\.$/, "")}`)] : []),
+  ].join("\n");
+}
+
+function renderStravaSummarySection(session) {
+  return `
+    <section class="calendar-detail__section calendar-detail__strava-summary">
+      <div class="calendar-detail__strava-summary-head">
+        <h4>Strava recap</h4>
+        <button class="button button--small" type="button" data-copy-strava-summary="${escapeHtml(session.id)}">
+          Copy
+        </button>
+      </div>
+      <pre class="calendar-detail__strava-summary-text">${escapeHtml(buildSessionStravaSummary(session))}</pre>
+    </section>
+  `;
+}
+
+async function copyStravaSummary(sessionId, button) {
+  const context = getCalendarSessionContext(sessionId);
+  if (!context) return;
+
+  const text = buildSessionStravaSummary(context.session);
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.append(textarea);
+    textarea.select();
+    const copied = document.execCommand("copy");
+    textarea.remove();
+    if (!copied) {
+      showToast("Couldn't copy — select the text and copy it manually.");
+      return;
+    }
+  }
+
+  showToast("Strava recap copied.");
+  if (button) {
+    button.textContent = "Copied ✓";
+    setTimeout(() => {
+      button.textContent = "Copy";
+    }, 1500);
+  }
+}
+
 function renderCalendarDetailBlocks(blocks) {
   if (!blocks.length) {
     return `
@@ -3145,6 +3242,8 @@ function renderCalendarSessionDetail(sessionId) {
       />
       <span>${completed ? "Completed" : "Mark this workout complete"}</span>
     </label>
+
+    ${renderStravaSummarySection(session)}
 
     ${
       isStrengthSession
@@ -3945,6 +4044,12 @@ function attachCalendarEvents() {
       const sessionId = moveApplyTrigger.dataset.calendarMoveApply;
       const input = sessionId ? calendarSection.querySelector(`[data-calendar-move-input="${sessionId}"]`) : null;
       rescheduleCalendarSession(sessionId, input?.value);
+      return;
+    }
+
+    const copySummaryTrigger = target.closest("[data-copy-strava-summary]");
+    if (copySummaryTrigger) {
+      copyStravaSummary(copySummaryTrigger.dataset.copyStravaSummary, copySummaryTrigger);
       return;
     }
 
