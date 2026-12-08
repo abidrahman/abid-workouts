@@ -1130,6 +1130,35 @@ cal.addEventListener('drop', (e) => {
   moveSession(id, day.dataset.key);
 });
 
+// ── Theme (system / light / dark) ────────────────────────────────────────────
+
+const THEME_KEY = 'vic27:theme';
+const THEME_ORDER = ['system', 'light', 'dark'];
+const THEME_ICON = {
+  system: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="8.5" rx="1.25"/><path d="M5.5 14h5M8 11.25V14"/></svg>',
+  light: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>',
+  dark: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.75 5.75 0 0 1 6.4 2.5a5.75 5.75 0 1 0 7.1 7.1Z"/></svg>',
+};
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+const readThemePref = () => { try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; } };
+function applyTheme(pref = readThemePref()) {
+  const dark = pref === 'dark' || (pref === 'system' && darkQuery.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('meta[name="theme-color"]')?.setAttribute('content', dark ? '#010409' : '#ffffff');
+  const btn = $('#theme-toggle');
+  const next = THEME_ORDER[(THEME_ORDER.indexOf(pref) + 1) % THEME_ORDER.length];
+  btn.innerHTML = THEME_ICON[pref];
+  btn.title = `Theme: ${pref} (click for ${next})`;
+  btn.setAttribute('aria-label', btn.title);
+}
+$('#theme-toggle').addEventListener('click', () => {
+  const pref = THEME_ORDER[(THEME_ORDER.indexOf(readThemePref()) + 1) % THEME_ORDER.length];
+  try { localStorage.setItem(THEME_KEY, pref); } catch { /* private mode */ }
+  applyTheme(pref);
+});
+darkQuery.addEventListener('change', () => applyTheme());
+applyTheme();
+
 $('#jump-today').addEventListener('click', () => jumpToToday());
 $('#add-workout').addEventListener('click', () => openAddForm({}));
 $('#add-workout').hidden = READ_ONLY;

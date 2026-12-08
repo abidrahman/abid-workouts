@@ -6,12 +6,16 @@
     <meta name="description" content="IRONMAN 70.3 Victoria prep — Jan 1 to May 30, 2027." />
     <meta name="theme-color" content="#ffffff" />
     <title>70.3 Victoria Prep</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    />
+    <script>
+      // Resolve theme before first paint to avoid a light flash in dark mode.
+      (function () {
+        var pref = 'system';
+        try { pref = localStorage.getItem('vic27:theme') || 'system'; } catch (e) {}
+        var dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#010409' : '#ffffff';
+      })();
+    </script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -23,7 +27,10 @@
           <span class="brand__mark">70.3</span>
           <span class="brand__text">Victoria Prep<small>Jan 1 → May 30, 2027</small></span>
         </a>
-        <div class="countdown" id="countdown"></div>
+        <div class="masthead__right">
+          <div class="countdown" id="countdown"></div>
+          <button type="button" class="theme-toggle" id="theme-toggle"></button>
+        </div>
       </div>
       <div class="archive-banner" id="archive-banner" hidden>
         Archived · read-only record of the Victoria 70.3 build
