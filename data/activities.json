@@ -1,5 +1,23 @@
 [
   {
+    "id": "21286808356",
+    "name": "Morning Swim",
+    "type": "Swim",
+    "sportType": "Swim",
+    "startTime": "2026-12-09T06:32:08Z",
+    "duration": 2639,
+    "elapsed": 2924,
+    "distance": 2194.6,
+    "elevationGain": 0,
+    "avgHr": 143.3,
+    "maxHr": 159,
+    "avgSpeed": 0.832,
+    "cadence": 22.2,
+    "kudosCount": 1,
+    "commentCount": 0,
+    "trainer": true
+  },
+  {
     "id": "21280790613",
     "name": "Afternoon Swim",
     "type": "Swim",
@@ -13,7 +31,7 @@
     "maxHr": 163,
     "avgSpeed": 0.801,
     "cadence": 22.6,
-    "kudosCount": 0,
+    "kudosCount": 1,
     "commentCount": 0,
     "trainer": true
   },
