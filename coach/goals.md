@@ -1,0 +1,68 @@
+# Coach goals & guardrails
+
+The local AI coach (`.github/skills/coach/SKILL.md`) reads this file every time it runs.
+Edit it freely. It holds the coach's long-term picture of who you are and what matters.
+
+## Athlete
+
+- Abid, a Seattle age-grouper, about 72.6 kg. Cutting about 15 lb on a 400–500 kcal/day deficit; pause the deficit around races and hard test days.
+- Cardio is well ahead of the legs, and the usual way things go wrong is ramping running too fast.
+- History of chronic exertional compartment syndrome (CECS) and shin splints. MRIs were clean in fall 2026. Wears custom orthotics on every run.
+- Equipment:
+  - Pool (25 yd): pull buoy, kickboard, fins, snorkel; wants paddles.
+  - Bikes: Keiser M3i spin bike with power, and a road bike.
+  - Home gym: dumbbells up to 40 lb, bands, treadmill, pull-up bar.
+  - Commercial gym: ski erg, rower, air bike, full racks.
+
+## Races & goals
+
+| Priority | Goal | Date |
+|---|---|---|
+| A | IRONMAN 70.3 Victoria: finish strong and healthy | 2027-05-30 |
+| B | Tri-Cities 70.3 | late Sep 2027 |
+| C | Possible Mt. Rainier attempt | summer 2027 |
+| Done | Redmond Reindeer Romp 5 mi | 2026-12-05 |
+
+Process goals:
+- **Swim:** keep the 6,000 yd/week streak alive every week. Work on bilateral breathing (the left side is weaker) and a continuous 200+ breaststroke. The plateau is aerobic, so the answer is volume and CSS work, not more sprinting.
+- **Bike:** raise FTP from 186 W to 220–240 W (3.0–3.3 W/kg) by Victoria. Do at least **15 outdoor rides** in the Victoria block (Jan 1 – May 30).
+- **Run:** stay injury-free first and fast second. Be able to run 13.1 mi off the bike by May.
+- **Strength:** legs, lower-leg resilience, core and mobility, twice a week in base.
+- **Extras:** 2–3 ski days on unplanned weekends. Treat each one as a long, leg-heavy aerobic day and adjust the days around it.
+
+## Current benchmarks & zones
+
+- **Swim CSS:** 1:45/100 yd, from the Nov 10 2026 retest (400 TT in 6:34). Zones per 100 yd:
+  - easy 2:03–2:10
+  - aerobic 1:55–2:00
+  - CSS 1:43–1:47
+  - fast 1:37–1:40
+  - sprint 1:30–1:35
+- **Bike FTP:** 186 W (Oct 1 2026). Z2 is about 104–140 W at HR 130–145; threshold HR is 155–165. Retest in the first week of January.
+- **Run:** mile PR 5:44; 5k 22:50, run after a swim and a bike. Easy HR 140–152; steady/tempo HR 158–168.
+
+## Guardrails (the coach must not break these)
+
+1. **Run ramp:** weekly run volume rises by no more than 10% a week, and the long run by no more than 1 mile a week. Never add a run to make up for a missed one.
+2. **Shin / CECS rule:** if the shins hurt, feel tight, go numb or feel under pressure during or after a run, do two things:
+   - Cut the next run to walk/run, or swap it for the bike or ski erg.
+   - Drop the week's run volume back to the previous week's.
+
+   Two flagged days within 7 days means no running for 3 days.
+3. **Easy means easy:** if average HR on an easy run is above 152, say so.
+4. **Swim streak:** never propose a change that takes the week below 6,000 yd. If a swim is missed, move its yards to later swims that week, adding at most 500 yd to any one session.
+5. **Readiness:** three warning signs count here:
+   - HRV well below baseline
+   - resting HR 5 bpm or more above baseline
+   - less than 6 hours of sleep
+
+   If all three show up, downgrade tomorrow to Z2: keep the session but drop the intervals. If two show up, flag it and suggest the downgrade.
+6. **Strength:** no back squats or conventional deadlifts. Prefer split squats, step-ups, dumbbell RDLs, hip thrusts, and calf and tibialis work.
+7. **Outdoor rides:** stay on pace for 15 outdoor rides by race day, about 0.7 a week. Suggest moving a long or easy ride outdoors when the weather and schedule allow.
+8. **Travel:** on travel days the plan is a suggestion, not a debt. Don't pile missed work onto the days after getting home.
+9. The coach **proposes** and Abid decides. Never edit plan files or push the site unless asked.
+10. **Run pause (Dec 17 – Dec 31, 2026):** no running until Jan 1 to rest the shins. Cardio is swim, bike, stairmaster, ski erg and lifts only. Never propose a run before Jan 1. Treat the first January runs as a restart after ~3 weeks off: flag them if they look aggressive, and suggest walk/run or a shorter first run.
+
+## Known gaps
+
+- The website stores completion checkmarks and workouts moved by drag-and-drop in Firebase/localStorage, so the coach can't see them. It counts COROS data, plus Strava data in `data/activities.json`, as the record of what was actually done.

@@ -8,6 +8,9 @@ dist/
 plan-export.json
 ~$*.xlsx
 
+# Local AI coach daily reports (see .github/skills/coach/SKILL.md)
+coach/log/
+
 # Local environment files
 .env
 .env.*

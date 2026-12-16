@@ -88,6 +88,7 @@ npm run preview    # preview production build locally
 │   ├── dev-server.mjs     # local dev server
 │   ├── fetch-strava.mjs   # Strava API fetch script (run by GitHub Actions)
 │   ├── export-plan.mjs    # plan.js → plan-export.json (self-validating)
+│   ├── coros-swim.mjs     # plan.js swims → COROS Training Hub console snippet
 │   └── build-plan-xlsx.py # plan-export.json → the .xlsx tracker
 ├── victoria-prep/         # 70.3 Victoria 2027 prep site (see below)
 ├── plan.js                # the training block: phases, weekly sessions, swim/run/strength data
@@ -116,6 +117,27 @@ lower-leg protocol), **Strength** (load tracking per template per week), and
 To use it in Google Sheets: upload to Drive and open with Sheets, or
 **File → Import → Upload**. Formulas, dropdowns, and conditional formatting carry
 over; spot-check the `m:ss` cells on the Swim sheet after importing.
+
+## COROS swim workouts
+
+The COROS MCP can schedule workouts but can't create pool swims, so
+`scripts/coros-swim.mjs` turns `plan.js` swim sessions into structured COROS
+workouts (warm-up → sets → cool-down, 25 yd pool, stroke labels, lap-button rest
+inside repeats) via the unofficial Training Hub API:
+
+```bash
+npm run coros:swim -- 2026-12-09 --copy          # one day
+npm run coros:swim -- 2026-12-07 2026-12-13      # a range
+npm run coros:swim -- --check                    # parse every swim, compare to its yards
+```
+
+It writes a console snippet to `%TEMP%\abid-workouts\` (`--copy` also puts it on the
+clipboard). Paste that into the DevTools console of a logged-in
+<https://t.coros.com> tab. Your token stays in the browser. The snippet skips names
+that already exist in the library and downloads `coros-swim-log-<dates>.json`.
+Then schedule the new workouts onto the calendar with the COROS MCP
+`scheduleWorkout`. Sessions whose parsed yardage doesn't match `yards` are skipped
+unless you pass `--force`.
 
 ## Features
 
