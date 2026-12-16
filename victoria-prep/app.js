@@ -700,7 +700,7 @@ function renderInfo() {
   }).join('')}</div>
 
   <article class="panel">
-    <h2>Strength menus</h2>
+    <h2>Strength + mobility menus</h2>
     <div class="zones">${Object.entries(STRENGTH).map(([k, list]) => `<div class="zone zone--strength"><h3>${k}</h3><ol>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>
   </article>`;
 }

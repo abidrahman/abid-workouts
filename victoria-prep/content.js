@@ -33,7 +33,8 @@ export const ZONES = [
   { cat: 'run', label: 'Run', rows: [
     ['Easy / long', '9:30–10:15 / mi'],
     ['Brick', '9:30–10:00 / mi, short quick stride'],
-    ['Long run cap', '10 mi (May 9)'],
+    ['Long run cap', '7 mi (May 9)'],
+    ['Frequency', '1/wk Jan · 2/wk Feb–early Mar · max 3/wk from Mar 8 (2 are short bricks)'],
   ] },
 ];
 
@@ -49,32 +50,33 @@ export const KEY_DATES = [
   ['2027-04-06', 'FTP retest #2 → sets race power'],
   ['2027-04-12', 'CSS retest #2'],
   ['2027-04-30', 'First open-water swim (Pine Lake)'],
-  ['2027-05-09', 'Peak long run — 10 mi'],
+  ['2027-05-09', 'Peak long run — 7 mi'],
   ['2027-05-14', 'Race-distance OWS'],
-  ['2027-05-15', 'Race-sim brick'],
+  ['2027-05-15', 'Race-rehearsal brick (3:00 bike + 3.5 mi run/walk)'],
   ['2027-05-17', 'Last strength session'],
   ['2027-05-28', 'Travel to Victoria'],
   ['2027-05-30', 'RACE DAY'],
 ];
 
 export const GUARDRAILS = [
-  ['Shins', 'Max 2 runs/wk (3 only in Apr–May and the 3rd is always a short brick). Long run never jumps more than ~1 mi. Pain that changes your gait → swap the next run for an equal-time Keiser ride. Never make it up later. Orthotics in for every run.'],
+  ['Shins', 'Low-run plan: 1 run/wk in January, 2/wk Feb–early Mar, max 3/wk from Mar 8 (two are always ~15-min bricks; the 3rd run only happens if the last one left the shins quiet). Long run grows ≤0.5 mi/wk and caps at 7 mi. Any run can swap for equal-time Keiser, stairmaster or ski erg — never make it up later. Pain that changes your gait or soreness the next morning → skip the next run. Orthotics + soft surface for every run.'],
   ['Swim streak', 'Mon + Wed + Fri clear ~6,000 yd in most weeks. The Sunday technique swim is the first to drop. Japan week (Wk 8) is a planned pause.'],
-  ['Strength', '2×/wk Jan–mid-Apr (S-FULL-B becomes a 30-min lite version from March), 1×/wk late Apr–May. Last session Mon May 17.'],
+  ['Strength + mobility', '2×/wk through Wk 19 (S-FULL-B becomes a 30-min lite version from March), 1× in down weeks and taper. Last session Mon May 17. M-RUN after every run and on Thursdays — this replaces the run mileage.'],
   ['Fuelling', 'Practise race nutrition on every ride ≥ 2 h. Build to 60–80 g carbs/hr by April.'],
   ['Unplanned days', 'Skiing or a big hike counts as the day’s training. Move the key session (long run, long ride, tempo) to the next free day; drop easy extras instead of stacking them.'],
 ];
 
 export const STRENGTH = {
-  'S-FULL-A': ['Romanian deadlift', 'Pull-ups', 'Straight-leg calf raise', 'Tibialis raises', 'Straight-arm pulldown'],
-  'S-FULL-B': ['Smith Bulgarian split squat', 'Step-ups', 'Bent-knee calf raise', 'Tibialis raises', 'Copenhagen plank', 'Push-ups'],
+  'S-FULL-A': ['Romanian deadlift', 'Single-leg RDL', 'Pull-ups', 'Single-leg straight-knee calf raise (slow, heavy)', 'Tibialis raises', 'Straight-arm pulldown', 'From March: pogo hops 2 × 10 if shins are quiet'],
+  'S-FULL-B': ['Smith Bulgarian split squat', 'Step-ups', 'Single-leg bent-knee calf raise', 'Seated soleus raise', 'Tibialis raises', 'Hip airplanes / banded abduction', 'Copenhagen plank', 'Push-ups'],
+  'M-RUN': ['Calf + soleus stretch', 'Tibialis anterior stretch', 'Couch / hip-flexor stretch', 'Hamstrings', 'Foot doming / toe yoga', 'Foam roll calves, quads, glutes (not the shin bone)'],
 };
 
 // Ordered: first match wins. `match` receives a planned session.
 export const WORKOUT_TYPES = [
   { id: 'race', cat: 'race', name: 'Race day', match: (s) => s.category === 'race',
     why: 'The whole point.',
-    how: ['Swim: start controlled, sight every 6–8 strokes, settle to aerobic-plus.', 'Bike: 150–160 W, first 20 min ~145 W, eat and drink on schedule.', 'Run: start at easy pace, build only after mile 8.'] },
+    how: ['Swim: start controlled, sight every 6–8 strokes, settle to aerobic-plus.', 'Bike: 150–160 W, first 20 min ~145 W, eat and drink on schedule.', 'Run: run/walk 9:1 from the start, walk every aid station. Drop the walk breaks only after mile 9 if the shins are quiet.'] },
   { id: 'css-test', cat: 'swim', name: 'CSS test', match: (s) => /css test/i.test(s.title),
     why: 'Re-sets your swim pace zones.',
     how: ['Long warm-up with builds.', '400 all-out, 10 min easy, then 200 all-out.', 'CSS ≈ (400 time − 200 time) / 2 per 100.'] },
@@ -101,7 +103,7 @@ export const WORKOUT_TYPES = [
     how: ['20 min warm-up with openers.', '5 min hard, 10 easy, then 20 min all-out.', 'FTP = 95% of the 20-min average.'] },
   { id: 'tempo', cat: 'bike', name: 'Tempo', match: (s) => s.category === 'bike' && /tempo/i.test(s.title),
     why: 'Sweet-spot / race-power work that builds the race engine. Indoor on the Keiser so the power is controlled.',
-    how: ['Sweet spot 164–173 W unless the plan says otherwise.', 'Cadence 85–95.', 'Brick run straight after.'] },
+    how: ['Sweet spot 164–173 W unless the plan says otherwise.', 'Cadence 85–95.', 'If a brick is listed, run straight after.'] },
   { id: 'long-ride', cat: 'bike', name: 'Long', match: (s) => s.category === 'bike' && /long ride/i.test(s.title),
     why: 'Aerobic base, fuelling practice and, outside, bike handling. Can go outside: counts toward the outdoor-ride goal.',
     how: ['Z2 104–140 W / 130–145 bpm.', 'Eat on a timer: 60–80 g carbs/hr by April.', 'Outside: practise bottle grabs, corners and gearing; Keiser is the weather fallback.'] },
@@ -109,26 +111,29 @@ export const WORKOUT_TYPES = [
     why: 'Extra aerobic time with low stress. Can go outside: counts toward the outdoor-ride goal.',
     how: ['Z2 the whole time.', 'Indoors: single-leg drills for pedal stroke.', 'Should feel easier at the end than the start.'] },
   { id: 'brick', cat: 'run', name: 'Brick run', match: (s) => s.flags?.brick,
-    why: 'Teaches the legs to run off the bike.',
+    why: 'Teaches the legs to run off the bike. Kept short (~10–20 min) and frequent — the aerobic work already happened on the bike. One longer race rehearsal on May 15: 3.5 mi run/walk at the race-day 9:1 split.',
     how: ['Out the door within 5 min of the ride.', 'Easy (~9:30–10:00/mi), short quick stride.', 'Shins talk → walk it in.'] },
+  { id: 'walk-run', cat: 'run', name: 'Walk/run', match: (s) => s.category === 'run' && /walk\/run/i.test(s.title),
+    why: 'Re-introduces impact gently after a break. Pass = shins quiet the next morning.',
+    how: ['Follow the jog/walk split in the plan.', 'Flat, soft surface, orthotics in.', 'Then M-RUN 15 min.'] },
   { id: 'long-run', cat: 'run', name: 'Long run', match: (s) => /long easy/i.test(s.title),
-    why: 'Durability for the half marathon, built slowly for the shins.',
-    how: ['9:30–10:15 / mi on soft surface (Sammamish River Trail / Marymoor).', '1 min walk every 2 mi is allowed.', 'Orthotics in. Never jump more than ~1 mi.'] },
+    why: 'Durability for the half marathon, built slowly for the shins. Capped at 7 mi; bike + strength carry the rest.',
+    how: ['9:30–10:15 / mi on soft surface (Sammamish River Trail / Marymoor).', '1 min walk every 2 mi is allowed (9:1 run/walk from May).', 'Orthotics in. Grow ≤0.5 mi/wk. Then M-RUN 15 min.'] },
   { id: 'easy-run', cat: 'run', name: 'Easy run', match: (s) => s.category === 'run',
     why: 'Low-stress mileage or race-week openers.',
     how: ['Conversational pace.', 'Strides only where the plan says.'] },
   { id: 's-full-a', cat: 'strength', name: 'S-FULL-A', match: (s) => /S-FULL-A/.test(s.title),
     why: 'Posterior chain, pulling and lower-leg armour.',
-    how: ['RDL · pull-ups · straight-leg calf raise · tib raises · straight-arm pulldown.', '3 × 6–10, two reps in reserve.', 'Lite = ~60% loads, 30 min.'] },
+    how: ['RDL · single-leg RDL · pull-ups · single-leg straight-knee calf raise · tib raises · straight-arm pulldown.', '3 × 6–10 (calf raises 3 × 10–12, slow), two reps in reserve.', 'From March: pogo hops 2 × 10 only if the shins are quiet.'] },
   { id: 's-full-b', cat: 'strength', name: 'S-FULL-B', match: (s) => /S-FULL-B/.test(s.title),
-    why: 'Single-leg strength, hips and core.',
-    how: ['Smith Bulgarian split squat · step-ups · bent-knee calf raise · tib raises · Copenhagen plank · push-ups.', 'Lite (from March) = 30-min lower-leg + core version.'] },
+    why: 'Single-leg strength, hips, soleus and core.',
+    how: ['Smith Bulgarian split squat · step-ups · single-leg bent-knee calf raise · seated soleus raise · tib raises · hip airplanes · Copenhagen plank · push-ups.', 'Lite (from March) = 30-min lower-leg + core version.'] },
   { id: 'ski', cat: 'other', name: 'Ski day', match: (s) => s.category === 'ski',
     why: 'Active rest. Skiing is the training.',
-    how: ['Hydrate, eat, sleep.', 'Optional easy runs are not counted.'] },
+    how: ['Hydrate, eat, sleep.', 'No runs on ski trips. Optional hotel spin or M-RUN, not counted.'] },
   { id: 'rest', cat: 'rest', name: 'Rest / travel', match: (s) => s.category === 'rest' || s.category === 'travel',
     why: 'Adaptation happens here.',
-    how: ['Mobility, a walk, calf/tib stretches.', 'On travel days: walk the airport, calf raises on the plane.'] },
+    how: ['M-RUN mobility (15–20 min), a walk.', 'On travel days: walk the airport, calf raises on the plane.'] },
 ];
 
 // `by` = date it should be sorted by (drives the "needed by" badge).

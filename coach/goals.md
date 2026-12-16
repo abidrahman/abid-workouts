@@ -26,8 +26,8 @@ Edit it freely. It holds the coach's long-term picture of who you are and what m
 Process goals:
 - **Swim:** keep the 6,000 yd/week streak alive every week. Work on bilateral breathing (the left side is weaker) and a continuous 200+ breaststroke. The plateau is aerobic, so the answer is volume and CSS work, not more sprinting.
 - **Bike:** raise FTP from 186 W to 220–240 W (3.0–3.3 W/kg) by Victoria. Do at least **15 outdoor rides** in the Victoria block (Jan 1 – May 30).
-- **Run:** stay injury-free first and fast second. Be able to run 13.1 mi off the bike by May.
-- **Strength:** legs, lower-leg resilience, core and mobility, twice a week in base.
+- **Run:** stay injury-free first and fast second. Victoria is a deliberately low-run plan: finish the 13.1 mi off the bike with a run/walk strategy (9:1, walk the aid stations). Run fitness comes from bike aerobic work, lower-leg strength and M-RUN mobility, not mileage.
+- **Strength:** legs, lower-leg resilience, core and mobility, twice a week through Wk 19 (late May taper drops to 1). M-RUN mobility after every run and on rest days.
 - **Extras:** 2–3 ski days on unplanned weekends. Treat each one as a long, leg-heavy aerobic day and adjust the days around it.
 
 ## Current benchmarks & zones
@@ -62,6 +62,7 @@ Process goals:
 8. **Travel:** on travel days the plan is a suggestion, not a debt. Don't pile missed work onto the days after getting home.
 9. The coach **proposes** and Abid decides. Never edit plan files or push the site unless asked.
 10. **Run pause (Dec 17 – Dec 31, 2026):** no running until Jan 1 to rest the shins. Cardio is swim, bike, stairmaster, ski erg and lifts only. Never propose a run before Jan 1. Treat the first January runs as a restart after ~3 weeks off: flag them if they look aggressive, and suggest walk/run or a shorter first run.
+11. **Low-run Victoria plan (Jan 1 – May 30, 2027):** 1 run/week in January, 2/week Feb–early Mar, max 3/week from Mar 8 (two are always ~15-min bricks; the May 15 race-rehearsal brick is 3.5 mi run/walk). The 3rd run is the first thing to drop: skip it if the previous run left the shins anything but quiet. Long run grows ≤0.5 mi/week and caps at 7 mi. Never propose adding runs or miles beyond the plan, even when the cardio looks strong. When something needs cutting or the shins complain, swap the run for equal-time Keiser, stairmaster or ski erg first. Extra fitness should go into the bike or swim, not the run.
 
 ## Known gaps
 

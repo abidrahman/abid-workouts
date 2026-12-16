@@ -15,11 +15,11 @@ export const planData = {
     "swimYards": 3800,
     "bikeHours": 1.2,
     "bikeMiles": 20,
-    "runMiles": 4,
-    "longRun": "4.0 mi",
+    "runMiles": 1.5,
+    "longRun": "1.5 mi",
     "longRide": "1:15 (≈20)",
     "strength": 0,
-    "notes": "Partial week (Fri–Sun). Dec 28–31 swims from the fall block keep the 6k streak alive"
+    "notes": "Partial week (Fri–Sun). Dec 28–31 swims from the fall block keep the 6k streak alive. First run since Dec 16: walk/run restart"
    }
   },
   {
@@ -32,11 +32,11 @@ export const planData = {
     "swimYards": 8300,
     "bikeHours": 2.5,
     "bikeMiles": 40,
-    "runMiles": 6,
-    "longRun": "4.0 mi",
+    "runMiles": 2,
+    "longRun": "2.0 mi",
     "longRide": "1:30 (≈24)",
     "strength": 2,
-    "notes": "FTP retest Tue (due first week of Jan). All bike zones re-cut from it"
+    "notes": "FTP retest Tue (due first week of Jan). All bike zones re-cut from it. January = 1 run/wk (Sun walk/run), no bricks"
    }
   },
   {
@@ -47,13 +47,13 @@ export const planData = {
    "target": {
     "phase": "Base 1",
     "swimYards": 8600,
-    "bikeHours": 2.8,
-    "bikeMiles": 44,
-    "runMiles": 6.5,
-    "longRun": "4.5 mi",
+    "bikeHours": 3,
+    "bikeMiles": 48,
+    "runMiles": 2,
+    "longRun": "2.0 mi",
     "longRide": "1:45 (≈28)",
     "strength": 2,
-    "notes": ""
+    "notes": "Tue tempo +15 min replaces the brick"
    }
   },
   {
@@ -64,10 +64,10 @@ export const planData = {
    "target": {
     "phase": "Base 1",
     "swimYards": 9000,
-    "bikeHours": 3,
-    "bikeMiles": 48,
-    "runMiles": 7.5,
-    "longRun": "5.0 mi",
+    "bikeHours": 3.2,
+    "bikeMiles": 52,
+    "runMiles": 2.5,
+    "longRun": "2.5 mi",
     "longRide": "2:00 (≈32)",
     "strength": 2,
     "notes": ""
@@ -81,10 +81,10 @@ export const planData = {
    "target": {
     "phase": "Recovery",
     "swimYards": 7600,
-    "bikeHours": 2.2,
-    "bikeMiles": 36,
-    "runMiles": 6,
-    "longRun": "4.0 mi",
+    "bikeHours": 2.5,
+    "bikeMiles": 40,
+    "runMiles": 2,
+    "longRun": "2.0 mi",
     "longRide": "1:30 (≈24)",
     "strength": 1,
     "notes": "Down week: ~20% less volume, 1 strength session"
@@ -98,13 +98,13 @@ export const planData = {
    "target": {
     "phase": "Base 2",
     "swimYards": 9000,
-    "bikeHours": 4.2,
-    "bikeMiles": 68,
-    "runMiles": 8,
-    "longRun": "5.5 mi",
-    "longRide": "2:15 (≈36)",
+    "bikeHours": 4.7,
+    "bikeMiles": 76,
+    "runMiles": 4,
+    "longRun": "3.0 mi",
+    "longRide": "2:30 (≈40)",
     "strength": 2,
-    "notes": "Third weekly ride added (Fri easy ride)"
+    "notes": "Third weekly ride added (Fri easy ride). First 1-mi brick; 2 runs/wk from here"
    }
   },
   {
@@ -115,11 +115,11 @@ export const planData = {
    "target": {
     "phase": "Base 2",
     "swimYards": 8900,
-    "bikeHours": 4.5,
-    "bikeMiles": 72,
-    "runMiles": 8.5,
-    "longRun": "6.0 mi",
-    "longRide": "2:30 (≈40)",
+    "bikeHours": 5,
+    "bikeMiles": 80,
+    "runMiles": 4.5,
+    "longRun": "3.5 mi",
+    "longRide": "2:45 (≈44)",
     "strength": 2,
     "notes": "CSS retest Mon Feb 8"
    }
@@ -132,13 +132,13 @@ export const planData = {
    "target": {
     "phase": "Base 2 / travel",
     "swimYards": 7900,
-    "bikeHours": 2.2,
-    "bikeMiles": 36,
-    "runMiles": 8,
-    "longRun": "5.5 mi",
-    "longRide": "1:15 (≈20)",
+    "bikeHours": 2.5,
+    "bikeMiles": 40,
+    "runMiles": 3.5,
+    "longRun": "3.5 mi",
+    "longRide": "1:30 (≈24)",
     "strength": 1,
-    "notes": "Fri long swim pulled to Thu; Thu is a training day. Leave Fri Feb 19"
+    "notes": "Fri long swim pulled to Thu; Thu is a training day. Leave Fri Feb 19. No brick this week"
    }
   },
   {
@@ -155,7 +155,7 @@ export const planData = {
     "longRun": "—",
     "longRide": "—",
     "strength": 0,
-    "notes": "6k swim streak pauses this week — planned, not a failure. Optional easy runs only"
+    "notes": "6k swim streak pauses this week — planned, not a failure. Optional hotel spin / M-RUN only, no runs"
    }
   },
   {
@@ -168,11 +168,11 @@ export const planData = {
     "swimYards": 7600,
     "bikeHours": 2.5,
     "bikeMiles": 40,
-    "runMiles": 7.5,
-    "longRun": "4.5 mi",
+    "runMiles": 5,
+    "longRun": "3.0 mi",
     "longRide": "1:45 (≈28)",
     "strength": 1,
-    "notes": "Easy re-entry after 10 days off-pattern; swim streak resumes"
+    "notes": "Easy re-entry after 10 days off-pattern; swim streak resumes. First run back is walk/run"
    }
   },
   {
@@ -183,13 +183,13 @@ export const planData = {
    "target": {
     "phase": "Build 1",
     "swimYards": 9300,
-    "bikeHours": 4.8,
-    "bikeMiles": 76,
-    "runMiles": 9,
-    "longRun": "6.0 mi",
-    "longRide": "2:30 (≈40)",
+    "bikeHours": 5,
+    "bikeMiles": 80,
+    "runMiles": 7,
+    "longRun": "4.0 mi",
+    "longRide": "2:45 (≈44)",
     "strength": 2,
-    "notes": ""
+    "notes": "3rd weekly run added: short brick off the Fri easy ride (Tue/Fri/Sun)"
    }
   },
   {
@@ -200,11 +200,11 @@ export const planData = {
    "target": {
     "phase": "Build 1",
     "swimYards": 9800,
-    "bikeHours": 5,
-    "bikeMiles": 80,
-    "runMiles": 9.5,
-    "longRun": "6.5 mi",
-    "longRide": "2:45 (≈44)",
+    "bikeHours": 5.2,
+    "bikeMiles": 84,
+    "runMiles": 7.5,
+    "longRun": "4.5 mi",
+    "longRide": "3:00 (≈48)",
     "strength": 2,
     "notes": ""
    }
@@ -219,7 +219,7 @@ export const planData = {
     "swimYards": 7400,
     "bikeHours": 3,
     "bikeMiles": 48,
-    "runMiles": 3,
+    "runMiles": 1.5,
     "longRun": "—",
     "longRide": "1:45 (≈28)",
     "strength": 2,
@@ -234,11 +234,11 @@ export const planData = {
    "target": {
     "phase": "Build 2",
     "swimYards": 9800,
-    "bikeHours": 5.2,
-    "bikeMiles": 84,
-    "runMiles": 9.5,
-    "longRun": "6.5 mi",
-    "longRide": "2:45 (≈44)",
+    "bikeHours": 5.5,
+    "bikeMiles": 88,
+    "runMiles": 8,
+    "longRun": "5.0 mi",
+    "longRide": "3:00 (≈48)",
     "strength": 2,
     "notes": ""
    }
@@ -253,11 +253,11 @@ export const planData = {
     "swimYards": 10100,
     "bikeHours": 5,
     "bikeMiles": 80,
-    "runMiles": 10.5,
-    "longRun": "7.0 mi",
+    "runMiles": 8,
+    "longRun": "5.5 mi",
     "longRide": "3:00 (≈48)",
     "strength": 2,
-    "notes": "FTP retest Tue Apr 6 → sets race power. First Saturday brick"
+    "notes": "FTP retest Tue Apr 6 → sets race power"
    }
   },
   {
@@ -270,8 +270,8 @@ export const planData = {
     "swimYards": 9800,
     "bikeHours": 5.5,
     "bikeMiles": 88,
-    "runMiles": 12,
-    "longRun": "8.0 mi",
+    "runMiles": 9.5,
+    "longRun": "6.0 mi",
     "longRide": "3:00 (≈48)",
     "strength": 2,
     "notes": "CSS retest Mon Apr 12. Biggest build week before the down week"
@@ -287,8 +287,8 @@ export const planData = {
     "swimYards": 8400,
     "bikeHours": 3,
     "bikeMiles": 46,
-    "runMiles": 8,
-    "longRun": "6.0 mi",
+    "runMiles": 6,
+    "longRun": "4.5 mi",
     "longRide": "2:00 (≈30)",
     "strength": 1,
     "notes": "Down week. Good first outdoor ride"
@@ -302,13 +302,13 @@ export const planData = {
    "target": {
     "phase": "Peak",
     "swimYards": 8600,
-    "bikeHours": 5.2,
-    "bikeMiles": 84,
-    "runMiles": 13.5,
-    "longRun": "9.0 mi",
+    "bikeHours": 5.5,
+    "bikeMiles": 88,
+    "runMiles": 9.5,
+    "longRun": "6.5 mi",
     "longRide": "3:00 (≈48)",
-    "strength": 1,
-    "notes": "OWS block starts (water-temp dependent). 3 runs this week; strength 1×"
+    "strength": 2,
+    "notes": "OWS block starts (water-temp dependent). Bricks move to Tue (off tempo) + Sat (off the long ride): Tue/Sat/Sun runs. Strength stays 2×"
    }
   },
   {
@@ -319,13 +319,13 @@ export const planData = {
    "target": {
     "phase": "Peak",
     "swimYards": 8300,
-    "bikeHours": 5.5,
-    "bikeMiles": 86,
-    "runMiles": 14.5,
-    "longRun": "10.0 mi",
+    "bikeHours": 5.7,
+    "bikeMiles": 90,
+    "runMiles": 10,
+    "longRun": "7.0 mi",
     "longRide": "3:15 (≈50)",
-    "strength": 1,
-    "notes": "Long ride ~50 mi (outside if dry). Peak long run 10 mi"
+    "strength": 2,
+    "notes": "Long ride ~50 mi (outside if dry). Peak long run 7 mi. Peak run week (10 mi)"
    }
   },
   {
@@ -336,13 +336,13 @@ export const planData = {
    "target": {
     "phase": "Peak / race sim",
     "swimYards": 8500,
-    "bikeHours": 5.2,
-    "bikeMiles": 84,
-    "runMiles": 14.5,
-    "longRun": "9.0 mi",
+    "bikeHours": 5.5,
+    "bikeMiles": 88,
+    "runMiles": 8,
+    "longRun": "3.0 mi",
     "longRide": "3:00 (≈48)",
-    "strength": 1,
-    "notes": "Race-distance OWS + race-sim brick. Last big week"
+    "strength": 2,
+    "notes": "Race-distance OWS + race-rehearsal brick (3:00 bike + 3.5 mi run/walk, ~35 min). Sun run cut to 3 mi. Last big week"
    }
   },
   {
@@ -353,10 +353,10 @@ export const planData = {
    "target": {
     "phase": "Taper",
     "swimYards": 6700,
-    "bikeHours": 2.8,
+    "bikeHours": 2.7,
     "bikeMiles": 44,
-    "runMiles": 9.5,
-    "longRun": "6.0 mi",
+    "runMiles": 6,
+    "longRun": "4.0 mi",
     "longRide": "1:45 (≈28)",
     "strength": 1,
     "notes": "Volume −35–40%, intensity kept. Last strength session Mon (lite)"
@@ -372,7 +372,7 @@ export const planData = {
     "swimYards": 6012,
     "bikeHours": 4.1,
     "bikeMiles": 73,
-    "runMiles": 16.6,
+    "runMiles": 14.1,
     "longRun": "13.1 mi",
     "longRide": "3:00 (≈56)",
     "strength": 0,
@@ -431,15 +431,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-03",
-   "title": "Run — long easy 4.0 mi",
-   "label": "long easy 4.0 mi",
+   "title": "Run — walk/run 1.5 mi",
+   "label": "walk/run 1.5 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "Restart after the Dec pause: 5 × (3 min easy jog / 1 min walk), flat soft surface, orthotics in. Pass = shins quiet the next morning. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 4,
-     "minutes": 40
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -549,30 +549,6 @@ export const planData = {
    "week": 1
   },
   {
-   "dateKey": "2027-01-05",
-   "title": "Run — brick off the bike 2.0 mi",
-   "label": "brick off the bike 2.0 mi",
-   "category": "run",
-   "details": "easy, straight off the bike",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 2,
-     "minutes": 20
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-05-run",
-   "week": 1
-  },
-  {
    "dateKey": "2027-01-06",
    "title": "Swim — 50s intervals 2,000 yd",
    "label": "50s intervals 2,000 yd",
@@ -624,7 +600,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -687,15 +663,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-10",
-   "title": "Run — long easy 4.0 mi",
-   "label": "long easy 4.0 mi",
+   "title": "Run — walk/run 2.0 mi",
+   "label": "walk/run 2.0 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "5 × (4 min easy jog / 1 min walk), flat soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 4,
-     "minutes": 40
+     "miles": 2,
+     "minutes": 20
     }
    ],
    "flags": {
@@ -782,15 +758,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-12",
-   "title": "Bike — tempo (Keiser) 1:00 (≈16 mi)",
-   "label": "tempo (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
+   "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
    "details": "WU 15 · 2 × 12 min sweet spot 164–173 W (5 min easy between) · rest Z2 104–140 W",
    "parts": [
     {
      "cat": "bike",
-     "miles": 16,
-     "minutes": 60
+     "miles": 20,
+     "minutes": 75
     }
    ],
    "flags": {
@@ -802,30 +778,6 @@ export const planData = {
     "locked": false
    },
    "id": "2027-01-12-bike",
-   "week": 2
-  },
-  {
-   "dateKey": "2027-01-12",
-   "title": "Run — brick off the bike 2.0 mi",
-   "label": "brick off the bike 2.0 mi",
-   "category": "run",
-   "details": "easy, straight off the bike",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 2,
-     "minutes": 20
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-12-run",
    "week": 2
   },
   {
@@ -880,7 +832,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -943,15 +895,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-17",
-   "title": "Run — long easy 4.5 mi",
-   "label": "long easy 4.5 mi",
+   "title": "Run — walk/run 2.0 mi",
+   "label": "walk/run 2.0 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "3 × (7 min easy jog / 1 min walk), flat soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 4.5,
-     "minutes": 45
+     "miles": 2,
+     "minutes": 20
     }
    ],
    "flags": {
@@ -1038,15 +990,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-19",
-   "title": "Bike — tempo (Keiser) 1:00 (≈16 mi)",
-   "label": "tempo (Keiser) 1:00 (≈16 mi)",
+   "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
+   "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 10 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W",
    "parts": [
     {
      "cat": "bike",
-     "miles": 16,
-     "minutes": 60
+     "miles": 20,
+     "minutes": 75
     }
    ],
    "flags": {
@@ -1058,30 +1010,6 @@ export const planData = {
     "locked": false
    },
    "id": "2027-01-19-bike",
-   "week": 3
-  },
-  {
-   "dateKey": "2027-01-19",
-   "title": "Run — brick off the bike 2.5 mi",
-   "label": "brick off the bike 2.5 mi",
-   "category": "run",
-   "details": "easy, straight off the bike",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 2.5,
-     "minutes": 25
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-19-run",
    "week": 3
   },
   {
@@ -1136,7 +1064,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -1199,15 +1127,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-24",
-   "title": "Run — long easy 5.0 mi",
-   "label": "long easy 5.0 mi",
+   "title": "Run — easy 2.5 mi",
+   "label": "easy 2.5 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "Continuous easy jog if the last two were pain-free; otherwise keep the 1-min walk breaks. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 5,
-     "minutes": 50
+     "miles": 2.5,
+     "minutes": 25
     }
    ],
    "flags": {
@@ -1294,15 +1222,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-26",
-   "title": "Bike — easy ride 45 min (≈12 mi)",
-   "label": "easy ride 45 min (≈12 mi)",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
    "details": "Easy Z2 104–140 W, cadence 85–95; 4 × 1 min high-cadence spin-ups",
    "parts": [
     {
      "cat": "bike",
-     "miles": 12,
-     "minutes": 45
+     "miles": 16,
+     "minutes": 60
     }
    ],
    "flags": {
@@ -1314,30 +1242,6 @@ export const planData = {
     "locked": false
    },
    "id": "2027-01-26-bike",
-   "week": 4
-  },
-  {
-   "dateKey": "2027-01-26",
-   "title": "Run — brick off the bike 2.0 mi",
-   "label": "brick off the bike 2.0 mi",
-   "category": "run",
-   "details": "easy, straight off the bike",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 2,
-     "minutes": 20
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-26-run",
    "week": 4
   },
   {
@@ -1369,7 +1273,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -1432,15 +1336,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-31",
-   "title": "Run — long easy 4.0 mi",
-   "label": "long easy 4.0 mi",
+   "title": "Run — easy 2.0 mi",
+   "label": "easy 2.0 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "Down week. Easy, flat, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 4,
-     "minutes": 40
+     "miles": 2,
+     "minutes": 20
     }
    ],
    "flags": {
@@ -1551,15 +1455,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-02",
-   "title": "Run — brick off the bike 2.5 mi",
-   "label": "brick off the bike 2.5 mi",
+   "title": "Run — brick off the bike 1.0 mi",
+   "label": "brick off the bike 1.0 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~10 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 2.5,
-     "minutes": 25
+     "miles": 1,
+     "minutes": 10
     }
    ],
    "flags": {
@@ -1625,7 +1529,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -1664,15 +1568,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-05",
-   "title": "Bike — easy ride 45 min (≈12 mi)",
-   "label": "easy ride 45 min (≈12 mi)",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
     {
      "cat": "bike",
-     "miles": 12,
-     "minutes": 45
+     "miles": 16,
+     "minutes": 60
     }
    ],
    "flags": {
@@ -1688,15 +1592,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-06",
-   "title": "Bike — long ride 2:15 (≈36 mi)",
-   "label": "long ride 2:15 (≈36 mi)",
+   "title": "Bike — long ride 2:30 (≈40 mi)",
+   "label": "long ride 2:30 (≈40 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 2 × 15 min tempo 145–155 W",
    "parts": [
     {
      "cat": "bike",
-     "miles": 36,
-     "minutes": 135
+     "miles": 40,
+     "minutes": 150
     }
    ],
    "flags": {
@@ -1712,15 +1616,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-07",
-   "title": "Run — long easy 5.5 mi",
-   "label": "long easy 5.5 mi",
+   "title": "Run — long easy 3.0 mi",
+   "label": "long easy 3.0 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "easy, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 5.5,
-     "minutes": 55
+     "miles": 3,
+     "minutes": 30
     }
    ],
    "flags": {
@@ -1831,15 +1735,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-09",
-   "title": "Run — brick off the bike 2.5 mi",
-   "label": "brick off the bike 2.5 mi",
+   "title": "Run — brick off the bike 1.0 mi",
+   "label": "brick off the bike 1.0 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~10 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 2.5,
-     "minutes": 25
+     "miles": 1,
+     "minutes": 10
     }
    ],
    "flags": {
@@ -1905,7 +1809,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -1944,15 +1848,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-12",
-   "title": "Bike — easy ride 45 min (≈12 mi)",
-   "label": "easy ride 45 min (≈12 mi)",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
    "details": "Z2 104–140 W, single-leg drills",
    "parts": [
     {
      "cat": "bike",
-     "miles": 12,
-     "minutes": 45
+     "miles": 16,
+     "minutes": 60
     }
    ],
    "flags": {
@@ -1968,15 +1872,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-13",
-   "title": "Bike — long ride 2:30 (≈40 mi)",
-   "label": "long ride 2:30 (≈40 mi)",
+   "title": "Bike — long ride 2:45 (≈44 mi)",
+   "label": "long ride 2:45 (≈44 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W",
    "parts": [
     {
      "cat": "bike",
-     "miles": 40,
-     "minutes": 150
+     "miles": 44,
+     "minutes": 165
     }
    ],
    "flags": {
@@ -1992,15 +1896,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-14",
-   "title": "Run — long easy 6.0 mi",
-   "label": "long easy 6.0 mi",
+   "title": "Run — long easy 3.5 mi",
+   "label": "long easy 3.5 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "easy, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 6,
-     "minutes": 60
+     "miles": 3.5,
+     "minutes": 35
     }
    ],
    "flags": {
@@ -2087,15 +1991,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-16",
-   "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
-   "label": "tempo (Keiser) 1:15 (≈20 mi)",
+   "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
+   "label": "tempo (Keiser) 1:30 (≈24 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W",
    "parts": [
     {
      "cat": "bike",
-     "miles": 20,
-     "minutes": 75
+     "miles": 24,
+     "minutes": 90
     }
    ],
    "flags": {
@@ -2107,30 +2011,6 @@ export const planData = {
     "locked": false
    },
    "id": "2027-02-16-bike",
-   "week": 7
-  },
-  {
-   "dateKey": "2027-02-16",
-   "title": "Run — brick off the bike 2.5 mi",
-   "label": "brick off the bike 2.5 mi",
-   "category": "run",
-   "details": "easy, straight off the bike",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 2.5,
-     "minutes": 25
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-02-16-run",
    "week": 7
   },
   {
@@ -2159,15 +2039,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-17",
-   "title": "Run — long easy 5.5 mi",
-   "label": "long easy 5.5 mi",
+   "title": "Run — long easy 3.5 mi",
+   "label": "long easy 3.5 mi",
    "category": "run",
-   "details": "easy, soft surface. Pulled forward — no long run in Japan",
+   "details": "easy, soft surface. Pulled forward — no long run in Japan. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 5.5,
-     "minutes": 55
+     "miles": 3.5,
+     "minutes": 35
     }
    ],
    "flags": {
@@ -2321,7 +2201,7 @@ export const planData = {
    "title": "Ski day — Japan",
    "label": "Ski day — Japan",
    "category": "ski",
-   "details": "Active rest / maintenance. Optional: 25–30 min easy run or hotel-gym spin (not counted).",
+   "details": "Active rest / maintenance. Optional: 25–30 min hotel-gym spin or M-RUN (not counted). No runs — skiing is plenty for the legs.",
    "parts": [
     {
      "cat": "other",
@@ -2390,7 +2270,7 @@ export const planData = {
    "title": "Ski day — Japan",
    "label": "Ski day — Japan",
    "category": "ski",
-   "details": "Active rest / maintenance. Optional: 25–30 min easy run or hotel-gym spin (not counted).",
+   "details": "Active rest / maintenance. Optional: 25–30 min hotel-gym spin or M-RUN (not counted). No runs — skiing is plenty for the legs.",
    "parts": [
     {
      "cat": "other",
@@ -2546,15 +2426,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-03",
-   "title": "Run — easy 3.0 mi",
-   "label": "easy 3.0 mi",
+   "title": "Run — walk/run 2.0 mi",
+   "label": "walk/run 2.0 mi",
    "category": "run",
-   "details": "3.0 mi easy, flat, soft surface. First run back — just check the shins",
+   "details": "First run back after 10 days off: 5 × (4 min easy jog / 1 min walk), flat soft surface. Just check the shins. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 3,
-     "minutes": 30
+     "miles": 2,
+     "minutes": 20
     }
    ],
    "flags": {
@@ -2573,7 +2453,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -2659,15 +2539,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-07",
-   "title": "Run — long easy 4.5 mi",
-   "label": "long easy 4.5 mi",
+   "title": "Run — long easy 3.0 mi",
+   "label": "long easy 3.0 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "easy, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 4.5,
-     "minutes": 45
+     "miles": 3,
+     "minutes": 30
     }
    ],
    "flags": {
@@ -2778,15 +2658,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-09",
-   "title": "Run — brick off the bike 3.0 mi",
-   "label": "brick off the bike 3.0 mi",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 3,
-     "minutes": 30
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -2852,7 +2732,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -2914,16 +2794,40 @@ export const planData = {
    "week": 10
   },
   {
+   "dateKey": "2027-03-12",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog/walk straight off the easy ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick left the shins quiet; otherwise skip, no make-up",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-03-12-run",
+   "week": 10
+  },
+  {
    "dateKey": "2027-03-13",
-   "title": "Bike — long ride 2:30 (≈40 mi)",
-   "label": "long ride 2:30 (≈40 mi)",
+   "title": "Bike — long ride 2:45 (≈44 mi)",
+   "label": "long ride 2:45 (≈44 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W",
    "parts": [
     {
      "cat": "bike",
-     "miles": 40,
-     "minutes": 150
+     "miles": 44,
+     "minutes": 165
     }
    ],
    "flags": {
@@ -2939,15 +2843,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-14",
-   "title": "Run — long easy 6.0 mi",
-   "label": "long easy 6.0 mi",
+   "title": "Run — long easy 4.0 mi",
+   "label": "long easy 4.0 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "easy, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 6,
-     "minutes": 60
+     "miles": 4,
+     "minutes": 40
     }
    ],
    "flags": {
@@ -3058,15 +2962,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-16",
-   "title": "Run — brick off the bike 3.0 mi",
-   "label": "brick off the bike 3.0 mi",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 3,
-     "minutes": 30
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -3132,7 +3036,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -3194,16 +3098,40 @@ export const planData = {
    "week": 11
   },
   {
+   "dateKey": "2027-03-19",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog/walk straight off the easy ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick left the shins quiet; otherwise skip, no make-up",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-03-19-run",
+   "week": 11
+  },
+  {
    "dateKey": "2027-03-20",
-   "title": "Bike — long ride 2:45 (≈44 mi)",
-   "label": "long ride 2:45 (≈44 mi)",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W",
    "parts": [
     {
      "cat": "bike",
-     "miles": 44,
-     "minutes": 165
+     "miles": 48,
+     "minutes": 180
     }
    ],
    "flags": {
@@ -3219,15 +3147,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-21",
-   "title": "Run — long easy 6.5 mi",
-   "label": "long easy 6.5 mi",
+   "title": "Run — long easy 4.5 mi",
+   "label": "long easy 4.5 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "easy, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 6.5,
-     "minutes": 65
+     "miles": 4.5,
+     "minutes": 45
     }
    ],
    "flags": {
@@ -3338,15 +3266,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-23",
-   "title": "Run — brick off the bike 3.0 mi",
-   "label": "brick off the bike 3.0 mi",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 3,
-     "minutes": 30
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -3478,7 +3406,7 @@ export const planData = {
    "title": "Ski day — Whistler",
    "label": "Ski day — Whistler",
    "category": "ski",
-   "details": "Optional: 30–40 min easy run on the Valley Trail if dry (not counted)",
+   "details": "Optional: M-RUN after skiing (not counted). No runs this trip",
    "parts": [
     {
      "cat": "other",
@@ -3501,7 +3429,7 @@ export const planData = {
    "title": "Ski day — Whistler + drive home",
    "label": "Ski day — Whistler + drive home",
    "category": "ski",
-   "details": "Optional: 30 min easy run (not counted)",
+   "details": "Optional: M-RUN before the drive (not counted)",
    "parts": [
     {
      "cat": "other",
@@ -3592,15 +3520,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-30",
-   "title": "Run — brick off the bike 3.0 mi",
-   "label": "brick off the bike 3.0 mi",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 3,
-     "minutes": 30
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -3666,7 +3594,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -3728,16 +3656,40 @@ export const planData = {
    "week": 13
   },
   {
+   "dateKey": "2027-04-02",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog/walk straight off the easy ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick left the shins quiet; otherwise skip, no make-up",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-02-run",
+   "week": 13
+  },
+  {
    "dateKey": "2027-04-03",
-   "title": "Bike — long ride 2:45 (≈44 mi)",
-   "label": "long ride 2:45 (≈44 mi)",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W. Any dry Saturday in Apr/May can go outside",
    "parts": [
     {
      "cat": "bike",
-     "miles": 44,
-     "minutes": 165
+     "miles": 48,
+     "minutes": 180
     }
    ],
    "flags": {
@@ -3753,15 +3705,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-04",
-   "title": "Run — long easy 6.5 mi",
-   "label": "long easy 6.5 mi",
+   "title": "Run — long easy 5.0 mi",
+   "label": "long easy 5.0 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "easy, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 6.5,
-     "minutes": 65
+     "miles": 5,
+     "minutes": 50
     }
    ],
    "flags": {
@@ -3872,15 +3824,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-06",
-   "title": "Run — brick off the bike 2.0 mi",
-   "label": "brick off the bike 2.0 mi",
+   "title": "Run — brick off the bike 1.0 mi",
+   "label": "brick off the bike 1.0 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~10 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 2,
-     "minutes": 20
+     "miles": 1,
+     "minutes": 10
     }
    ],
    "flags": {
@@ -3946,7 +3898,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -4008,6 +3960,30 @@ export const planData = {
    "week": 14
   },
   {
+   "dateKey": "2027-04-09",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog/walk straight off the easy ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick left the shins quiet; otherwise skip, no make-up",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-09-run",
+   "week": 14
+  },
+  {
    "dateKey": "2027-04-10",
    "title": "Bike — long ride 3:00 (≈48 mi)",
    "label": "long ride 3:00 (≈48 mi)",
@@ -4032,40 +4008,16 @@ export const planData = {
    "week": 14
   },
   {
-   "dateKey": "2027-04-10",
-   "title": "Run — brick off the bike 1.5 mi",
-   "label": "brick off the bike 1.5 mi",
-   "category": "run",
-   "details": "easy, straight off the bike",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-10-run",
-   "week": 14
-  },
-  {
    "dateKey": "2027-04-11",
-   "title": "Run — long easy 7.0 mi",
-   "label": "long easy 7.0 mi",
+   "title": "Run — long easy 5.5 mi",
+   "label": "long easy 5.5 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "easy, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 7,
-     "minutes": 70
+     "miles": 5.5,
+     "minutes": 55
     }
    ],
    "flags": {
@@ -4176,15 +4128,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-13",
-   "title": "Run — brick off the bike 2.5 mi",
-   "label": "brick off the bike 2.5 mi",
+   "title": "Run — brick off the bike 2.0 mi",
+   "label": "brick off the bike 2.0 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~20 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 2.5,
-     "minutes": 25
+     "miles": 2,
+     "minutes": 20
     }
    ],
    "flags": {
@@ -4250,7 +4202,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -4312,6 +4264,30 @@ export const planData = {
    "week": 15
   },
   {
+   "dateKey": "2027-04-16",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog/walk straight off the easy ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick left the shins quiet; otherwise skip, no make-up",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-16-run",
+   "week": 15
+  },
+  {
    "dateKey": "2027-04-17",
    "title": "Bike — long ride 3:00 (≈48 mi)",
    "label": "long ride 3:00 (≈48 mi)",
@@ -4336,40 +4312,16 @@ export const planData = {
    "week": 15
   },
   {
-   "dateKey": "2027-04-17",
-   "title": "Run — brick off the bike 1.5 mi",
-   "label": "brick off the bike 1.5 mi",
-   "category": "run",
-   "details": "easy, straight off the bike",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-17-run",
-   "week": 15
-  },
-  {
    "dateKey": "2027-04-18",
-   "title": "Run — long easy 8.0 mi",
-   "label": "long easy 8.0 mi",
+   "title": "Run — long easy 6.0 mi",
+   "label": "long easy 6.0 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "easy, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 8,
-     "minutes": 80
+     "miles": 6,
+     "minutes": 60
     }
    ],
    "flags": {
@@ -4480,15 +4432,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-20",
-   "title": "Run — brick off the bike 2.0 mi",
-   "label": "brick off the bike 2.0 mi",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 2,
-     "minutes": 20
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -4531,7 +4483,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -4594,15 +4546,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-25",
-   "title": "Run — long easy 6.0 mi",
-   "label": "long easy 6.0 mi",
+   "title": "Run — long easy 4.5 mi",
+   "label": "long easy 4.5 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "easy, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 6,
-     "minutes": 60
+     "miles": 4.5,
+     "minutes": 45
     }
    ],
    "flags": {
@@ -4689,15 +4641,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-27",
-   "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
-   "label": "tempo (Keiser) 1:30 (≈24 mi)",
+   "title": "Bike — tempo (Keiser) 1:45 (≈28 mi)",
+   "label": "tempo (Keiser) 1:45 (≈28 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 20 min @ 70.3 race power 150–160 W (≈80–84% FTP, re-cut after April test), 5 min easy · practise fuelling every 20 min",
    "parts": [
     {
      "cat": "bike",
-     "miles": 24,
-     "minutes": 90
+     "miles": 28,
+     "minutes": 105
     }
    ],
    "flags": {
@@ -4713,15 +4665,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-27",
-   "title": "Run — brick off the bike 2.5 mi",
-   "label": "brick off the bike 2.5 mi",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~15 min easy jog straight off the bike, short quick stride — 3rd run of the week. Shins talk → walk it in or skip, no make-up",
    "parts": [
     {
      "cat": "run",
-     "miles": 2.5,
-     "minutes": 25
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -4760,11 +4712,34 @@ export const planData = {
    "week": 17
   },
   {
+   "dateKey": "2027-04-28",
+   "title": "S-FULL-B (lite)",
+   "label": "S-FULL-B (lite)",
+   "category": "strength",
+   "details": "30 min, lower leg + core",
+   "parts": [
+    {
+     "cat": "strength",
+     "minutes": 30
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-28-strength",
+   "week": 17
+  },
+  {
    "dateKey": "2027-04-29",
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -4851,15 +4826,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-01",
-   "title": "Run — brick off the bike 2.0 mi",
-   "label": "brick off the bike 2.0 mi",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 2,
-     "minutes": 20
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -4875,15 +4850,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-02",
-   "title": "Run — long easy 9.0 mi",
-   "label": "long easy 9.0 mi",
+   "title": "Run — long easy 6.5 mi",
+   "label": "long easy 6.5 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "easy, soft surface. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 9,
-     "minutes": 90
+     "miles": 6.5,
+     "minutes": 65
     }
    ],
    "flags": {
@@ -4970,15 +4945,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-04",
-   "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
-   "label": "tempo (Keiser) 1:30 (≈24 mi)",
+   "title": "Bike — tempo (Keiser) 1:45 (≈28 mi)",
+   "label": "tempo (Keiser) 1:45 (≈28 mi)",
    "category": "bike",
    "details": "WU 15 · 2 × 25 min @ race power 150–160 W + 10 min sweet spot · aero/low position on Keiser, fuel as on race day",
    "parts": [
     {
      "cat": "bike",
-     "miles": 24,
-     "minutes": 90
+     "miles": 28,
+     "minutes": 105
     }
    ],
    "flags": {
@@ -4994,15 +4969,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-04",
-   "title": "Run — brick off the bike 2.5 mi",
-   "label": "brick off the bike 2.5 mi",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~15 min easy jog straight off the bike, short quick stride — 3rd run of the week. Shins talk → walk it in or skip, no make-up",
    "parts": [
     {
      "cat": "run",
-     "miles": 2.5,
-     "minutes": 25
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -5041,11 +5016,34 @@ export const planData = {
    "week": 18
   },
   {
+   "dateKey": "2027-05-05",
+   "title": "S-FULL-B (lite)",
+   "label": "S-FULL-B (lite)",
+   "category": "strength",
+   "details": "30 min, lower leg + core",
+   "parts": [
+    {
+     "cat": "strength",
+     "minutes": 30
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-05-strength",
+   "week": 18
+  },
+  {
    "dateKey": "2027-05-06",
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -5132,15 +5130,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-08",
-   "title": "Run — brick off the bike 2.0 mi",
-   "label": "brick off the bike 2.0 mi",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 2,
-     "minutes": 20
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -5156,15 +5154,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-09",
-   "title": "Run — long easy 10.0 mi",
-   "label": "long easy 10.0 mi",
+   "title": "Run — long easy 7.0 mi",
+   "label": "long easy 7.0 mi",
    "category": "run",
-   "details": "easy, soft surface. Peak long run — cap here",
+   "details": "easy, soft surface. Peak long run — cap here. 9 min run / 1 min walk is fine. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 10,
-     "minutes": 100
+     "miles": 7,
+     "minutes": 70
     }
    ],
    "flags": {
@@ -5251,15 +5249,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-11",
-   "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
-   "label": "tempo (Keiser) 1:30 (≈24 mi)",
+   "title": "Bike — tempo (Keiser) 1:45 (≈28 mi)",
+   "label": "tempo (Keiser) 1:45 (≈28 mi)",
    "category": "bike",
    "details": "WU 15 · 3 × 20 min @ 70.3 race power 150–160 W (≈80–84% FTP, re-cut after April test), 5 min easy · practise fuelling every 20 min",
    "parts": [
     {
      "cat": "bike",
-     "miles": 24,
-     "minutes": 90
+     "miles": 28,
+     "minutes": 105
     }
    ],
    "flags": {
@@ -5275,15 +5273,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-11",
-   "title": "Run — brick off the bike 2.5 mi",
-   "label": "brick off the bike 2.5 mi",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~15 min easy jog straight off the bike, short quick stride — 3rd run of the week. Shins talk → walk it in or skip, no make-up",
    "parts": [
     {
      "cat": "run",
-     "miles": 2.5,
-     "minutes": 25
+     "miles": 1.5,
+     "minutes": 15
     }
    ],
    "flags": {
@@ -5322,11 +5320,34 @@ export const planData = {
    "week": 19
   },
   {
+   "dateKey": "2027-05-12",
+   "title": "S-FULL-B (lite)",
+   "label": "S-FULL-B (lite)",
+   "category": "strength",
+   "details": "30 min, lower leg + core",
+   "parts": [
+    {
+     "cat": "strength",
+     "minutes": 30
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-12-strength",
+   "week": 19
+  },
+  {
    "dateKey": "2027-05-13",
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -5413,15 +5434,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-15",
-   "title": "Run — brick off the bike 3.0 mi",
-   "label": "brick off the bike 3.0 mi",
+   "title": "Run — brick off the bike 3.5 mi",
+   "label": "brick off the bike 3.5 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "RACE REHEARSAL RUN: 30–40 min run/walk straight off the bike, 9 min run / 1 min walk — exactly the race-day plan. Race shoes + orthotics, take a gel at 15 min. Pass = steady form to the end and shins quiet the next morning. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 3,
-     "minutes": 30
+     "miles": 3.5,
+     "minutes": 35
     }
    ],
    "flags": {
@@ -5437,15 +5458,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-16",
-   "title": "Run — long easy 9.0 mi",
-   "label": "long easy 9.0 mi",
+   "title": "Run — easy 3.0 mi",
+   "label": "easy 3.0 mi",
    "category": "run",
-   "details": "easy, soft surface",
+   "details": "Short and easy the day after the race-sim brick — soft surface, walk breaks fine. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 9,
-     "minutes": 90
+     "miles": 3,
+     "minutes": 30
     }
    ],
    "flags": {
@@ -5556,15 +5577,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-18",
-   "title": "Run — brick off the bike 2.0 mi",
-   "label": "brick off the bike 2.0 mi",
+   "title": "Run — brick off the bike 1.0 mi",
+   "label": "brick off the bike 1.0 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~10 min easy jog straight off the bike, short quick stride — 3rd run of the week. Shins talk → walk it in or skip, no make-up",
    "parts": [
     {
      "cat": "run",
-     "miles": 2,
-     "minutes": 20
+     "miles": 1,
+     "minutes": 10
     }
    ],
    "flags": {
@@ -5607,7 +5628,7 @@ export const planData = {
    "title": "Rest",
    "label": "Rest",
    "category": "rest",
-   "details": "",
+   "details": "Optional M-RUN mobility 15–20 min",
    "parts": [],
    "flags": {
     "brick": false,
@@ -5670,15 +5691,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-22",
-   "title": "Run — brick off the bike 1.5 mi",
-   "label": "brick off the bike 1.5 mi",
+   "title": "Run — brick off the bike 1.0 mi",
+   "label": "brick off the bike 1.0 mi",
    "category": "run",
-   "details": "easy, straight off the bike",
+   "details": "~10 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
    "parts": [
     {
      "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
+     "miles": 1,
+     "minutes": 10
     }
    ],
    "flags": {
@@ -5694,15 +5715,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-23",
-   "title": "Run — long easy 6.0 mi",
-   "label": "long easy 6.0 mi",
+   "title": "Run — long easy 4.0 mi",
+   "label": "long easy 4.0 mi",
    "category": "run",
-   "details": "easy, soft surface. Taper long run",
+   "details": "easy, soft surface. Taper long run. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
-     "miles": 6,
-     "minutes": 60
+     "miles": 4,
+     "minutes": 40
     }
    ],
    "flags": {
@@ -5789,30 +5810,6 @@ export const planData = {
    "week": 21
   },
   {
-   "dateKey": "2027-05-25",
-   "title": "Run — brick off the bike 2.0 mi",
-   "label": "brick off the bike 2.0 mi",
-   "category": "run",
-   "details": "easy, straight off the bike",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 2,
-     "minutes": 20
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-25-run",
-   "week": 21
-  },
-  {
    "dateKey": "2027-05-26",
    "title": "OWS #8 — Pine Lake final 900 yd",
    "label": "OWS #8 — Pine Lake final 900 yd",
@@ -5874,15 +5871,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-28",
-   "title": "Run — shakeout 1.5 mi",
-   "label": "shakeout 1.5 mi",
+   "title": "Run — shakeout 1.0 mi",
+   "label": "shakeout 1.0 mi",
    "category": "run",
-   "details": "15 min very easy + 4 × 20 s strides",
+   "details": "10 min very easy + 4 × 20 s strides",
    "parts": [
     {
      "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
+     "miles": 1,
+     "minutes": 10
     }
    ],
    "flags": {
@@ -5949,7 +5946,7 @@ export const planData = {
    "title": "IRONMAN 70.3 Victoria",
    "label": "RACE DAY — 70.3 Victoria",
    "category": "race",
-   "details": "1.2 mi swim (Elk Lake, wetsuit) · 56 mi bike · 13.1 mi run. Swim: start controlled, sight every 6–8 strokes, settle to aerobic-plus. Bike: race power 150–160 W (re-cut from the Apr 6 FTP test), first 20 min at ~145 W, cap HR ~150, fuel 60–80 g carbs/hr from minute 15. Run: first 3 mi at easy-plus (~9:00–9:30/mi), walk aid stations, only press after mile 9 if shins are quiet. Finish strong, not wrecked.",
+   "details": "1.2 mi swim (Elk Lake, wetsuit) · 56 mi bike · 13.1 mi run. Swim: start controlled, sight every 6–8 strokes, settle to aerobic-plus. Bike: race power 150–160 W (re-cut from the Apr 6 FTP test), first 20 min at ~145 W, cap HR ~150, fuel 60–80 g carbs/hr from minute 15. Run: run/walk from the start — 9 min run / 1 min walk (walk every aid station), easy-plus ~9:30/mi. Drop the walk breaks only after mile 9, and only if the shins are quiet. Finish strong, not wrecked.",
    "parts": [
     {
      "cat": "swim",
