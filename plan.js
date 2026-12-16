@@ -1847,46 +1847,46 @@ export const planWeeks = [
     phase: "travel",
     theme: "North Carolina — normal week restored",
     focus:
-      "Full gym access with a pool, so the standard four-swim structure comes straight back. Treat this as a regular training week that happens to be somewhere else.",
+      "Running is paused until Jan 1 to give the shins a break — swims, bikes, stairs and lifts only. Travel through Friday means one workout a day Wed–Fri: threshold swim, speed swim, long swim (6,800 yd keeps the streak). Doubles return Saturday with Full body B plus the sweet-spot spin; Sunday's long run becomes an easy stairmaster.",
     travel: "North Carolina Dec 14–17 (gym + pool) · home Dec 18–20",
+    // Travel: one session a day Wed–Fri, so the lift and spin land on the weekend.
+    // Runs paused until Jan 1 (shins).
+    relaxed: ["weekend", "run"],
     days: {
       "2026-12-14": [
-        swim(
-          2000,
-          "Swim — threshold 5 × 200",
-          "Warm-up 400. Drill 300 as 6 × 50, each drill twice: breaststroke timing / stroke-count ladder / front scull. Fins throughout; snorkel off for breaststroke timing. Main: 5 × 200 at CSS on 4:10. Cool-down 300. Back in a pool after four days off — ease into the first 200.",
-        ),
         strength("S-FULL-A", "First full lift since race week. Back the loads off slightly and rebuild."),
       ],
       "2026-12-15": [
-        run("25–30 min", "Easy run — 4 km", "North Carolina. Explore — trails if there are any nearby."),
         mobility("15 min", MOBILITY_CORE),
       ],
       "2026-12-16": [
         swim(
-          2200,
-          "Swim — speed 20 × 50",
-          "Warm-up 300. Drill 400 as 8 × 50, each drill twice: 6-1-6 / closed-fist / sighting / breaststroke timing. Fins throughout; snorkel off for 6-1-6, sighting and breaststroke timing. Main: 20 × 50 on 1:05 alternating. 4 × 50 breaststroke. Cool-down 300.",
+          2000,
+          "Swim — threshold 5 × 200",
+          "Moved from Monday and swum Wed 8 am (no pool Mon–Tue). Warm-up 400. Drill 300 as 6 × 50: breaststroke timing / stroke-count ladder / front scull. Main: 5 × 200 on ~4:10 — went 3:35–3:38, even splits, SWOLF 37. Cool-down 300. Travel week: one session a day through Friday.",
         ),
-        bike("40–45 min", "Spin bike — sweet spot 3 × 8 min", "3 × 8 min at sweet spot, 4 min easy between. Ride it Z2 instead if you are flat."),
       ],
       "2026-12-17": [
-        swim(1400, "Technique swim (short)", (yards) => `${TECH_SWIM_NOTE(yards)} Travel day home — if the flight is early, this is the most droppable session of the week. Let it go rather than rushing it.`),
-        mobility("15 min", "Travel mobility."),
+        swim(
+          2200,
+          "Swim — speed 20 × 50",
+          "Moved from Wednesday; today's one workout. Warm-up 300. Drill 400 as 8 × 50, each drill twice: 6-1-6 / closed-fist / sighting / breaststroke timing. Fins throughout; snorkel off for 6-1-6, sighting and breaststroke timing. Main: 20 × 50 on 1:05 alternating. 4 × 50 breaststroke. Cool-down 300.",
+        ),
+        mobility("10 min", "Travel mobility — calves, hips, thoracic. Not a workout; do it at the gate."),
       ],
       "2026-12-18": [
         swim(
           2600,
           "Swim — long aerobic 1,600",
-          "Warm-up 300. Main: 1,600 continuous, then 4 × 100 at CSS. Cool-down 300. Home pool.",
+          "Moved from Saturday; last single-session travel day. Warm-up 300. Main: 1,600 continuous at 1:55–2:00 per 100, then 4 × 100 at CSS. Cool-down 300 at 2:05+. Back-to-back swim days: if the shoulders are heavy, cut the 4 × 100 and keep the 1,600. This closes the week's swimming at 6,800 yd.",
         ),
-        strength("S-FULL-B", "Full body B, back in the home gym. It sits on Friday this week because Thursday is the travel day — so keep the long run on Sunday rather than floating it to Saturday, the day after a leg session."),
       ],
       "2026-12-19": [
-        flex("1–2.5 hr", "Optional. Winter options: a ride if the roads are dry, a shorter hike with 20 lb, the first ski day of the season if the passes have opened, or an indoor spin."),
+        strength("S-FULL-B", "Back in from Monday's lift — doubles resume today. Single-leg work, calf raises and tibialis raises are the priority while running is paused. Moderate loads; nothing to failure."),
+        bike("40–45 min", "Spin bike — sweet spot 3 × 8 min", "After the lift or later in the day. 3 × 8 min at sweet spot (165–175 W), 4 min easy between. Ride it Z2 if the lift left the legs heavy."),
       ],
       "2026-12-20": [
-        run("38–42 min", "Long run — 6 km", "Easy. Holding ~6 mi a week through the holidays is the whole job — the January base builds from here."),
+        cardio("30–40 min", "Stairmaster — easy aerobic", "Replaces the long run — no running until Jan 1 to give the shins a break. Conversational effort (HR ≤145), slow-to-moderate step rate, full foot on each step, no hands on the rails. Stop and swap to the bike or ski erg at the first sign of anterior shin or calf tightness."),
         mobility("20 min", "Mobility plus foot intrinsics. Pack for Edmonton."),
       ],
     },
@@ -1899,11 +1899,11 @@ export const planWeeks = [
     phase: "winterbase",
     theme: "Edmonton — holidays, kept honest",
     focus:
-      "Two Seattle days, then Edmonton through New Year. Gym holiday hours are the real risk here, not motivation — check them on arrival and move sessions rather than dropping them. Christmas Day is a genuine rest day.",
+      "Two Seattle days, then Edmonton through New Year. Still no running — the cardio slots are stairmaster, spin and weekend skiing. Gym holiday hours are the real risk here, not motivation — check them on arrival and move sessions rather than dropping them. Christmas Day is a genuine rest day.",
     travel: "Seattle Mon–Tue · Edmonton Dec 23 – Dec 31 · full gym access",
     // Holiday week: every weekday already carries two sessions and Christmas is off,
-    // so the weekend flex slot is the only ride. One bike is the honest number.
-    relaxed: ["bike"],
+    // so the weekend flex slots are the only rides. Runs paused until Jan 1 (shins).
+    relaxed: ["bike", "run"],
     days: {
       "2026-12-21": [
         swim(
@@ -1914,7 +1914,7 @@ export const planWeeks = [
         strength("S-FULL-A", "Full body A, last lift in the home gym this year."),
       ],
       "2026-12-22": [
-        run("25–30 min", "Easy run — 4 km", "Last Seattle run of the year. Soft surface."),
+        cardio("30–40 min", "Stairmaster — easy aerobic", "Replaces the easy run (runs paused until Jan 1). Last Seattle session of the year. HR ≤145, steady step rate, no hands on the rails; swap to the spin bike if the shins or calves tighten."),
         swim(
           2800,
           "Swim — long aerobic 1,800",
@@ -1931,7 +1931,7 @@ export const planWeeks = [
           "Swim — speed",
           "Warm-up 300. Drill 400 as 8 × 50, each drill twice: sighting / breaststroke timing / stroke-count ladder / front scull. Fins throughout; snorkel off for sighting and breaststroke timing. Main: 24 × 50 on 1:05 alternating. 4 × 50 breaststroke. Cool-down 300. Christmas Eve — likely reduced pool hours, so go early.",
         ),
-        strength("S-FULL-B", "Full body B on Christmas Eve, which puts it three clear days before the long run — close the gym out early if you need to, but do not push it later into the week or it lands too close to that run."),
+        strength("S-FULL-B", "Full body B on Christmas Eve — close the gym out early if you need to. With running paused, give the calf raises, tibialis raises and single-leg work full attention; they are what makes the January run restart stick."),
         mobility("15 min", MOBILITY_CORE),
       ],
       "2026-12-25": [
@@ -1941,7 +1941,7 @@ export const planWeeks = [
         flex("1.5–2.5 hr", "Boxing Day. A cross-country ski or a winter walk with your partner if there is snow and daylight, or a long indoor spin at 130–145 bpm if there is not — Edmonton in late December is not outdoor riding weather. Counts as the week's ride either way."),
       ],
       "2026-12-27": [
-        run("38–42 min", "Long run — 6 km", "Indoor track if the footing is bad, outside if it is clear and you are dressed for it. Floats to Saturday if Sunday is the better day to be out."),
+        flex("60–90 min", "Replaces the long run (runs paused until Jan 1). A second weekend flex: cross-country ski if there is snow, otherwise an easy indoor spin at 130–145 bpm, or 40 min stairmaster plus 20 min ski erg. Keep it aerobic.", "Weekend flex — ski, spin or stairs"),
         mobility("20 min", "Mobility plus foot intrinsics."),
       ],
     },
@@ -1957,8 +1957,8 @@ export const planWeeks = [
       "A short four-day week to finish. Retest CSS on Monday so you start the Victoria build in January knowing exactly what fifteen weeks bought you, then close out easy.",
     travel: "Edmonton · full gym access",
     // Four-day close-out week (Mon–Thu). Every day is already at the two-session cap,
-    // so the weekly strength and bike minimums do not apply.
-    relaxed: ["strength", "bike"],
+    // so the weekly strength and bike minimums do not apply. Runs paused until Jan 1 (shins).
+    relaxed: ["strength", "bike", "run"],
     days: {
       "2026-12-28": [
         swim(
@@ -1969,7 +1969,7 @@ export const planWeeks = [
         strength("S-FULL-A", "Last full-body session of the year. Log the RDL and split squat loads next to the Week 1 numbers."),
       ],
       "2026-12-29": [
-        run("25–30 min", "Easy run — 4 km", "Easy. Indoor track if needed."),
+        cardio("30–40 min", "Stairmaster — easy aerobic", "Replaces the easy run (runs paused until Jan 1). HR ≤145, steady step rate, no hands on the rails. Swap to the ski erg if the shins or calves tighten."),
         swim(1400, "Technique swim (short)", TECH_SWIM_NOTE),
         mobility("15 min", MOBILITY_CORE),
       ],
@@ -1979,11 +1979,11 @@ export const planWeeks = [
           "Swim — speed",
           "Warm-up 300. Drill 400 as 8 × 50, each drill twice: 6-1-6 / closed-fist / sighting / breaststroke timing. Fins throughout; snorkel off for 6-1-6, sighting and breaststroke timing. Main: 20 × 50 on 1:05 alternating. Then 200 breaststroke continuous. Cool-down 300.",
         ),
-        bike("40 min", "Spin bike — easy aerobic (optional)", "Optional. Skip it without guilt if the legs feel the long run coming tomorrow."),
+        bike("40 min", "Spin bike — easy aerobic (optional)", "Optional. Z2, 130–145 bpm. Skip it without guilt if yesterday's stairs and Monday's lift are still in the legs."),
         mobility("15 min", MOBILITY_CORE),
       ],
       "2026-12-31": [
-        run("38–42 min", "Long run — 6 km", "Last run of the block, and the last run of the year. Easy effort, soft surface, orthotics in. Fifteen weeks ago 5 km was your entire week."),
+        bike("50–60 min", "Spin bike — endurance Z2", "Replaces the long run (runs paused until Jan 1). Steady Z2, 130–145 bpm (~120–140 W), cadence 85–95. The last ride of the block — keep it easy; the run restart in January is what matters next."),
         swim(
           2600,
           "Swim — long aerobic 2,000",
