@@ -1,5 +1,41 @@
 [
   {
+    "id": "21391457557",
+    "name": "Morning Swim",
+    "type": "Swim",
+    "sportType": "Swim",
+    "startTime": "2026-12-18T10:58:21Z",
+    "duration": 2217,
+    "elapsed": 2905,
+    "distance": 1828.8,
+    "elevationGain": 0,
+    "avgHr": 149.2,
+    "maxHr": 179,
+    "avgSpeed": 0.825,
+    "cadence": 22.5,
+    "kudosCount": 0,
+    "commentCount": 0,
+    "trainer": true
+  },
+  {
+    "id": "21379275658",
+    "name": "Morning Swim",
+    "type": "Swim",
+    "sportType": "Swim",
+    "startTime": "2026-12-17T10:32:28Z",
+    "duration": 2301,
+    "elapsed": 2381,
+    "distance": 1828.8,
+    "elevationGain": 0,
+    "avgHr": 153.6,
+    "maxHr": 171,
+    "avgSpeed": 0.795,
+    "cadence": 20.9,
+    "kudosCount": 1,
+    "commentCount": 0,
+    "trainer": true
+  },
+  {
     "id": "21368336078",
     "name": "Lunch Swim",
     "type": "Swim",
@@ -13,8 +49,8 @@
     "maxHr": 159,
     "avgSpeed": 0.799,
     "cadence": 20.8,
-    "kudosCount": 0,
-    "commentCount": 0,
+    "kudosCount": 1,
+    "commentCount": 2,
     "trainer": true
   },
   {
