@@ -18,14 +18,14 @@ Edit it freely. It holds the coach's long-term picture of who you are and what m
 
 | Priority | Goal | Date |
 |---|---|---|
-| A | IRONMAN 70.3 Victoria: finish strong and healthy | 2027-05-30 |
+| A | IRONMAN 70.3 Victoria: finish strong and healthy (registered Dec 19, 2026) | 2027-05-30 |
 | B | Tri-Cities 70.3 | late Sep 2027 |
 | C | Possible Mt. Rainier attempt | summer 2027 |
 | Done | Redmond Reindeer Romp 5 mi | 2026-12-05 |
 
 Process goals:
 - **Swim:** keep the 6,000 yd/week streak alive every week. Work on bilateral breathing (the left side is weaker) and a continuous 200+ breaststroke. The plateau is aerobic, so the answer is volume and CSS work, not more sprinting.
-- **Bike:** raise FTP from 186 W to 220–240 W (3.0–3.3 W/kg) by Victoria. Do at least **15 outdoor rides** in the Victoria block (Jan 1 – May 30).
+- **Bike:** raise FTP from 186 W to 220–240 W (3.0–3.3 W/kg) by Victoria. Do at least **15 outdoor rides** in the Victoria block (Jan 1 – May 30). The plan is bike-led (~97 h): Saturday long rides are easy Z2, reach 3:00 by Jan 23 and peak at 4:00 (Mar 20, Apr 17, May 8). Indoor Keiser rides count fully. Protect the long ride first; if fatigue builds, trim the Sunday run before the ride.
 - **Run:** stay injury-free first and fast second. Victoria is a deliberately low-run plan: finish the 13.1 mi off the bike with a run/walk strategy (9:1, walk the aid stations). Run fitness comes from bike aerobic work, lower-leg strength and M-RUN mobility, not mileage.
 - **Strength:** legs, lower-leg resilience, core and mobility, twice a week through Wk 19 (late May taper drops to 1). M-RUN mobility after every run and on rest days.
 - **Extras:** 2–3 ski days on unplanned weekends. Treat each one as a long, leg-heavy aerobic day and adjust the days around it.

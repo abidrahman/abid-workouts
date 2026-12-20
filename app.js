@@ -2370,15 +2370,6 @@ function getSessionDetailBlocks(session, workoutBlocks) {
   return [{ title: "The session", items: ["Follow the session as written on the calendar."] }];
 }
 
-const stravaSummaryEmojiByCategory = {
-  swim: "🏊",
-  run: "🏃",
-  bike: "🚴",
-  strength: "🏋️",
-  cardio: "🥾",
-  mobility: "🧘",
-};
-
 // "A1 · Smith Bulgarian split squat — 4 × 8 per leg, heavier than Full body A"
 // becomes "Smith Bulgarian split squat 4 × 8 per leg".
 function formatStrengthExerciseForSummary(exercise) {
@@ -2386,6 +2377,20 @@ function formatStrengthExerciseForSummary(exercise) {
     .replace(/^[^·]*·\s*/, "")
     .replace(/\s+—\s+/, " ")
     .split(",")[0]
+    .trim();
+}
+
+const stravaSummaryMetricPattern = /\d\s*(bpm|W\b|min\b|lb\b|rpm)|\bHR\b|\bZ[1-5]\b|×|\/100/;
+
+// Keeps only the prescription: "Drill 400 as 8 × 50, each drill twice: catch-up / …" -> "Drill 400 as 8 × 50",
+// "Main: 4 × 300 at CSS on 5:50 — tighter than…" -> "Main: 4 × 300 at CSS on 5:50".
+function simplifyStravaSummaryLine(line) {
+  let text = String(line).split(/\s+—\s+/)[0];
+  if (/^drill\b/i.test(text)) text = text.split(/[:,]\s/)[0];
+  return text
+    .replace(/\s*\((about|~)[^)]*\)/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/[.:,;\s]+$/, "")
     .trim();
 }
 
@@ -2400,25 +2405,22 @@ function getStravaSummaryPlanLines(session) {
   }
 
   const sentences = splitNoteIntoSentences(session.note);
-  const steps = sentences.filter((sentence) => prescriptionStepPattern.test(sentence));
-  return steps.length ? steps : sentences.slice(0, 2);
+  const steps = sentences.filter((sentence) => prescriptionStepPattern.test(sentence) && /\d/.test(sentence));
+  if (steps.length) return steps.map(simplifyStravaSummaryLine).filter(Boolean);
+
+  const metricLines = sentences.filter((sentence) => stravaSummaryMetricPattern.test(sentence));
+  const fallback = sentences.filter((sentence) => sentence.split(/\s+/).length >= 3).slice(0, 1);
+  const detail = (metricLines.length ? metricLines : fallback).map((sentence) =>
+    simplifyStravaSummaryLine(sentence.split(/;\s/)[0].split(/,\s(?![^(]*\))/).slice(0, 2).join(", ")),
+  );
+  return [session.duration, ...detail].filter(Boolean);
 }
 
-// Context + plan only: Strava already has the time, distance and pace.
+// Workout details only: Strava already has the date, time, distance and pace.
 function buildSessionStravaSummary(session) {
-  const plannedDateKey = session.plannedDateKey ?? session.dateKey;
-  const weekEntry = weekByDateKey[plannedDateKey];
-  const emoji = stravaSummaryEmojiByCategory[getCalendarSessionCompactCategory(session)] ?? "💪";
-  const date = parseCalendarDateKey(session.dateKey);
-  const dayLabel = `${calendarWeekdayNames[date.getDay()]}, ${calendarMonthNames[date.getMonth()].slice(0, 3)} ${date.getDate()}`;
-  const weekLabel = weekEntry ? `Week ${weekEntry.week} of ${planWeeks.length} · ${weekEntry.theme}` : null;
-  const planLines = getStravaSummaryPlanLines(session);
-
-  return [
-    `${emoji} ${session.title}`,
-    [dayLabel, weekLabel].filter(Boolean).join(" · "),
-    ...(planLines.length ? ["", ...planLines.map((line) => `• ${line.replace(/\.$/, "")}`)] : []),
-  ].join("\n");
+  return getStravaSummaryPlanLines(session)
+    .map((line) => `• ${line}`)
+    .join("\n");
 }
 
 function renderStravaSummarySection(session) {

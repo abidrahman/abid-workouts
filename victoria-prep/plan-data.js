@@ -13,11 +13,11 @@ export const planData = {
    "target": {
     "phase": "On-ramp",
     "swimYards": 3800,
-    "bikeHours": 1.2,
-    "bikeMiles": 20,
+    "bikeHours": 1.5,
+    "bikeMiles": 24,
     "runMiles": 1.5,
     "longRun": "1.5 mi",
-    "longRide": "1:15 (≈20)",
+    "longRide": "1:30 (≈24)",
     "strength": 0,
     "notes": "Partial week (Fri–Sun). Dec 28–31 swims from the fall block keep the 6k streak alive. First run since Dec 16: walk/run restart"
    }
@@ -30,13 +30,13 @@ export const planData = {
    "target": {
     "phase": "Base 1",
     "swimYards": 8300,
-    "bikeHours": 2.5,
-    "bikeMiles": 40,
+    "bikeHours": 3.8,
+    "bikeMiles": 60,
     "runMiles": 2,
     "longRun": "2.0 mi",
-    "longRide": "1:30 (≈24)",
+    "longRide": "2:00 (≈32)",
     "strength": 2,
-    "notes": "FTP retest Tue (due first week of Jan). All bike zones re-cut from it. January = 1 run/wk (Sun walk/run), no bricks"
+    "notes": "FTP retest Tue (due first week of Jan). All bike zones re-cut from it. January = 1 run/wk (Sun walk/run), no bricks. 3 rides/wk from here (Fri easy ride added); long rides are easy Z2"
    }
   },
   {
@@ -47,11 +47,11 @@ export const planData = {
    "target": {
     "phase": "Base 1",
     "swimYards": 8600,
-    "bikeHours": 3,
-    "bikeMiles": 48,
+    "bikeHours": 4.8,
+    "bikeMiles": 76,
     "runMiles": 2,
     "longRun": "2.0 mi",
-    "longRide": "1:45 (≈28)",
+    "longRide": "2:30 (≈40)",
     "strength": 2,
     "notes": "Tue tempo +15 min replaces the brick"
    }
@@ -64,13 +64,13 @@ export const planData = {
    "target": {
     "phase": "Base 1",
     "swimYards": 9000,
-    "bikeHours": 3.2,
-    "bikeMiles": 52,
+    "bikeHours": 5.3,
+    "bikeMiles": 84,
     "runMiles": 2.5,
     "longRun": "2.5 mi",
-    "longRide": "2:00 (≈32)",
+    "longRide": "3:00 (≈48)",
     "strength": 2,
-    "notes": ""
+    "notes": "First 3-hour ride (indoor, easy Z2)"
    }
   },
   {
@@ -81,11 +81,11 @@ export const planData = {
    "target": {
     "phase": "Recovery",
     "swimYards": 7600,
-    "bikeHours": 2.5,
-    "bikeMiles": 40,
+    "bikeHours": 3,
+    "bikeMiles": 48,
     "runMiles": 2,
     "longRun": "2.0 mi",
-    "longRide": "1:30 (≈24)",
+    "longRide": "2:00 (≈32)",
     "strength": 1,
     "notes": "Down week: ~20% less volume, 1 strength session"
    }
@@ -98,13 +98,13 @@ export const planData = {
    "target": {
     "phase": "Base 2",
     "swimYards": 9000,
-    "bikeHours": 4.7,
-    "bikeMiles": 76,
+    "bikeHours": 5.3,
+    "bikeMiles": 84,
     "runMiles": 4,
     "longRun": "3.0 mi",
-    "longRide": "2:30 (≈40)",
+    "longRide": "3:00 (≈48)",
     "strength": 2,
-    "notes": "Third weekly ride added (Fri easy ride). First 1-mi brick; 2 runs/wk from here"
+    "notes": "First 1-mi brick; 2 runs/wk from here"
    }
   },
   {
@@ -115,13 +115,13 @@ export const planData = {
    "target": {
     "phase": "Base 2",
     "swimYards": 8900,
-    "bikeHours": 5,
-    "bikeMiles": 80,
+    "bikeHours": 5.8,
+    "bikeMiles": 92,
     "runMiles": 4.5,
     "longRun": "3.5 mi",
-    "longRide": "2:45 (≈44)",
+    "longRide": "3:30 (≈56)",
     "strength": 2,
-    "notes": "CSS retest Mon Feb 8"
+    "notes": "CSS retest Mon Feb 8. Long ride 3:30"
    }
   },
   {
@@ -132,13 +132,13 @@ export const planData = {
    "target": {
     "phase": "Base 2 / travel",
     "swimYards": 7900,
-    "bikeHours": 2.5,
-    "bikeMiles": 40,
+    "bikeHours": 3.5,
+    "bikeMiles": 56,
     "runMiles": 3.5,
     "longRun": "3.5 mi",
-    "longRide": "1:30 (≈24)",
+    "longRide": "2:00 (≈32)",
     "strength": 1,
-    "notes": "Fri long swim pulled to Thu; Thu is a training day. Leave Fri Feb 19. No brick this week"
+    "notes": "Fri long swim + long ride pulled to Thu; Thu is a training day. Leave Fri Feb 19. No brick this week"
    }
   },
   {
@@ -155,7 +155,7 @@ export const planData = {
     "longRun": "—",
     "longRide": "—",
     "strength": 0,
-    "notes": "6k swim streak pauses this week — planned, not a failure. Optional hotel spin / M-RUN only, no runs"
+    "notes": "6k swim streak pauses this week — planned, not a failure. Optional 45–60 min spin if you find a bike / M-RUN only, no runs"
    }
   },
   {
@@ -166,11 +166,11 @@ export const planData = {
    "target": {
     "phase": "Return / rebuild",
     "swimYards": 7600,
-    "bikeHours": 2.5,
-    "bikeMiles": 40,
+    "bikeHours": 3.3,
+    "bikeMiles": 52,
     "runMiles": 5,
     "longRun": "3.0 mi",
-    "longRide": "1:45 (≈28)",
+    "longRide": "2:30 (≈40)",
     "strength": 1,
     "notes": "Easy re-entry after 10 days off-pattern; swim streak resumes. First run back is walk/run"
    }
@@ -183,11 +183,11 @@ export const planData = {
    "target": {
     "phase": "Build 1",
     "swimYards": 9300,
-    "bikeHours": 5,
-    "bikeMiles": 80,
+    "bikeHours": 5.8,
+    "bikeMiles": 92,
     "runMiles": 7,
     "longRun": "4.0 mi",
-    "longRide": "2:45 (≈44)",
+    "longRide": "3:30 (≈56)",
     "strength": 2,
     "notes": "3rd weekly run added: short brick off the Fri easy ride (Tue/Fri/Sun)"
    }
@@ -200,13 +200,13 @@ export const planData = {
    "target": {
     "phase": "Build 1",
     "swimYards": 9800,
-    "bikeHours": 5.2,
-    "bikeMiles": 84,
+    "bikeHours": 6.3,
+    "bikeMiles": 100,
     "runMiles": 7.5,
     "longRun": "4.5 mi",
-    "longRide": "3:00 (≈48)",
+    "longRide": "4:00 (≈64)",
     "strength": 2,
-    "notes": ""
+    "notes": "First 4-hour ride"
    }
   },
   {
@@ -234,11 +234,11 @@ export const planData = {
    "target": {
     "phase": "Build 2",
     "swimYards": 9800,
-    "bikeHours": 5.5,
-    "bikeMiles": 88,
+    "bikeHours": 6,
+    "bikeMiles": 96,
     "runMiles": 8,
     "longRun": "5.0 mi",
-    "longRide": "3:00 (≈48)",
+    "longRide": "3:30 (≈56)",
     "strength": 2,
     "notes": ""
    }
@@ -251,11 +251,11 @@ export const planData = {
    "target": {
     "phase": "Build 2",
     "swimYards": 10100,
-    "bikeHours": 5,
-    "bikeMiles": 80,
+    "bikeHours": 5.5,
+    "bikeMiles": 88,
     "runMiles": 8,
     "longRun": "5.5 mi",
-    "longRide": "3:00 (≈48)",
+    "longRide": "3:30 (≈56)",
     "strength": 2,
     "notes": "FTP retest Tue Apr 6 → sets race power"
    }
@@ -268,13 +268,13 @@ export const planData = {
    "target": {
     "phase": "Build 2",
     "swimYards": 9800,
-    "bikeHours": 5.5,
-    "bikeMiles": 88,
+    "bikeHours": 6.5,
+    "bikeMiles": 104,
     "runMiles": 9.5,
     "longRun": "6.0 mi",
-    "longRide": "3:00 (≈48)",
+    "longRide": "4:00 (≈64)",
     "strength": 2,
-    "notes": "CSS retest Mon Apr 12. Biggest build week before the down week"
+    "notes": "CSS retest Mon Apr 12. 4-hour ride. Biggest build week before the down week"
    }
   },
   {
@@ -285,13 +285,13 @@ export const planData = {
    "target": {
     "phase": "Recovery",
     "swimYards": 8400,
-    "bikeHours": 3,
-    "bikeMiles": 46,
+    "bikeHours": 3.5,
+    "bikeMiles": 54,
     "runMiles": 6,
     "longRun": "4.5 mi",
-    "longRide": "2:00 (≈30)",
+    "longRide": "2:30 (≈38)",
     "strength": 1,
-    "notes": "Down week. Good first outdoor ride"
+    "notes": "Down week. Good first outdoor ride (2:30)"
    }
   },
   {
@@ -302,11 +302,11 @@ export const planData = {
    "target": {
     "phase": "Peak",
     "swimYards": 8600,
-    "bikeHours": 5.5,
-    "bikeMiles": 88,
+    "bikeHours": 6,
+    "bikeMiles": 96,
     "runMiles": 9.5,
     "longRun": "6.5 mi",
-    "longRide": "3:00 (≈48)",
+    "longRide": "3:30 (≈56)",
     "strength": 2,
     "notes": "OWS block starts (water-temp dependent). Bricks move to Tue (off tempo) + Sat (off the long ride): Tue/Sat/Sun runs. Strength stays 2×"
    }
@@ -319,13 +319,13 @@ export const planData = {
    "target": {
     "phase": "Peak",
     "swimYards": 8300,
-    "bikeHours": 5.7,
-    "bikeMiles": 90,
+    "bikeHours": 6.5,
+    "bikeMiles": 102,
     "runMiles": 10,
     "longRun": "7.0 mi",
-    "longRide": "3:15 (≈50)",
+    "longRide": "4:00 (≈62)",
     "strength": 2,
-    "notes": "Long ride ~50 mi (outside if dry). Peak long run 7 mi. Peak run week (10 mi)"
+    "notes": "Longest ride: 4:00, ~62 mi rolling (outside if dry). Peak long run 7 mi. Peak run week (10 mi)"
    }
   },
   {
@@ -407,15 +407,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-02",
-   "title": "Bike — long ride 1:15 (≈20 mi)",
-   "label": "long ride 1:15 (≈20 mi)",
+   "title": "Bike — long ride 1:30 (≈24 mi)",
+   "label": "long ride 1:30 (≈24 mi)",
    "category": "bike",
-   "details": "New-year on-ramp: Z2 104–140 W. Note avg HR at 130 W — the baseline for aerobic drift",
+   "details": "New-year on-ramp: easy Z2 104–140 W. Note avg HR at 130 W — the baseline for aerobic drift",
    "parts": [
     {
      "cat": "bike",
-     "miles": 20,
-     "minutes": 75
+     "miles": 24,
+     "minutes": 90
     }
    ],
    "flags": {
@@ -638,16 +638,40 @@ export const planData = {
    "week": 1
   },
   {
-   "dateKey": "2027-01-09",
-   "title": "Bike — long ride 1:30 (≈24 mi)",
-   "label": "long ride 1:30 (≈24 mi)",
+   "dateKey": "2027-01-08",
+   "title": "Bike — easy ride 45 min (≈12 mi)",
+   "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, last 20 min at top of Z2. Fuel 40–60 g carbs/hr",
+   "details": "Easy Z2 104–140 W, cadence 85–95",
    "parts": [
     {
      "cat": "bike",
-     "miles": 24,
-     "minutes": 90
+     "miles": 12,
+     "minutes": 45
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-08-bike",
+   "week": 1
+  },
+  {
+   "dateKey": "2027-01-09",
+   "title": "Bike — long ride 2:00 (≈32 mi)",
+   "label": "long ride 2:00 (≈32 mi)",
+   "category": "bike",
+   "details": "Easy Z2 104–140 W, last 20 min at top of Z2. Fuel 40–60 g carbs/hr, building to 60–80 g by April",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 32,
+     "minutes": 120
     }
    ],
    "flags": {
@@ -870,16 +894,40 @@ export const planData = {
    "week": 2
   },
   {
-   "dateKey": "2027-01-16",
-   "title": "Bike — long ride 1:45 (≈28 mi)",
-   "label": "long ride 1:45 (≈28 mi)",
+   "dateKey": "2027-01-15",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 3 × 10 min upper Z2 (135–140 W)",
+   "details": "Easy Z2 104–140 W, single-leg drills",
    "parts": [
     {
      "cat": "bike",
-     "miles": 28,
-     "minutes": 105
+     "miles": 16,
+     "minutes": 60
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-15-bike",
+   "week": 2
+  },
+  {
+   "dateKey": "2027-01-16",
+   "title": "Bike — long ride 2:30 (≈40 mi)",
+   "label": "long ride 2:30 (≈40 mi)",
+   "category": "bike",
+   "details": "Easy Z2 104–140 W, morning. Fuel 40–60 g carbs/hr, building to 60–80 g by April",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 40,
+     "minutes": 150
     }
    ],
    "flags": {
@@ -1102,16 +1150,40 @@ export const planData = {
    "week": 3
   },
   {
-   "dateKey": "2027-01-23",
-   "title": "Bike — long ride 2:00 (≈32 mi)",
-   "label": "long ride 2:00 (≈32 mi)",
+   "dateKey": "2027-01-22",
+   "title": "Bike — easy ride 1:00 (≈16 mi)",
+   "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; practise drinking every 15 min",
+   "details": "Easy Z2 104–140 W, single-leg drills",
    "parts": [
     {
      "cat": "bike",
-     "miles": 32,
-     "minutes": 120
+     "miles": 16,
+     "minutes": 60
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-22-bike",
+   "week": 3
+  },
+  {
+   "dateKey": "2027-01-23",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
+   "category": "bike",
+   "details": "First 3-hour ride: easy Z2 104–140 W, morning. Drink every 15 min, eat every 20. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 48,
+     "minutes": 180
     }
    ],
    "flags": {
@@ -1312,15 +1384,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-30",
-   "title": "Bike — long ride 1:30 (≈24 mi)",
-   "label": "long ride 1:30 (≈24 mi)",
+   "title": "Bike — long ride 2:00 (≈32 mi)",
+   "label": "long ride 2:00 (≈32 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W",
+   "details": "Down week: easy Z2 104–140 W",
    "parts": [
     {
      "cat": "bike",
-     "miles": 24,
-     "minutes": 90
+     "miles": 32,
+     "minutes": 120
     }
    ],
    "flags": {
@@ -1592,15 +1664,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-06",
-   "title": "Bike — long ride 2:30 (≈40 mi)",
-   "label": "long ride 2:30 (≈40 mi)",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 2 × 15 min tempo 145–155 W",
+   "details": "Easy Z2 104–140 W, morning. Fuel 60 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
    "parts": [
     {
      "cat": "bike",
-     "miles": 40,
-     "minutes": 150
+     "miles": 48,
+     "minutes": 180
     }
    ],
    "flags": {
@@ -1872,15 +1944,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-13",
-   "title": "Bike — long ride 2:45 (≈44 mi)",
-   "label": "long ride 2:45 (≈44 mi)",
+   "title": "Bike — long ride 3:30 (≈56 mi)",
+   "label": "long ride 3:30 (≈56 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W",
+   "details": "Easy Z2 104–140 W, morning. Fuel 60 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
    "parts": [
     {
      "cat": "bike",
-     "miles": 44,
-     "minutes": 165
+     "miles": 56,
+     "minutes": 210
     }
    ],
    "flags": {
@@ -2087,15 +2159,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-18",
-   "title": "Bike — easy ride 1:00 (≈16 mi)",
-   "label": "easy ride 1:00 (≈16 mi)",
+   "title": "Bike — long ride 2:00 (≈32 mi)",
+   "label": "long ride 2:00 (≈32 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W. Last ride before the trip",
+   "details": "Easy Z2 104–140 W. Last ride before the trip",
    "parts": [
     {
      "cat": "bike",
-     "miles": 16,
-     "minutes": 60
+     "miles": 32,
+     "minutes": 120
     }
    ],
    "flags": {
@@ -2201,7 +2273,7 @@ export const planData = {
    "title": "Ski day — Japan",
    "label": "Ski day — Japan",
    "category": "ski",
-   "details": "Active rest / maintenance. Optional: 25–30 min hotel-gym spin or M-RUN (not counted). No runs — skiing is plenty for the legs.",
+   "details": "Active rest / maintenance. Optional: 45–60 min easy spin if you can find a bike (hotel gym / local gym), or M-RUN (not counted). No runs — skiing is plenty for the legs.",
    "parts": [
     {
      "cat": "other",
@@ -2270,7 +2342,7 @@ export const planData = {
    "title": "Ski day — Japan",
    "label": "Ski day — Japan",
    "category": "ski",
-   "details": "Active rest / maintenance. Optional: 25–30 min hotel-gym spin or M-RUN (not counted). No runs — skiing is plenty for the legs.",
+   "details": "Active rest / maintenance. Optional: 45–60 min easy spin if you can find a bike (hotel gym / local gym), or M-RUN (not counted). No runs — skiing is plenty for the legs.",
    "parts": [
     {
      "cat": "other",
@@ -2515,15 +2587,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-06",
-   "title": "Bike — long ride 1:45 (≈28 mi)",
-   "label": "long ride 1:45 (≈28 mi)",
+   "title": "Bike — long ride 2:30 (≈40 mi)",
+   "label": "long ride 2:30 (≈40 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, steady",
+   "details": "Easy Z2 104–140 W, steady. Back on the long-ride ladder after Japan",
    "parts": [
     {
      "cat": "bike",
-     "miles": 28,
-     "minutes": 105
+     "miles": 40,
+     "minutes": 150
     }
    ],
    "flags": {
@@ -2819,15 +2891,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-13",
-   "title": "Bike — long ride 2:45 (≈44 mi)",
-   "label": "long ride 2:45 (≈44 mi)",
+   "title": "Bike — long ride 3:30 (≈56 mi)",
+   "label": "long ride 3:30 (≈56 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W",
+   "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W. Fuel 60–70 g carbs/hr",
    "parts": [
     {
      "cat": "bike",
-     "miles": 44,
-     "minutes": 165
+     "miles": 56,
+     "minutes": 210
     }
    ],
    "flags": {
@@ -3123,15 +3195,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-20",
-   "title": "Bike — long ride 3:00 (≈48 mi)",
-   "label": "long ride 3:00 (≈48 mi)",
+   "title": "Bike — long ride 4:00 (≈64 mi)",
+   "label": "long ride 4:00 (≈64 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W",
+   "details": "First 4-hour ride: easy Z2 104–140 W with 2 × 20 min tempo 145–155 W in hour 3. Fuel 60–80 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
    "parts": [
     {
      "cat": "bike",
-     "miles": 48,
-     "minutes": 180
+     "miles": 64,
+     "minutes": 240
     }
    ],
    "flags": {
@@ -3681,15 +3753,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-03",
-   "title": "Bike — long ride 3:00 (≈48 mi)",
-   "label": "long ride 3:00 (≈48 mi)",
+   "title": "Bike — long ride 3:30 (≈56 mi)",
+   "label": "long ride 3:30 (≈56 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W. Any dry Saturday in Apr/May can go outside",
+   "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W. Fuel 60–80 g/hr. Any dry Saturday in Apr/May can go outside",
    "parts": [
     {
      "cat": "bike",
-     "miles": 48,
-     "minutes": 180
+     "miles": 56,
+     "minutes": 210
     }
    ],
    "flags": {
@@ -3985,15 +4057,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-10",
-   "title": "Bike — long ride 3:00 (≈48 mi)",
-   "label": "long ride 3:00 (≈48 mi)",
+   "title": "Bike — long ride 3:30 (≈56 mi)",
+   "label": "long ride 3:30 (≈56 mi)",
    "category": "bike",
    "details": "Z2 104–140 W; 3 × 15 min @ race power 150–160 W. Fuel 60–80 g/hr",
    "parts": [
     {
      "cat": "bike",
-     "miles": 48,
-     "minutes": 180
+     "miles": 56,
+     "minutes": 210
     }
    ],
    "flags": {
@@ -4289,15 +4361,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-17",
-   "title": "Bike — long ride 3:00 (≈48 mi)",
-   "label": "long ride 3:00 (≈48 mi)",
+   "title": "Bike — long ride 4:00 (≈64 mi)",
+   "label": "long ride 4:00 (≈64 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 2 × 25 min @ race power",
+   "details": "Z2 104–140 W; 2 × 25 min @ race power in hours 2–3. Fuel 60–80 g/hr. Outside if dry",
    "parts": [
     {
      "cat": "bike",
-     "miles": 48,
-     "minutes": 180
+     "miles": 64,
+     "minutes": 240
     }
    ],
    "flags": {
@@ -4522,15 +4594,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-24",
-   "title": "Bike — long ride 2:00 (≈30 mi)",
-   "label": "long ride 2:00 (≈30 mi)",
+   "title": "Bike — long ride 2:30 (≈38 mi)",
+   "label": "long ride 2:30 (≈38 mi)",
    "category": "bike",
-   "details": "Good first outdoor ride of the season (weather permitting): easy Z2, bike-handling, cornering, drinking from bottles, ~30 mi (e.g. East Lake Sammamish Trail / Issaquah loop). Fallback: 2:00 Keiser Z2",
+   "details": "Good first outdoor ride of the season (weather permitting): easy Z2, bike-handling, cornering, gearing on hills, drinking from bottles, ~38 mi (e.g. East Lake Sammamish Trail / Issaquah loop). Fallback: 2:30 Keiser Z2",
    "parts": [
     {
      "cat": "bike",
-     "miles": 30,
-     "minutes": 120
+     "miles": 38,
+     "minutes": 150
     }
    ],
    "flags": {
@@ -4802,15 +4874,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-01",
-   "title": "Bike — long ride 3:00 (≈48 mi)",
-   "label": "long ride 3:00 (≈48 mi)",
+   "title": "Bike — long ride 3:30 (≈56 mi)",
+   "label": "long ride 3:30 (≈56 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 3 × 20 min @ race power 150–160 W (outdoor if dry)",
+   "details": "Z2 104–140 W; 3 × 20 min @ race power 150–160 W. Outside on rolling terrain if dry. Full race nutrition",
    "parts": [
     {
      "cat": "bike",
-     "miles": 48,
-     "minutes": 180
+     "miles": 56,
+     "minutes": 210
     }
    ],
    "flags": {
@@ -5106,15 +5178,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-08",
-   "title": "Bike — long ride 3:15 (≈50 mi)",
-   "label": "long ride 3:15 (≈50 mi)",
+   "title": "Bike — long ride 4:00 (≈62 mi)",
+   "label": "long ride 4:00 (≈62 mi)",
    "category": "bike",
-   "details": "Best done outside, ~50 mi: mostly Z2, rolling terrain (e.g. Sammamish–Issaquah–Fall City). Last 45 min @ race power. Full race nutrition + bottles. Fallback: 3:15 Keiser",
+   "details": "Longest ride. Best done outside, ~62 mi: mostly Z2, rolling terrain (e.g. Sammamish–Issaquah–Fall City). Last 45 min @ race power. Full race nutrition + bottles. Fallback: 4:00 Keiser",
    "parts": [
     {
      "cat": "bike",
-     "miles": 50,
-     "minutes": 195
+     "miles": 62,
+     "minutes": 240
     }
    ],
    "flags": {
