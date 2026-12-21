@@ -1899,11 +1899,11 @@ export const planWeeks = [
     phase: "winterbase",
     theme: "Edmonton — holidays, kept honest",
     focus:
-      "A full week in Edmonton, same gym. Still no running — the cardio slots are stairmaster, spin and weekend skiing. Gym holiday hours are the real risk here, not motivation — check them early in the week and move sessions rather than dropping them. Christmas Day is a genuine rest day.",
+      "A full week in Edmonton, same gym. Still no running — cardio is three Keiser rides (Wed sweet spot, Sat long Z2, Sun easy) plus Tuesday's stairmaster. The Saturday ride is the bridge into the Victoria build, whose first long ride on Jan 2 is the same 1:30. Gym holiday hours are the real risk here, not motivation — check them early in the week and move sessions rather than dropping them. Christmas Day is a genuine rest day.",
     travel: "Edmonton all week (fly home Mon Dec 28) · full gym access",
-    // Holiday week: every weekday already carries two sessions and Christmas is off,
-    // so the weekend flex slots are the only rides. Runs paused until Jan 1 (shins).
-    relaxed: ["bike", "run"],
+    // Holiday week: the weekend rides are real Keiser sessions rather than flex slots,
+    // so the weekend rule is relaxed. Runs paused until Jan 1 (shins).
+    relaxed: ["weekend", "run"],
     days: {
       "2026-12-21": [
         swim(
@@ -1922,7 +1922,8 @@ export const planWeeks = [
         ),
       ],
       "2026-12-23": [
-        swim(1400, "Technique swim (short)", (yards) => `${TECH_SWIM_NOTE(yards)} CHECK THE GYM'S HOLIDAY HOURS (Dec 24–27) and shuffle the rest of the week's swims to fit them. Deliberately the smallest swim of the week; if the shoulders are heavy after Mon–Tue or the pool hours do not cooperate, this is the one to drop.`),
+        swim(1400, "Technique swim (short)", (yards) => `${TECH_SWIM_NOTE(yards)} CHECK THE GYM'S HOLIDAY HOURS (Dec 24–27) and shuffle the rest of the week's swims and rides to fit them. Deliberately the smallest swim of the week; if the shoulders are heavy after Mon–Tue or the pool hours do not cooperate, this is the one to drop.`),
+        bike("40–45 min", "Spin bike — sweet spot 3 × 8 min", "Keiser. 10 min easy, then 3 × 8 min at sweet spot (165–175 W), 4 min easy between, cool down to the end. Before or after the technique swim — the swim is easy, so order does not matter. Ride it Z2 if Monday's lift left the legs heavy."),
         mobility("15 min", MOBILITY_CORE),
       ],
       "2026-12-24": [
@@ -1938,10 +1939,10 @@ export const planWeeks = [
         mobility("20–30 min", "Christmas Day. Rest, stretch, walk if you feel like it. Nothing structured — this is the one fully off day in the block and taking it properly is part of the plan.", "Rest day — walk and stretch"),
       ],
       "2026-12-26": [
-        flex("1.5–2.5 hr", "Boxing Day. A cross-country ski or a winter walk with your partner if there is snow and daylight, or a long indoor spin at 130–145 bpm if there is not — Edmonton in late December is not outdoor riding weather. Counts as the week's ride either way."),
+        bike("75–90 min", "Keiser long ride — Z2", "Boxing Day — check the gym's hours; if it is closed, swap this with Sunday's ride. Steady Z2 the whole way: 130–145 bpm, ~115–140 W, cadence 85–95. A 5-min off-bike break mid-ride is fine. Practise fuelling: a bottle of carb drink or a gel every 30–40 min. This is the dress rehearsal for the Victoria plan's first long ride (1:30 on Sat Jan 2)."),
       ],
       "2026-12-27": [
-        flex("60–90 min", "Replaces the long run (runs paused until Jan 1). A second weekend flex: cross-country ski if there is snow, otherwise an easy indoor spin at 130–145 bpm, or 40 min stairmaster plus 20 min ski erg. Keep it aerobic.", "Weekend flex — ski, spin or stairs"),
+        bike("45–60 min", "Spin bike — easy Z2", "Replaces the long run (runs paused until Jan 1). Keiser, easy Z2 at 130–145 bpm (~110–135 W), cadence 85–95. Legs from yesterday should feel loose by the end. A cross-country ski is a fine swap if there is snow."),
         mobility("20 min", "Mobility plus foot intrinsics."),
       ],
     },
