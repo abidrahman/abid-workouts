@@ -1899,55 +1899,53 @@ export const planWeeks = [
     phase: "winterbase",
     theme: "Edmonton — holidays, kept honest",
     focus:
-      "A full week in Edmonton, same gym. Still no running — cardio is three Keiser rides (Wed sweet spot, Sat long Z2, Sun easy) plus Tuesday's stairmaster. The Saturday ride is the bridge into the Victoria build, whose first long ride on Jan 2 is the same 1:30. Gym holiday hours are the real risk here, not motivation — check them early in the week and move sessions rather than dropping them. Christmas Day is a genuine rest day.",
-    travel: "Edmonton all week (fly home Mon Dec 28) · full gym access",
+      "A full week in Edmonton, same gym. Still no running. Rebuilt around the gym's holiday hours: one discipline per day where possible — swims Mon/Wed/Sat, lifts Tue/Thu, a quick home session on Christmas Day (gym closed), and the long Keiser ride on Sunday. Sunday's ride is the bridge into the Victoria build, whose first long ride on Sun Jan 3 is the same 1:30. Swim targets use CSS ~1:50 until the Dec 29 retest.",
+    travel: "Edmonton all week (fly home Mon Dec 28) · full gym access (closed Christmas Day)",
     // Holiday week: the weekend rides are real Keiser sessions rather than flex slots,
-    // so the weekend rule is relaxed. Runs paused until Jan 1 (shins).
-    relaxed: ["weekend", "run"],
+    // so the weekend rule is relaxed. Runs paused until Jan 1 (shins). Strength is relaxed
+    // because the gym is closed Christmas Day and a short home abs + arms session is the third.
+    relaxed: ["weekend", "run", "strength"],
     days: {
       "2026-12-21": [
         swim(
           2300,
           "Swim — threshold 4 × 300",
-          "Warm-up 400. Drill 400 as 8 × 50, each drill twice: stroke-count ladder / front scull / 6-1-6 / closed-fist. Fins throughout; snorkel off for 6-1-6. Main: 4 × 300 at CSS on 5:50 — tighter than Week 5's version of this set. Cool-down 300.",
+          "Warm-up 400. Drill 400 as 8 × 50, each drill twice: stroke-count ladder / front scull / 6-1-6 / closed-fist. Fins throughout; snorkel off for 6-1-6. Main: 4 × 300 at CSS on 5:50 — tighter than Week 5's version of this set. Cool-down 300. Swim only today; the lift moves to Tuesday.",
         ),
-        strength("S-FULL-A", "Full body A in the Edmonton gym. Same equipment, so nothing needs substituting."),
       ],
       "2026-12-22": [
-        cardio("30–40 min", "Stairmaster — easy aerobic", "Replaces the easy run (runs paused until Jan 1). HR ≤145, steady step rate, no hands on the rails; swap to the spin bike if the shins or calves tighten."),
-        swim(
-          2800,
-          "Swim — long aerobic 1,800",
-          "Warm-up 300. Main: 1,800 continuous, then 4 × 100 at CSS. Cool-down 300. The week's long swim, kept ahead of the holidays while the pool is on normal hours. Hold 1:55–2:00 per 100 — this is aerobic, so ease off if HR climbs past ~155.",
-        ),
+        strength("S-FULL-A", "Moved from Monday. Full body A in the Edmonton gym — same equipment, so nothing needs substituting. Lift first, then ride."),
+        bike("40–45 min", "Spin bike — sweet spot 3 × 8 min", "Keiser, after the lift. 10 min easy, then 3 × 8 min at sweet spot (165–175 W), 4 min easy between, cool down to the end. Ride it by watts, not feel. Drop to Z2 (130–145 bpm, ~115–140 W) if the lift left the legs heavy. Note the watts — they feed the January FTP test."),
       ],
       "2026-12-23": [
-        swim(1400, "Technique swim (short)", (yards) => `${TECH_SWIM_NOTE(yards)} CHECK THE GYM'S HOLIDAY HOURS (Dec 24–27) and shuffle the rest of the week's swims and rides to fit them. Deliberately the smallest swim of the week; if the shoulders are heavy after Mon–Tue or the pool hours do not cooperate, this is the one to drop.`),
-        bike("40–45 min", "Spin bike — sweet spot 3 × 8 min", "Keiser. 10 min easy, then 3 × 8 min at sweet spot (165–175 W), 4 min easy between, cool down to the end. Before or after the technique swim — the swim is easy, so order does not matter. Ride it Z2 if Monday's lift left the legs heavy."),
-        mobility("15 min", MOBILITY_CORE),
-      ],
-      "2026-12-24": [
         swim(
           2400,
           "Swim — speed",
-          "Warm-up 300. Drill 400 as 8 × 50, each drill twice: sighting / breaststroke timing / stroke-count ladder / front scull. Fins throughout; snorkel off for sighting and breaststroke timing. Main: 24 × 50 on 1:05 alternating. 4 × 50 breaststroke. Cool-down 300. Christmas Eve — likely reduced pool hours, so go early.",
+          "Warm-up 300. Drill 400 as 8 × 50, each drill twice: sighting / breaststroke timing / stroke-count ladder / front scull. Fins throughout; snorkel off for sighting and breaststroke timing. Main: 24 × 50 on 1:05 alternating — fast ones at 52–54 s, easy ones at 60 s or slower. 4 × 50 breaststroke. Cool-down 300. Swim only today. Check the gym's hours for Dec 24–27.",
         ),
-        strength("S-FULL-B", "Full body B on Christmas Eve — close the gym out early if you need to. With running paused, give the calf raises, tibialis raises and single-leg work full attention; they are what makes the January run restart stick."),
         mobility("15 min", MOBILITY_CORE),
       ],
+      "2026-12-24": [
+        strength("S-FULL-B", "Full body B on Christmas Eve — go early for holiday hours. With running paused, give the calf raises, tibialis raises and single-leg work full attention; they are what makes the January run restart stick."),
+        cardio("30–40 min", "Stairmaster — easy aerobic", "After the lift. HR ≤145, steady step rate, full foot on each step, no hands on the rails. Swap to an easy Keiser spin (Z2, ~110–135 W) if the shins or calves tighten, or if the stairmaster keeps pushing HR past 145."),
+      ],
       "2026-12-25": [
-        mobility("20–30 min", "Christmas Day. Rest, stretch, walk if you feel like it. Nothing structured — this is the one fully off day in the block and taking it properly is part of the plan.", "Rest day — walk and stretch"),
+        circuit("20–25 min", "Christmas Day — the gym is closed. Quick dumbbell session at home: 3 rounds of dead bugs ×10/side, side plank 30 s/side, hollow hold 20–30 s, bicep curls ×12, overhead triceps extension ×12, push-ups ×10, bent-over rows ×12/side. Moderate weight, nothing to failure. Then stretch and enjoy the day.", "Home dumbbells — abs + arms"),
       ],
       "2026-12-26": [
-        bike("75–90 min", "Keiser long ride — Z2", "Boxing Day — check the gym's hours; if it is closed, swap this with Sunday's ride. Steady Z2 the whole way: 130–145 bpm, ~115–140 W, cadence 85–95. A 5-min off-bike break mid-ride is fine. Practise fuelling: a bottle of carb drink or a gel every 30–40 min. This is the dress rehearsal for the Victoria plan's first long ride (1:30 on Sat Jan 2)."),
+        swim(
+          2800,
+          "Swim — long aerobic 1,800",
+          "Warm-up 300. Main: 1,800 continuous at 2:00–2:05 per 100 (easy-conversational), then 4 × 100 at CSS (1:48–1:52) on 2:10. Cool-down 300. Boxing Day — check the pool's hours. Judge effort by feel and the HR spike when you stop, not in-water HR. Swim only today.",
+        ),
+        mobility("15 min", MOBILITY_CORE),
       ],
       "2026-12-27": [
-        bike("45–60 min", "Spin bike — easy Z2", "Replaces the long run (runs paused until Jan 1). Keiser, easy Z2 at 130–145 bpm (~110–135 W), cadence 85–95. Legs from yesterday should feel loose by the end. A cross-country ski is a fine swap if there is snow."),
+        bike("75–90 min", "Keiser long ride — Z2", "Steady Z2 the whole way: 130–145 bpm, ~115–140 W, cadence 85–95. A 5-min off-bike break mid-ride is fine. Practise fuelling: a bottle of carb drink or a gel every 30–40 min. This is the dress rehearsal for the Victoria plan's first long ride (1:30 on Sun Jan 3)."),
         mobility("20 min", "Mobility plus foot intrinsics."),
       ],
     },
   },
-
   // ══ WEEK 15 ═══════════════════════════════════════════════════════════════
   {
     week: 15,
