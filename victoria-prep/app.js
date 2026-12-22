@@ -1,7 +1,7 @@
 import api from '../app-api.js';
 import { planData } from './plan-data.js';
 import { blockConfig } from './config.js';
-import { RACE, ZONES, KEY_DATES, GUARDRAILS, STRENGTH, WORKOUT_TYPES, GEAR, OUTDOOR_RIDE_GOAL, OUTDOOR_WINDOW_START } from './content.js';
+import { RACE, ZONES, KEY_DATES, WEEKLY_SHAPE, GUARDRAILS, STRENGTH, WORKOUT_TYPES, GEAR, OUTDOOR_RIDE_GOAL, OUTDOOR_WINDOW_START } from './content.js';
 
 // ── Setup ────────────────────────────────────────────────────────────────────
 
@@ -675,6 +675,12 @@ function renderInfo() {
     <article class="panel">
       <h2>Key dates</h2>
       <ul class="keydates">${KEY_DATES.map(([k, t]) => `<li class="${k < todayKey ? 'is-past' : ''}"><time>${fmtDay(k)}</time><span>${esc(t)}</span></li>`).join('')}</ul>
+    </article>
+
+    <article class="panel">
+      <h2>Weekly shape</h2>
+      <dl class="facts">${WEEKLY_SHAPE.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <p class="fine">${esc(WEEKLY_SHAPE.note)}</p>
     </article>
 
     <article class="panel">

@@ -19,7 +19,7 @@ export const planData = {
     "longRun": "1.5 mi",
     "longRide": "1:30 (≈24)",
     "strength": 0,
-    "notes": "Partial week (Fri–Sun). Dec 28–31 swims from the fall block keep the 6k streak alive. First run since Dec 16: walk/run restart"
+    "notes": "Partial week (Fri–Sun). Dec 28–31 swims from the fall block keep the 6k streak alive. First run since Dec 16: walk/run restart (Fri). Sat Jan 2 is the first Saturday rest/active-rest day; long ride Sun Jan 3"
    }
   },
   {
@@ -36,7 +36,7 @@ export const planData = {
     "longRun": "2.0 mi",
     "longRide": "2:00 (≈32)",
     "strength": 2,
-    "notes": "FTP retest Tue (due first week of Jan). All bike zones re-cut from it. January = 1 run/wk (Sun walk/run), no bricks. 3 rides/wk from here (Fri easy ride added); long rides are easy Z2"
+    "notes": "FTP retest Tue (due first week of Jan). All bike zones re-cut from it. January = 1 run/wk (Fri walk/run), no bricks. 3 rides/wk from here (Thu easy ride added); long rides are easy Z2"
    }
   },
   {
@@ -70,7 +70,7 @@ export const planData = {
     "longRun": "2.5 mi",
     "longRide": "3:00 (≈48)",
     "strength": 2,
-    "notes": "First 3-hour ride (indoor, easy Z2)"
+    "notes": "First 3-hour ride (Sun Jan 24, indoor, easy Z2)"
    }
   },
   {
@@ -138,7 +138,7 @@ export const planData = {
     "longRun": "3.5 mi",
     "longRide": "2:00 (≈32)",
     "strength": 1,
-    "notes": "Fri long swim + long ride pulled to Thu; Thu is a training day. Leave Fri Feb 19. No brick this week"
+    "notes": "Long swim + long ride pulled to Thu; leave Fri Feb 19, Sat/Sun are ski days (active rest). No brick this week"
    }
   },
   {
@@ -172,7 +172,7 @@ export const planData = {
     "longRun": "3.0 mi",
     "longRide": "2:30 (≈40)",
     "strength": 1,
-    "notes": "Easy re-entry after 10 days off-pattern; swim streak resumes. First run back is walk/run"
+    "notes": "Easy re-entry after 10 days off-pattern; swim streak resumes. First run back is walk/run (Wed), long run Fri"
    }
   },
   {
@@ -189,7 +189,7 @@ export const planData = {
     "longRun": "4.0 mi",
     "longRide": "3:30 (≈56)",
     "strength": 2,
-    "notes": "3rd weekly run added: short brick off the Fri easy ride (Tue/Fri/Sun)"
+    "notes": "3rd weekly run added: short brick off the Sun long ride (Tue/Fri/Sun)"
    }
   },
   {
@@ -206,7 +206,7 @@ export const planData = {
     "longRun": "4.5 mi",
     "longRide": "4:00 (≈64)",
     "strength": 2,
-    "notes": "First 4-hour ride"
+    "notes": "First 4-hour ride (Sun Mar 21)"
    }
   },
   {
@@ -223,7 +223,7 @@ export const planData = {
     "longRun": "—",
     "longRide": "1:45 (≈28)",
     "strength": 2,
-    "notes": "Long ride + long swim pulled to Thu. No scheduled long run; acts as a semi-recovery week"
+    "notes": "Long ride + long swim on Thu; Fri–Sun Whistler ski = active rest (no Sat rest needed). No scheduled long run; acts as a semi-recovery week"
    }
   },
   {
@@ -274,7 +274,7 @@ export const planData = {
     "longRun": "6.0 mi",
     "longRide": "4:00 (≈64)",
     "strength": 2,
-    "notes": "CSS retest Mon Apr 12. 4-hour ride. Biggest build week before the down week"
+    "notes": "CSS retest Mon Apr 12. 4-hour ride (Sun Apr 18). Biggest build week before the down week"
    }
   },
   {
@@ -291,7 +291,7 @@ export const planData = {
     "longRun": "4.5 mi",
     "longRide": "2:30 (≈38)",
     "strength": 1,
-    "notes": "Down week. Good first outdoor ride (2:30)"
+    "notes": "Down week. Good first outdoor ride (Sun Apr 25, 2:30)"
    }
   },
   {
@@ -308,7 +308,7 @@ export const planData = {
     "longRun": "6.5 mi",
     "longRide": "3:30 (≈56)",
     "strength": 2,
-    "notes": "OWS block starts (water-temp dependent). Bricks move to Tue (off tempo) + Sat (off the long ride): Tue/Sat/Sun runs. Strength stays 2×"
+    "notes": "OWS block starts Thu (water-temp dependent). Runs stay Tue brick / Fri long / Sun brick off the long ride; Tue's brick is now the droppable one. Strength stays 2×"
    }
   },
   {
@@ -325,7 +325,7 @@ export const planData = {
     "longRun": "7.0 mi",
     "longRide": "4:00 (≈62)",
     "strength": 2,
-    "notes": "Longest ride: 4:00, ~62 mi rolling (outside if dry). Peak long run 7 mi. Peak run week (10 mi)"
+    "notes": "Longest ride: Sun May 9, 4:00, ~62 mi rolling (outside if dry). Peak long run 7 mi (Fri May 7). Peak run week (10 mi)"
    }
   },
   {
@@ -342,7 +342,7 @@ export const planData = {
     "longRun": "3.0 mi",
     "longRide": "3:00 (≈48)",
     "strength": 2,
-    "notes": "Race-distance OWS + race-rehearsal brick (3:00 bike + 3.5 mi run/walk, ~35 min). Sun run cut to 3 mi. Last big week"
+    "notes": "Race-distance OWS (Thu) + race-rehearsal brick on Sun May 16, same weekday as the race (3:00 bike + 3.5 mi run/walk, ~35 min). Fri run cut to 3 mi. Last big week"
    }
   },
   {
@@ -376,11 +376,35 @@ export const planData = {
     "longRun": "13.1 mi",
     "longRide": "3:00 (≈56)",
     "strength": 0,
-    "notes": "Openers only. Swim streak holds incl. the race swim"
+    "notes": "Openers only. Race is Sunday, so race week keeps its own shape: Thu rest + pack, Fri travel, Sat Elk Lake swim + shakeout (no hike/ski). Swim streak holds incl. the race swim"
    }
   }
  ],
  "sessions": [
+  {
+   "dateKey": "2027-01-01",
+   "title": "Run — walk/run 1.5 mi",
+   "label": "walk/run 1.5 mi",
+   "category": "run",
+   "details": "Restart after the Dec pause: 5 × (3 min easy jog / 1 min walk), flat soft surface, orthotics in. Pass = shins quiet the next morning. Then M-RUN 15 min",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-01-run",
+   "week": 0
+  },
   {
    "dateKey": "2027-01-01",
    "title": "Swim — long continuous 2,600 yd",
@@ -407,6 +431,24 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-02",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-02-rest",
+   "week": 0
+  },
+  {
+   "dateKey": "2027-01-03",
    "title": "Bike — long ride 1:30 (≈24 mi)",
    "label": "long ride 1:30 (≈24 mi)",
    "category": "bike",
@@ -426,31 +468,7 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-02-bike",
-   "week": 0
-  },
-  {
-   "dateKey": "2027-01-03",
-   "title": "Run — walk/run 1.5 mi",
-   "label": "walk/run 1.5 mi",
-   "category": "run",
-   "details": "Restart after the Dec pause: 5 × (3 min easy jog / 1 min walk), flat soft surface, orthotics in. Pass = shins quiet the next morning. Then M-RUN 15 min",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-03-run",
+   "id": "2027-01-03-bike",
    "week": 0
   },
   {
@@ -597,24 +615,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-07",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-07-rest",
-   "week": 1
-  },
-  {
-   "dateKey": "2027-01-08",
    "title": "Swim — long continuous 2,600 yd",
    "label": "long continuous 2,600 yd",
    "category": "swim",
@@ -634,11 +634,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-08-swim",
+   "id": "2027-01-07-swim",
    "week": 1
   },
   {
-   "dateKey": "2027-01-08",
+   "dateKey": "2027-01-07",
    "title": "Bike — easy ride 45 min (≈12 mi)",
    "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
@@ -658,35 +658,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-08-bike",
+   "id": "2027-01-07-bike",
    "week": 1
   },
   {
-   "dateKey": "2027-01-09",
-   "title": "Bike — long ride 2:00 (≈32 mi)",
-   "label": "long ride 2:00 (≈32 mi)",
-   "category": "bike",
-   "details": "Easy Z2 104–140 W, last 20 min at top of Z2. Fuel 40–60 g carbs/hr, building to 60–80 g by April",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 32,
-     "minutes": 120
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-09-bike",
-   "week": 1
-  },
-  {
-   "dateKey": "2027-01-10",
+   "dateKey": "2027-01-08",
    "title": "Run — walk/run 2.0 mi",
    "label": "walk/run 2.0 mi",
    "category": "run",
@@ -706,11 +682,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-10-run",
+   "id": "2027-01-08-run",
    "week": 1
   },
   {
-   "dateKey": "2027-01-10",
+   "dateKey": "2027-01-08",
    "title": "Swim — technique / tools 1,300 yd",
    "label": "technique / tools 1,300 yd",
    "category": "swim",
@@ -730,7 +706,49 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-01-10-swim",
+   "id": "2027-01-08-swim",
+   "week": 1
+  },
+  {
+   "dateKey": "2027-01-09",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-09-rest",
+   "week": 1
+  },
+  {
+   "dateKey": "2027-01-10",
+   "title": "Bike — long ride 2:00 (≈32 mi)",
+   "label": "long ride 2:00 (≈32 mi)",
+   "category": "bike",
+   "details": "Easy Z2 104–140 W, last 20 min at top of Z2. Fuel 40–60 g carbs/hr, building to 60–80 g by April",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 32,
+     "minutes": 120
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-10-bike",
    "week": 1
   },
   {
@@ -853,24 +871,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-14",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-14-rest",
-   "week": 2
-  },
-  {
-   "dateKey": "2027-01-15",
    "title": "Swim — long continuous 2,700 yd",
    "label": "long continuous 2,700 yd",
    "category": "swim",
@@ -890,11 +890,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-15-swim",
+   "id": "2027-01-14-swim",
    "week": 2
   },
   {
-   "dateKey": "2027-01-15",
+   "dateKey": "2027-01-14",
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
@@ -914,35 +914,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-15-bike",
+   "id": "2027-01-14-bike",
    "week": 2
   },
   {
-   "dateKey": "2027-01-16",
-   "title": "Bike — long ride 2:30 (≈40 mi)",
-   "label": "long ride 2:30 (≈40 mi)",
-   "category": "bike",
-   "details": "Easy Z2 104–140 W, morning. Fuel 40–60 g carbs/hr, building to 60–80 g by April",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 40,
-     "minutes": 150
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-16-bike",
-   "week": 2
-  },
-  {
-   "dateKey": "2027-01-17",
+   "dateKey": "2027-01-15",
    "title": "Run — walk/run 2.0 mi",
    "label": "walk/run 2.0 mi",
    "category": "run",
@@ -962,11 +938,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-17-run",
+   "id": "2027-01-15-run",
    "week": 2
   },
   {
-   "dateKey": "2027-01-17",
+   "dateKey": "2027-01-15",
    "title": "Swim — technique / tools 1,300 yd",
    "label": "technique / tools 1,300 yd",
    "category": "swim",
@@ -986,7 +962,49 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-01-17-swim",
+   "id": "2027-01-15-swim",
+   "week": 2
+  },
+  {
+   "dateKey": "2027-01-16",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-16-rest",
+   "week": 2
+  },
+  {
+   "dateKey": "2027-01-17",
+   "title": "Bike — long ride 2:30 (≈40 mi)",
+   "label": "long ride 2:30 (≈40 mi)",
+   "category": "bike",
+   "details": "Easy Z2 104–140 W, morning. Fuel 40–60 g carbs/hr, building to 60–80 g by April",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 40,
+     "minutes": 150
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-17-bike",
    "week": 2
   },
   {
@@ -1109,24 +1127,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-21",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-21-rest",
-   "week": 3
-  },
-  {
-   "dateKey": "2027-01-22",
    "title": "Swim — long continuous 2,800 yd",
    "label": "long continuous 2,800 yd",
    "category": "swim",
@@ -1146,11 +1146,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-22-swim",
+   "id": "2027-01-21-swim",
    "week": 3
   },
   {
-   "dateKey": "2027-01-22",
+   "dateKey": "2027-01-21",
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
@@ -1170,35 +1170,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-22-bike",
+   "id": "2027-01-21-bike",
    "week": 3
   },
   {
-   "dateKey": "2027-01-23",
-   "title": "Bike — long ride 3:00 (≈48 mi)",
-   "label": "long ride 3:00 (≈48 mi)",
-   "category": "bike",
-   "details": "First 3-hour ride: easy Z2 104–140 W, morning. Drink every 15 min, eat every 20. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 48,
-     "minutes": 180
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-23-bike",
-   "week": 3
-  },
-  {
-   "dateKey": "2027-01-24",
+   "dateKey": "2027-01-22",
    "title": "Run — easy 2.5 mi",
    "label": "easy 2.5 mi",
    "category": "run",
@@ -1218,11 +1194,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-24-run",
+   "id": "2027-01-22-run",
    "week": 3
   },
   {
-   "dateKey": "2027-01-24",
+   "dateKey": "2027-01-22",
    "title": "Swim — technique / tools 1,400 yd",
    "label": "technique / tools 1,400 yd",
    "category": "swim",
@@ -1242,7 +1218,49 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-01-24-swim",
+   "id": "2027-01-22-swim",
+   "week": 3
+  },
+  {
+   "dateKey": "2027-01-23",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-23-rest",
+   "week": 3
+  },
+  {
+   "dateKey": "2027-01-24",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
+   "category": "bike",
+   "details": "First 3-hour ride: easy Z2 104–140 W, morning. Drink every 15 min, eat every 20. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 48,
+     "minutes": 180
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-24-bike",
    "week": 3
   },
   {
@@ -1342,24 +1360,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-28",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-28-rest",
-   "week": 4
-  },
-  {
-   "dateKey": "2027-01-29",
    "title": "Swim — long continuous 2,400 yd",
    "label": "long continuous 2,400 yd",
    "category": "swim",
@@ -1379,35 +1379,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-29-swim",
+   "id": "2027-01-28-swim",
    "week": 4
   },
   {
-   "dateKey": "2027-01-30",
-   "title": "Bike — long ride 2:00 (≈32 mi)",
-   "label": "long ride 2:00 (≈32 mi)",
-   "category": "bike",
-   "details": "Down week: easy Z2 104–140 W",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 32,
-     "minutes": 120
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-01-30-bike",
-   "week": 4
-  },
-  {
-   "dateKey": "2027-01-31",
+   "dateKey": "2027-01-29",
    "title": "Run — easy 2.0 mi",
    "label": "easy 2.0 mi",
    "category": "run",
@@ -1427,11 +1403,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-01-31-run",
+   "id": "2027-01-29-run",
    "week": 4
   },
   {
-   "dateKey": "2027-01-31",
+   "dateKey": "2027-01-29",
    "title": "Swim — technique / tools 1,200 yd",
    "label": "technique / tools 1,200 yd",
    "category": "swim",
@@ -1451,7 +1427,49 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-01-31-swim",
+   "id": "2027-01-29-swim",
+   "week": 4
+  },
+  {
+   "dateKey": "2027-01-30",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-30-rest",
+   "week": 4
+  },
+  {
+   "dateKey": "2027-01-31",
+   "title": "Bike — long ride 2:00 (≈32 mi)",
+   "label": "long ride 2:00 (≈32 mi)",
+   "category": "bike",
+   "details": "Down week: easy Z2 104–140 W",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 32,
+     "minutes": 120
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-01-31-bike",
    "week": 4
   },
   {
@@ -1598,24 +1616,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-04",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-02-04-rest",
-   "week": 5
-  },
-  {
-   "dateKey": "2027-02-05",
    "title": "Swim — long continuous 2,800 yd",
    "label": "long continuous 2,800 yd",
    "category": "swim",
@@ -1635,11 +1635,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-02-05-swim",
+   "id": "2027-02-04-swim",
    "week": 5
   },
   {
-   "dateKey": "2027-02-05",
+   "dateKey": "2027-02-04",
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
@@ -1659,35 +1659,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-02-05-bike",
+   "id": "2027-02-04-bike",
    "week": 5
   },
   {
-   "dateKey": "2027-02-06",
-   "title": "Bike — long ride 3:00 (≈48 mi)",
-   "label": "long ride 3:00 (≈48 mi)",
-   "category": "bike",
-   "details": "Easy Z2 104–140 W, morning. Fuel 60 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 48,
-     "minutes": 180
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-02-06-bike",
-   "week": 5
-  },
-  {
-   "dateKey": "2027-02-07",
+   "dateKey": "2027-02-05",
    "title": "Run — long easy 3.0 mi",
    "label": "long easy 3.0 mi",
    "category": "run",
@@ -1707,11 +1683,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-02-07-run",
+   "id": "2027-02-05-run",
    "week": 5
   },
   {
-   "dateKey": "2027-02-07",
+   "dateKey": "2027-02-05",
    "title": "Swim — technique / tools 1,400 yd",
    "label": "technique / tools 1,400 yd",
    "category": "swim",
@@ -1731,7 +1707,49 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-02-07-swim",
+   "id": "2027-02-05-swim",
+   "week": 5
+  },
+  {
+   "dateKey": "2027-02-06",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-02-06-rest",
+   "week": 5
+  },
+  {
+   "dateKey": "2027-02-07",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
+   "category": "bike",
+   "details": "Easy Z2 104–140 W, morning. Fuel 60 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 48,
+     "minutes": 180
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-02-07-bike",
    "week": 5
   },
   {
@@ -1878,24 +1896,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-11",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-02-11-rest",
-   "week": 6
-  },
-  {
-   "dateKey": "2027-02-12",
    "title": "Swim — long continuous 3,000 yd",
    "label": "long continuous 3,000 yd",
    "category": "swim",
@@ -1915,11 +1915,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-02-12-swim",
+   "id": "2027-02-11-swim",
    "week": 6
   },
   {
-   "dateKey": "2027-02-12",
+   "dateKey": "2027-02-11",
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
@@ -1939,35 +1939,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-02-12-bike",
+   "id": "2027-02-11-bike",
    "week": 6
   },
   {
-   "dateKey": "2027-02-13",
-   "title": "Bike — long ride 3:30 (≈56 mi)",
-   "label": "long ride 3:30 (≈56 mi)",
-   "category": "bike",
-   "details": "Easy Z2 104–140 W, morning. Fuel 60 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 56,
-     "minutes": 210
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-02-13-bike",
-   "week": 6
-  },
-  {
-   "dateKey": "2027-02-14",
+   "dateKey": "2027-02-12",
    "title": "Run — long easy 3.5 mi",
    "label": "long easy 3.5 mi",
    "category": "run",
@@ -1987,11 +1963,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-02-14-run",
+   "id": "2027-02-12-run",
    "week": 6
   },
   {
-   "dateKey": "2027-02-14",
+   "dateKey": "2027-02-12",
    "title": "Swim — technique / tools 1,400 yd",
    "label": "technique / tools 1,400 yd",
    "category": "swim",
@@ -2011,7 +1987,49 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-02-14-swim",
+   "id": "2027-02-12-swim",
+   "week": 6
+  },
+  {
+   "dateKey": "2027-02-13",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-02-13-rest",
+   "week": 6
+  },
+  {
+   "dateKey": "2027-02-14",
+   "title": "Bike — long ride 3:30 (≈56 mi)",
+   "label": "long ride 3:30 (≈56 mi)",
+   "category": "bike",
+   "details": "Easy Z2 104–140 W, morning. Fuel 60 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 56,
+     "minutes": 210
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-02-14-bike",
    "week": 6
   },
   {
@@ -2522,24 +2540,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-04",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-03-04-rest",
-   "week": 9
-  },
-  {
-   "dateKey": "2027-03-05",
    "title": "Swim — long continuous 2,400 yd",
    "label": "long continuous 2,400 yd",
    "category": "swim",
@@ -2559,11 +2559,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-03-05-swim",
+   "id": "2027-03-04-swim",
    "week": 9
   },
   {
-   "dateKey": "2027-03-05",
+   "dateKey": "2027-03-04",
    "title": "S-FULL-A",
    "label": "S-FULL-A",
    "category": "strength",
@@ -2582,39 +2582,15 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-03-05-strength",
+   "id": "2027-03-04-strength",
    "week": 9
   },
   {
-   "dateKey": "2027-03-06",
-   "title": "Bike — long ride 2:30 (≈40 mi)",
-   "label": "long ride 2:30 (≈40 mi)",
-   "category": "bike",
-   "details": "Easy Z2 104–140 W, steady. Back on the long-ride ladder after Japan",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 40,
-     "minutes": 150
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-03-06-bike",
-   "week": 9
-  },
-  {
-   "dateKey": "2027-03-07",
+   "dateKey": "2027-03-05",
    "title": "Run — long easy 3.0 mi",
    "label": "long easy 3.0 mi",
    "category": "run",
-   "details": "easy, soft surface. Then M-RUN 15 min",
+   "details": "easy, soft surface. Only if Wed's walk/run left the shins quiet — otherwise keep the walk breaks. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
@@ -2630,11 +2606,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-03-07-run",
+   "id": "2027-03-05-run",
    "week": 9
   },
   {
-   "dateKey": "2027-03-07",
+   "dateKey": "2027-03-05",
    "title": "Swim — technique / tools 1,200 yd",
    "label": "technique / tools 1,200 yd",
    "category": "swim",
@@ -2654,7 +2630,49 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-03-07-swim",
+   "id": "2027-03-05-swim",
+   "week": 9
+  },
+  {
+   "dateKey": "2027-03-06",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-03-06-rest",
+   "week": 9
+  },
+  {
+   "dateKey": "2027-03-07",
+   "title": "Bike — long ride 2:30 (≈40 mi)",
+   "label": "long ride 2:30 (≈40 mi)",
+   "category": "bike",
+   "details": "Easy Z2 104–140 W, steady. Back on the long-ride ladder after Japan",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 40,
+     "minutes": 150
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-03-07-bike",
    "week": 9
   },
   {
@@ -2801,24 +2819,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-11",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-03-11-rest",
-   "week": 10
-  },
-  {
-   "dateKey": "2027-03-12",
    "title": "Swim — long continuous 3,000 yd",
    "label": "long continuous 3,000 yd",
    "category": "swim",
@@ -2838,11 +2838,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-03-12-swim",
+   "id": "2027-03-11-swim",
    "week": 10
   },
   {
-   "dateKey": "2027-03-12",
+   "dateKey": "2027-03-11",
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
@@ -2862,59 +2862,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-03-12-bike",
+   "id": "2027-03-11-bike",
    "week": 10
   },
   {
    "dateKey": "2027-03-12",
-   "title": "Run — brick off the bike 1.5 mi",
-   "label": "brick off the bike 1.5 mi",
-   "category": "run",
-   "details": "~15 min easy jog/walk straight off the easy ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick left the shins quiet; otherwise skip, no make-up",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-03-12-run",
-   "week": 10
-  },
-  {
-   "dateKey": "2027-03-13",
-   "title": "Bike — long ride 3:30 (≈56 mi)",
-   "label": "long ride 3:30 (≈56 mi)",
-   "category": "bike",
-   "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W. Fuel 60–70 g carbs/hr",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 56,
-     "minutes": 210
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-03-13-bike",
-   "week": 10
-  },
-  {
-   "dateKey": "2027-03-14",
    "title": "Run — long easy 4.0 mi",
    "label": "long easy 4.0 mi",
    "category": "run",
@@ -2934,11 +2886,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-03-14-run",
+   "id": "2027-03-12-run",
    "week": 10
   },
   {
-   "dateKey": "2027-03-14",
+   "dateKey": "2027-03-12",
    "title": "Swim — technique / tools 1,400 yd",
    "label": "technique / tools 1,400 yd",
    "category": "swim",
@@ -2958,7 +2910,73 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-03-14-swim",
+   "id": "2027-03-12-swim",
+   "week": 10
+  },
+  {
+   "dateKey": "2027-03-13",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-03-13-rest",
+   "week": 10
+  },
+  {
+   "dateKey": "2027-03-14",
+   "title": "Bike — long ride 3:30 (≈56 mi)",
+   "label": "long ride 3:30 (≈56 mi)",
+   "category": "bike",
+   "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W. Fuel 60–70 g carbs/hr",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 56,
+     "minutes": 210
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-03-14-bike",
+   "week": 10
+  },
+  {
+   "dateKey": "2027-03-14",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog/walk straight off the long ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick and Fri's run left the shins quiet; legs flat → walk it in or skip, no make-up",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-03-14-run",
    "week": 10
   },
   {
@@ -3105,24 +3123,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-18",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-03-18-rest",
-   "week": 11
-  },
-  {
-   "dateKey": "2027-03-19",
    "title": "Swim — long continuous 3,200 yd",
    "label": "long continuous 3,200 yd",
    "category": "swim",
@@ -3142,11 +3142,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-03-19-swim",
+   "id": "2027-03-18-swim",
    "week": 11
   },
   {
-   "dateKey": "2027-03-19",
+   "dateKey": "2027-03-18",
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
@@ -3166,59 +3166,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-03-19-bike",
+   "id": "2027-03-18-bike",
    "week": 11
   },
   {
    "dateKey": "2027-03-19",
-   "title": "Run — brick off the bike 1.5 mi",
-   "label": "brick off the bike 1.5 mi",
-   "category": "run",
-   "details": "~15 min easy jog/walk straight off the easy ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick left the shins quiet; otherwise skip, no make-up",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-03-19-run",
-   "week": 11
-  },
-  {
-   "dateKey": "2027-03-20",
-   "title": "Bike — long ride 4:00 (≈64 mi)",
-   "label": "long ride 4:00 (≈64 mi)",
-   "category": "bike",
-   "details": "First 4-hour ride: easy Z2 104–140 W with 2 × 20 min tempo 145–155 W in hour 3. Fuel 60–80 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 64,
-     "minutes": 240
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-03-20-bike",
-   "week": 11
-  },
-  {
-   "dateKey": "2027-03-21",
    "title": "Run — long easy 4.5 mi",
    "label": "long easy 4.5 mi",
    "category": "run",
@@ -3238,11 +3190,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-03-21-run",
+   "id": "2027-03-19-run",
    "week": 11
   },
   {
-   "dateKey": "2027-03-21",
+   "dateKey": "2027-03-19",
    "title": "Swim — technique / tools 1,500 yd",
    "label": "technique / tools 1,500 yd",
    "category": "swim",
@@ -3262,7 +3214,73 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-03-21-swim",
+   "id": "2027-03-19-swim",
+   "week": 11
+  },
+  {
+   "dateKey": "2027-03-20",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-03-20-rest",
+   "week": 11
+  },
+  {
+   "dateKey": "2027-03-21",
+   "title": "Bike — long ride 4:00 (≈64 mi)",
+   "label": "long ride 4:00 (≈64 mi)",
+   "category": "bike",
+   "details": "First 4-hour ride: easy Z2 104–140 W with 2 × 20 min tempo 145–155 W in hour 3. Fuel 60–80 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 64,
+     "minutes": 240
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-03-21-bike",
+   "week": 11
+  },
+  {
+   "dateKey": "2027-03-21",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog/walk straight off the long ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick and Fri's run left the shins quiet; legs flat → walk it in or skip, no make-up",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-03-21-run",
    "week": 11
   },
   {
@@ -3436,7 +3454,7 @@ export const planData = {
    "title": "Bike — long ride 1:45 (≈28 mi)",
    "label": "long ride 1:45 (≈28 mi)",
    "category": "bike",
-   "details": "Long ride pulled forward from Sat: Z2 104–140 W",
+   "details": "Long ride pulled forward from Sun — Whistler weekend: Z2 104–140 W",
    "parts": [
     {
      "cat": "bike",
@@ -3663,24 +3681,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-01",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-01-rest",
-   "week": 13
-  },
-  {
-   "dateKey": "2027-04-02",
    "title": "Swim — long continuous 3,200 yd",
    "label": "long continuous 3,200 yd",
    "category": "swim",
@@ -3700,11 +3700,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-02-swim",
+   "id": "2027-04-01-swim",
    "week": 13
   },
   {
-   "dateKey": "2027-04-02",
+   "dateKey": "2027-04-01",
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
@@ -3724,59 +3724,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-02-bike",
+   "id": "2027-04-01-bike",
    "week": 13
   },
   {
    "dateKey": "2027-04-02",
-   "title": "Run — brick off the bike 1.5 mi",
-   "label": "brick off the bike 1.5 mi",
-   "category": "run",
-   "details": "~15 min easy jog/walk straight off the easy ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick left the shins quiet; otherwise skip, no make-up",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-02-run",
-   "week": 13
-  },
-  {
-   "dateKey": "2027-04-03",
-   "title": "Bike — long ride 3:30 (≈56 mi)",
-   "label": "long ride 3:30 (≈56 mi)",
-   "category": "bike",
-   "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W. Fuel 60–80 g/hr. Any dry Saturday in Apr/May can go outside",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 56,
-     "minutes": 210
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-03-bike",
-   "week": 13
-  },
-  {
-   "dateKey": "2027-04-04",
    "title": "Run — long easy 5.0 mi",
    "label": "long easy 5.0 mi",
    "category": "run",
@@ -3796,11 +3748,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-04-run",
+   "id": "2027-04-02-run",
    "week": 13
   },
   {
-   "dateKey": "2027-04-04",
+   "dateKey": "2027-04-02",
    "title": "Swim — technique / tools 1,500 yd",
    "label": "technique / tools 1,500 yd",
    "category": "swim",
@@ -3820,7 +3772,73 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-04-04-swim",
+   "id": "2027-04-02-swim",
+   "week": 13
+  },
+  {
+   "dateKey": "2027-04-03",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-03-rest",
+   "week": 13
+  },
+  {
+   "dateKey": "2027-04-04",
+   "title": "Bike — long ride 3:30 (≈56 mi)",
+   "label": "long ride 3:30 (≈56 mi)",
+   "category": "bike",
+   "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W. Fuel 60–80 g/hr. Any dry Sunday in Apr/May (or Saturday on a swap week) can go outside",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 56,
+     "minutes": 210
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-04-bike",
+   "week": 13
+  },
+  {
+   "dateKey": "2027-04-04",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog/walk straight off the long ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick and Fri's run left the shins quiet; legs flat → walk it in or skip, no make-up",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-04-run",
    "week": 13
   },
   {
@@ -3967,24 +3985,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-08",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-08-rest",
-   "week": 14
-  },
-  {
-   "dateKey": "2027-04-09",
    "title": "Swim — long continuous 3,300 yd",
    "label": "long continuous 3,300 yd",
    "category": "swim",
@@ -4004,11 +4004,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-09-swim",
+   "id": "2027-04-08-swim",
    "week": 14
   },
   {
-   "dateKey": "2027-04-09",
+   "dateKey": "2027-04-08",
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
@@ -4028,59 +4028,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-09-bike",
+   "id": "2027-04-08-bike",
    "week": 14
   },
   {
    "dateKey": "2027-04-09",
-   "title": "Run — brick off the bike 1.5 mi",
-   "label": "brick off the bike 1.5 mi",
-   "category": "run",
-   "details": "~15 min easy jog/walk straight off the easy ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick left the shins quiet; otherwise skip, no make-up",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-09-run",
-   "week": 14
-  },
-  {
-   "dateKey": "2027-04-10",
-   "title": "Bike — long ride 3:30 (≈56 mi)",
-   "label": "long ride 3:30 (≈56 mi)",
-   "category": "bike",
-   "details": "Z2 104–140 W; 3 × 15 min @ race power 150–160 W. Fuel 60–80 g/hr",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 56,
-     "minutes": 210
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-10-bike",
-   "week": 14
-  },
-  {
-   "dateKey": "2027-04-11",
    "title": "Run — long easy 5.5 mi",
    "label": "long easy 5.5 mi",
    "category": "run",
@@ -4100,11 +4052,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-11-run",
+   "id": "2027-04-09-run",
    "week": 14
   },
   {
-   "dateKey": "2027-04-11",
+   "dateKey": "2027-04-09",
    "title": "Swim — technique / tools 1,500 yd",
    "label": "technique / tools 1,500 yd",
    "category": "swim",
@@ -4124,7 +4076,73 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-04-11-swim",
+   "id": "2027-04-09-swim",
+   "week": 14
+  },
+  {
+   "dateKey": "2027-04-10",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-10-rest",
+   "week": 14
+  },
+  {
+   "dateKey": "2027-04-11",
+   "title": "Bike — long ride 3:30 (≈56 mi)",
+   "label": "long ride 3:30 (≈56 mi)",
+   "category": "bike",
+   "details": "Z2 104–140 W; 3 × 15 min @ race power 150–160 W. Fuel 60–80 g/hr",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 56,
+     "minutes": 210
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-11-bike",
+   "week": 14
+  },
+  {
+   "dateKey": "2027-04-11",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog/walk straight off the long ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick and Fri's run left the shins quiet; legs flat → walk it in or skip, no make-up",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-11-run",
    "week": 14
   },
   {
@@ -4271,24 +4289,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-15",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-15-rest",
-   "week": 15
-  },
-  {
-   "dateKey": "2027-04-16",
    "title": "Swim — long continuous 3,400 yd",
    "label": "long continuous 3,400 yd",
    "category": "swim",
@@ -4308,11 +4308,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-16-swim",
+   "id": "2027-04-15-swim",
    "week": 15
   },
   {
-   "dateKey": "2027-04-16",
+   "dateKey": "2027-04-15",
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
@@ -4332,59 +4332,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-16-bike",
+   "id": "2027-04-15-bike",
    "week": 15
   },
   {
    "dateKey": "2027-04-16",
-   "title": "Run — brick off the bike 1.5 mi",
-   "label": "brick off the bike 1.5 mi",
-   "category": "run",
-   "details": "~15 min easy jog/walk straight off the easy ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick left the shins quiet; otherwise skip, no make-up",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-16-run",
-   "week": 15
-  },
-  {
-   "dateKey": "2027-04-17",
-   "title": "Bike — long ride 4:00 (≈64 mi)",
-   "label": "long ride 4:00 (≈64 mi)",
-   "category": "bike",
-   "details": "Z2 104–140 W; 2 × 25 min @ race power in hours 2–3. Fuel 60–80 g/hr. Outside if dry",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 64,
-     "minutes": 240
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-17-bike",
-   "week": 15
-  },
-  {
-   "dateKey": "2027-04-18",
    "title": "Run — long easy 6.0 mi",
    "label": "long easy 6.0 mi",
    "category": "run",
@@ -4404,11 +4356,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-18-run",
+   "id": "2027-04-16-run",
    "week": 15
   },
   {
-   "dateKey": "2027-04-18",
+   "dateKey": "2027-04-16",
    "title": "Swim — technique / tools 1,500 yd",
    "label": "technique / tools 1,500 yd",
    "category": "swim",
@@ -4428,7 +4380,73 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-04-18-swim",
+   "id": "2027-04-16-swim",
+   "week": 15
+  },
+  {
+   "dateKey": "2027-04-17",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-17-rest",
+   "week": 15
+  },
+  {
+   "dateKey": "2027-04-18",
+   "title": "Bike — long ride 4:00 (≈64 mi)",
+   "label": "long ride 4:00 (≈64 mi)",
+   "category": "bike",
+   "details": "Z2 104–140 W; 2 × 25 min @ race power in hours 2–3. Fuel 60–80 g/hr. Outside if dry",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 64,
+     "minutes": 240
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-18-bike",
+   "week": 15
+  },
+  {
+   "dateKey": "2027-04-18",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog/walk straight off the long ride — 3rd run of the week, short and frequent beats long and rare for the shins. Only if Tue's brick and Fri's run left the shins quiet; legs flat → walk it in or skip, no make-up",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-18-run",
    "week": 15
   },
   {
@@ -4552,24 +4570,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-22",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-22-rest",
-   "week": 16
-  },
-  {
-   "dateKey": "2027-04-23",
    "title": "Swim — long continuous 2,600 yd",
    "label": "long continuous 2,600 yd",
    "category": "swim",
@@ -4589,35 +4589,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-23-swim",
+   "id": "2027-04-22-swim",
    "week": 16
   },
   {
-   "dateKey": "2027-04-24",
-   "title": "Bike — long ride 2:30 (≈38 mi)",
-   "label": "long ride 2:30 (≈38 mi)",
-   "category": "bike",
-   "details": "Good first outdoor ride of the season (weather permitting): easy Z2, bike-handling, cornering, gearing on hills, drinking from bottles, ~38 mi (e.g. East Lake Sammamish Trail / Issaquah loop). Fallback: 2:30 Keiser Z2",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 38,
-     "minutes": 150
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-24-bike",
-   "week": 16
-  },
-  {
-   "dateKey": "2027-04-25",
+   "dateKey": "2027-04-23",
    "title": "Run — long easy 4.5 mi",
    "label": "long easy 4.5 mi",
    "category": "run",
@@ -4637,11 +4613,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-25-run",
+   "id": "2027-04-23-run",
    "week": 16
   },
   {
-   "dateKey": "2027-04-25",
+   "dateKey": "2027-04-23",
    "title": "Swim — technique / tools 1,200 yd",
    "label": "technique / tools 1,200 yd",
    "category": "swim",
@@ -4661,7 +4637,49 @@ export const planData = {
     "optional": true,
     "locked": false
    },
-   "id": "2027-04-25-swim",
+   "id": "2027-04-23-swim",
+   "week": 16
+  },
+  {
+   "dateKey": "2027-04-24",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-24-rest",
+   "week": 16
+  },
+  {
+   "dateKey": "2027-04-25",
+   "title": "Bike — long ride 2:30 (≈38 mi)",
+   "label": "long ride 2:30 (≈38 mi)",
+   "category": "bike",
+   "details": "Good first outdoor ride of the season (weather permitting): easy Z2, bike-handling, cornering, gearing on hills, drinking from bottles, ~38 mi (e.g. East Lake Sammamish Trail / Issaquah loop). Fallback: 2:30 Keiser Z2",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 38,
+     "minutes": 150
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-04-25-bike",
    "week": 16
   },
   {
@@ -4808,24 +4826,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-29",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-04-29-rest",
-   "week": 17
-  },
-  {
-   "dateKey": "2027-04-30",
    "title": "OWS #1 — Pine Lake acclimation 800 yd",
    "label": "OWS #1 — Pine Lake acclimation 800 yd",
    "category": "swim",
@@ -4845,11 +4845,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-30-swim",
+   "id": "2027-04-29-swim",
    "week": 17
   },
   {
-   "dateKey": "2027-04-30",
+   "dateKey": "2027-04-29",
    "title": "Bike — easy ride 45 min (≈12 mi)",
    "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
@@ -4869,59 +4869,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-04-30-bike",
+   "id": "2027-04-29-bike",
    "week": 17
   },
   {
-   "dateKey": "2027-05-01",
-   "title": "Bike — long ride 3:30 (≈56 mi)",
-   "label": "long ride 3:30 (≈56 mi)",
-   "category": "bike",
-   "details": "Z2 104–140 W; 3 × 20 min @ race power 150–160 W. Outside on rolling terrain if dry. Full race nutrition",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 56,
-     "minutes": 210
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-01-bike",
-   "week": 17
-  },
-  {
-   "dateKey": "2027-05-01",
-   "title": "Run — brick off the bike 1.5 mi",
-   "label": "brick off the bike 1.5 mi",
-   "category": "run",
-   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-01-run",
-   "week": 17
-  },
-  {
-   "dateKey": "2027-05-02",
+   "dateKey": "2027-04-30",
    "title": "Run — long easy 6.5 mi",
    "label": "long easy 6.5 mi",
    "category": "run",
@@ -4941,15 +4893,15 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-02-run",
+   "id": "2027-04-30-run",
    "week": 17
   },
   {
-   "dateKey": "2027-05-02",
+   "dateKey": "2027-04-30",
    "title": "Swim — long aerobic (pool) 2,500 yd",
    "label": "long aerobic (pool) 2,500 yd",
    "category": "swim",
-   "details": "WU 300 · 2,000 continuous @ 1:55–2:00 with a sighting lift every 6th length · CD 200. Covers the long swim lost to OWS on Fri",
+   "details": "WU 300 · 2,000 continuous @ 1:55–2:00 with a sighting lift every 6th length · CD 200. Covers the long swim lost to OWS on Thu",
    "parts": [
     {
      "cat": "swim",
@@ -4965,7 +4917,73 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-02-swim",
+   "id": "2027-04-30-swim",
+   "week": 17
+  },
+  {
+   "dateKey": "2027-05-01",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-01-rest",
+   "week": 17
+  },
+  {
+   "dateKey": "2027-05-02",
+   "title": "Bike — long ride 3:30 (≈56 mi)",
+   "label": "long ride 3:30 (≈56 mi)",
+   "category": "bike",
+   "details": "Z2 104–140 W; 3 × 20 min @ race power 150–160 W. Outside on rolling terrain if dry. Full race nutrition",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 56,
+     "minutes": 210
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-02-bike",
+   "week": 17
+  },
+  {
+   "dateKey": "2027-05-02",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-02-run",
    "week": 17
   },
   {
@@ -5112,24 +5130,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-06",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-06-rest",
-   "week": 18
-  },
-  {
-   "dateKey": "2027-05-07",
    "title": "OWS #3 — Pine Lake continuous 1,800 yd",
    "label": "OWS #3 — Pine Lake continuous 1,800 yd",
    "category": "swim",
@@ -5149,11 +5149,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-07-swim",
+   "id": "2027-05-06-swim",
    "week": 18
   },
   {
-   "dateKey": "2027-05-07",
+   "dateKey": "2027-05-06",
    "title": "Bike — easy ride 45 min (≈12 mi)",
    "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
@@ -5173,59 +5173,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-07-bike",
+   "id": "2027-05-06-bike",
    "week": 18
   },
   {
-   "dateKey": "2027-05-08",
-   "title": "Bike — long ride 4:00 (≈62 mi)",
-   "label": "long ride 4:00 (≈62 mi)",
-   "category": "bike",
-   "details": "Longest ride. Best done outside, ~62 mi: mostly Z2, rolling terrain (e.g. Sammamish–Issaquah–Fall City). Last 45 min @ race power. Full race nutrition + bottles. Fallback: 4:00 Keiser",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 62,
-     "minutes": 240
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-08-bike",
-   "week": 18
-  },
-  {
-   "dateKey": "2027-05-08",
-   "title": "Run — brick off the bike 1.5 mi",
-   "label": "brick off the bike 1.5 mi",
-   "category": "run",
-   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1.5,
-     "minutes": 15
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-08-run",
-   "week": 18
-  },
-  {
-   "dateKey": "2027-05-09",
+   "dateKey": "2027-05-07",
    "title": "Run — long easy 7.0 mi",
    "label": "long easy 7.0 mi",
    "category": "run",
@@ -5245,11 +5197,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-09-run",
+   "id": "2027-05-07-run",
    "week": 18
   },
   {
-   "dateKey": "2027-05-09",
+   "dateKey": "2027-05-07",
    "title": "Swim — long aerobic (pool) 2,400 yd",
    "label": "long aerobic (pool) 2,400 yd",
    "category": "swim",
@@ -5269,7 +5221,73 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-09-swim",
+   "id": "2027-05-07-swim",
+   "week": 18
+  },
+  {
+   "dateKey": "2027-05-08",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-08-rest",
+   "week": 18
+  },
+  {
+   "dateKey": "2027-05-09",
+   "title": "Bike — long ride 4:00 (≈62 mi)",
+   "label": "long ride 4:00 (≈62 mi)",
+   "category": "bike",
+   "details": "Longest ride. Best done outside, ~62 mi: mostly Z2, rolling terrain (e.g. Sammamish–Issaquah–Fall City). Last 45 min @ race power. Full race nutrition + bottles. Fallback: 4:00 Keiser",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 62,
+     "minutes": 240
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-09-bike",
+   "week": 18
+  },
+  {
+   "dateKey": "2027-05-09",
+   "title": "Run — brick off the bike 1.5 mi",
+   "label": "brick off the bike 1.5 mi",
+   "category": "run",
+   "details": "~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1.5,
+     "minutes": 15
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-09-run",
    "week": 18
   },
   {
@@ -5416,24 +5434,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-13",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-13-rest",
-   "week": 19
-  },
-  {
-   "dateKey": "2027-05-14",
    "title": "OWS #5 — RACE-DISTANCE 1.2 mi 2,100 yd",
    "label": "OWS #5 — RACE-DISTANCE 1.2 mi 2,100 yd",
    "category": "swim",
@@ -5453,11 +5453,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-14-swim",
+   "id": "2027-05-13-swim",
    "week": 19
   },
   {
-   "dateKey": "2027-05-14",
+   "dateKey": "2027-05-13",
    "title": "Bike — easy ride 45 min (≈12 mi)",
    "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
@@ -5477,63 +5477,15 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-14-bike",
+   "id": "2027-05-13-bike",
    "week": 19
   },
   {
-   "dateKey": "2027-05-15",
-   "title": "Bike — long ride 3:00 (≈48 mi)",
-   "label": "long ride 3:00 (≈48 mi)",
-   "category": "bike",
-   "details": "RACE SIM, outside if possible, ~48 mi: 30 min Z2 · 2 × 45 min @ race power 150–160 W · Z2 to finish. Race kit, race nutrition, race-morning breakfast. Fallback: Keiser",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 48,
-     "minutes": 180
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-15-bike",
-   "week": 19
-  },
-  {
-   "dateKey": "2027-05-15",
-   "title": "Run — brick off the bike 3.5 mi",
-   "label": "brick off the bike 3.5 mi",
-   "category": "run",
-   "details": "RACE REHEARSAL RUN: 30–40 min run/walk straight off the bike, 9 min run / 1 min walk — exactly the race-day plan. Race shoes + orthotics, take a gel at 15 min. Pass = steady form to the end and shins quiet the next morning. Shins talk → walk it in",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 3.5,
-     "minutes": 35
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-15-run",
-   "week": 19
-  },
-  {
-   "dateKey": "2027-05-16",
+   "dateKey": "2027-05-14",
    "title": "Run — easy 3.0 mi",
    "label": "easy 3.0 mi",
    "category": "run",
-   "details": "Short and easy the day after the race-sim brick — soft surface, walk breaks fine. Then M-RUN 15 min",
+   "details": "Short and easy, two days before Sunday's race-sim brick — soft surface, walk breaks fine. Then M-RUN 15 min",
    "parts": [
     {
      "cat": "run",
@@ -5549,11 +5501,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-16-run",
+   "id": "2027-05-14-run",
    "week": 19
   },
   {
-   "dateKey": "2027-05-16",
+   "dateKey": "2027-05-14",
    "title": "Swim — aerobic (pool) 2,200 yd",
    "label": "aerobic (pool) 2,200 yd",
    "category": "swim",
@@ -5573,7 +5525,73 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-16-swim",
+   "id": "2027-05-14-swim",
+   "week": 19
+  },
+  {
+   "dateKey": "2027-05-15",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-15-rest",
+   "week": 19
+  },
+  {
+   "dateKey": "2027-05-16",
+   "title": "Bike — long ride 3:00 (≈48 mi)",
+   "label": "long ride 3:00 (≈48 mi)",
+   "category": "bike",
+   "details": "RACE SIM on a Sunday, like race day — outside if possible, ~48 mi: 30 min Z2 · 2 × 45 min @ race power 150–160 W · Z2 to finish. Race kit, race nutrition, race-morning breakfast. Fallback: Keiser",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 48,
+     "minutes": 180
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-16-bike",
+   "week": 19
+  },
+  {
+   "dateKey": "2027-05-16",
+   "title": "Run — brick off the bike 3.5 mi",
+   "label": "brick off the bike 3.5 mi",
+   "category": "run",
+   "details": "RACE REHEARSAL RUN: 30–40 min run/walk straight off the bike, 9 min run / 1 min walk — exactly the race-day plan. Race shoes + orthotics, take a gel at 15 min. Pass = steady form to the end and shins quiet the next morning. Shins talk → walk it in",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 3.5,
+     "minutes": 35
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-16-run",
    "week": 19
   },
   {
@@ -5697,24 +5715,6 @@ export const planData = {
   },
   {
    "dateKey": "2027-05-20",
-   "title": "Rest",
-   "label": "Rest",
-   "category": "rest",
-   "details": "Optional M-RUN mobility 15–20 min",
-   "parts": [],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-20-rest",
-   "week": 20
-  },
-  {
-   "dateKey": "2027-05-21",
    "title": "OWS #7 — race-kit rehearsal 1,200 yd",
    "label": "OWS #7 — race-kit rehearsal 1,200 yd",
    "category": "swim",
@@ -5734,59 +5734,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-21-swim",
+   "id": "2027-05-20-swim",
    "week": 20
   },
   {
-   "dateKey": "2027-05-22",
-   "title": "Bike — long ride 1:45 (≈28 mi)",
-   "label": "long ride 1:45 (≈28 mi)",
-   "category": "bike",
-   "details": "Outdoor taper ride ~28 mi: Z2 with 3 × 10 min @ race power. Final check of the race bike setup. Fallback: Keiser",
-   "parts": [
-    {
-     "cat": "bike",
-     "miles": 28,
-     "minutes": 105
-    }
-   ],
-   "flags": {
-    "brick": false,
-    "ows": false,
-    "outdoorOk": true,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-22-bike",
-   "week": 20
-  },
-  {
-   "dateKey": "2027-05-22",
-   "title": "Run — brick off the bike 1.0 mi",
-   "label": "brick off the bike 1.0 mi",
-   "category": "run",
-   "details": "~10 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
-   "parts": [
-    {
-     "cat": "run",
-     "miles": 1,
-     "minutes": 10
-    }
-   ],
-   "flags": {
-    "brick": true,
-    "ows": false,
-    "outdoorOk": false,
-    "test": false,
-    "optional": false,
-    "locked": false
-   },
-   "id": "2027-05-22-run",
-   "week": 20
-  },
-  {
-   "dateKey": "2027-05-23",
+   "dateKey": "2027-05-21",
    "title": "Run — long easy 4.0 mi",
    "label": "long easy 4.0 mi",
    "category": "run",
@@ -5806,11 +5758,11 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-23-run",
+   "id": "2027-05-21-run",
    "week": 20
   },
   {
-   "dateKey": "2027-05-23",
+   "dateKey": "2027-05-21",
    "title": "Swim — easy aerobic (pool) 1,800 yd",
    "label": "easy aerobic (pool) 1,800 yd",
    "category": "swim",
@@ -5830,7 +5782,73 @@ export const planData = {
     "optional": false,
     "locked": false
    },
-   "id": "2027-05-23-swim",
+   "id": "2027-05-21-swim",
+   "week": 20
+  },
+  {
+   "dateKey": "2027-05-22",
+   "title": "Rest / active rest — hike or ski, easy, optional",
+   "label": "Rest / active rest — hike or ski, easy, optional",
+   "category": "rest",
+   "details": "No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today",
+   "parts": [],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-22-rest",
+   "week": 20
+  },
+  {
+   "dateKey": "2027-05-23",
+   "title": "Bike — long ride 1:45 (≈28 mi)",
+   "label": "long ride 1:45 (≈28 mi)",
+   "category": "bike",
+   "details": "Outdoor taper ride ~28 mi: Z2 with 3 × 10 min @ race power. Final check of the race bike setup. Fallback: Keiser",
+   "parts": [
+    {
+     "cat": "bike",
+     "miles": 28,
+     "minutes": 105
+    }
+   ],
+   "flags": {
+    "brick": false,
+    "ows": false,
+    "outdoorOk": true,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-23-bike",
+   "week": 20
+  },
+  {
+   "dateKey": "2027-05-23",
+   "title": "Run — brick off the bike 1.0 mi",
+   "label": "brick off the bike 1.0 mi",
+   "category": "run",
+   "details": "~10 min easy jog straight off the bike, short quick stride. Shins talk → walk it in",
+   "parts": [
+    {
+     "cat": "run",
+     "miles": 1,
+     "minutes": 10
+    }
+   ],
+   "flags": {
+    "brick": true,
+    "ows": false,
+    "outdoorOk": false,
+    "test": false,
+    "optional": false,
+    "locked": false
+   },
+   "id": "2027-05-23-run",
    "week": 20
   },
   {

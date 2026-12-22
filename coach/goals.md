@@ -25,10 +25,10 @@ Edit it freely. It holds the coach's long-term picture of who you are and what m
 
 Process goals:
 - **Swim:** keep the 6,000 yd/week streak alive every week. Work on bilateral breathing (the left side is weaker) and a continuous 200+ breaststroke. The plateau is aerobic, so the answer is volume and CSS work, not more sprinting.
-- **Bike:** raise FTP from 186 W to 220–240 W (3.0–3.3 W/kg) by Victoria. Do at least **15 outdoor rides** in the Victoria block (Jan 1 – May 30). The plan is bike-led (~97 h): Saturday long rides are easy Z2, reach 3:00 by Jan 23 and peak at 4:00 (Mar 20, Apr 17, May 8). Indoor Keiser rides count fully. Protect the long ride first; if fatigue builds, trim the Sunday run before the ride.
+- **Bike:** raise FTP from 186 W to 220–240 W (3.0–3.3 W/kg) by Victoria. Do at least **15 outdoor rides** in the Victoria block (Jan 1 – May 30). The plan is bike-led (~97 h): Sunday-morning long rides are easy Z2, reach 3:00 by Jan 24 and peak at 4:00 (Mar 21, Apr 18, May 9). Saturday is the weekly rest / active-rest day (optional easy hike or ski); Sat and Sun are interchangeable, so on a Sunday ski/hike week the long ride moves to Saturday and the brick off it is dropped. There is no midweek rest day. Indoor Keiser rides count fully. Protect the long ride first; if fatigue builds, drop the brick off it or trim the Friday run before the ride.
 - **Run:** stay injury-free first and fast second. Victoria is a deliberately low-run plan: finish the 13.1 mi off the bike with a run/walk strategy (9:1, walk the aid stations). Run fitness comes from bike aerobic work, lower-leg strength and M-RUN mobility, not mileage.
 - **Strength:** legs, lower-leg resilience, core and mobility, twice a week through Wk 19 (late May taper drops to 1). M-RUN mobility after every run and on rest days.
-- **Extras:** 2–3 ski days on unplanned weekends. Treat each one as a long, leg-heavy aerobic day and adjust the days around it.
+- **Extras:** 2–3 ski days on unplanned weekends. A Saturday hike or ski is the planned active rest; keep it easy. If it turned into a long, leg-heavy day, treat it as training and adjust the days around it (trim Sunday's ride ≤30 min).
 
 ## Current benchmarks & zones
 
@@ -38,6 +38,8 @@ Process goals:
   - CSS 1:43–1:47
   - fast 1:37–1:40
   - sprint 1:30–1:35
+- **CSS may need to drop to ~1:50/100.** CSS sets in Dec 2026 came in at 1:48–1:50 and felt hard; Dec 21 4×300 averaged 1:50 with rest-peak HR of 162–173. The Dec 29 retest decides. Until then, treat 1:50 as an honest CSS effort, not a miss.
+- **Swim HR is unreliable.** Wrist HR under-reads in the water. Never judge swim effort from in-water average HR, and never conclude "there was more in the tank" from it. Use pace, RPE and the peak HR in the first seconds of each rest (watch out of the water) as the effort proxy.
 - **Bike FTP:** 186 W (Oct 1 2026). Z2 is about 104–140 W at HR 130–145; threshold HR is 155–165. Retest in the first week of January.
 - **Run:** mile PR 5:44; 5k 22:50, run after a swim and a bike. Easy HR 140–152; steady/tempo HR 158–168.
 
@@ -62,7 +64,7 @@ Process goals:
 8. **Travel:** on travel days the plan is a suggestion, not a debt. Don't pile missed work onto the days after getting home.
 9. The coach **proposes** and Abid decides. Never edit plan files or push the site unless asked.
 10. **Run pause (Dec 17 – Dec 31, 2026):** no running until Jan 1 to rest the shins. Cardio is swim, bike, stairmaster, ski erg and lifts only. Never propose a run before Jan 1. Treat the first January runs as a restart after ~3 weeks off: flag them if they look aggressive, and suggest walk/run or a shorter first run.
-11. **Low-run Victoria plan (Jan 1 – May 30, 2027):** 1 run/week in January, 2/week Feb–early Mar, max 3/week from Mar 8 (two are always ~15-min bricks; the May 15 race-rehearsal brick is 3.5 mi run/walk). The 3rd run is the first thing to drop: skip it if the previous run left the shins anything but quiet. Long run grows ≤0.5 mi/week and caps at 7 mi. Never propose adding runs or miles beyond the plan, even when the cardio looks strong. When something needs cutting or the shins complain, swap the run for equal-time Keiser, stairmaster or ski erg first. Extra fitness should go into the bike or swim, not the run.
+11. **Low-run Victoria plan (Jan 1 – May 30, 2027):** 1 run/week in January, 2/week Feb–early Mar, max 3/week from Mar 8 (two are always ~15-min bricks; the Sun May 16 race-rehearsal brick is 3.5 mi run/walk). The 3rd run is the first thing to drop: skip it if the previous run left the shins anything but quiet. Long run grows ≤0.5 mi/week and caps at 7 mi. Never propose adding runs or miles beyond the plan, even when the cardio looks strong. When something needs cutting or the shins complain, swap the run for equal-time Keiser, stairmaster or ski erg first. Extra fitness should go into the bike or swim, not the run.
 
 ## Known gaps
 

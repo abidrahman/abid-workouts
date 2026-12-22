@@ -33,7 +33,7 @@ export const ZONES = [
   { cat: 'run', label: 'Run', rows: [
     ['Easy / long', '9:30–10:15 / mi'],
     ['Brick', '9:30–10:00 / mi, short quick stride'],
-    ['Long run cap', '7 mi (May 9)'],
+    ['Long run cap', '7 mi (May 7)'],
     ['Frequency', '1/wk Jan · 2/wk Feb–early Mar · max 3/wk from Mar 8 (2 are short bricks)'],
   ] },
 ];
@@ -49,20 +49,34 @@ export const KEY_DATES = [
   ['2027-03-26', 'Whistler ski weekend (→ Mar 28)'],
   ['2027-04-06', 'FTP retest #2 → sets race power'],
   ['2027-04-12', 'CSS retest #2'],
-  ['2027-04-30', 'First open-water swim (Pine Lake)'],
-  ['2027-05-09', 'Peak long run — 7 mi'],
-  ['2027-05-14', 'Race-distance OWS'],
-  ['2027-05-15', 'Race-rehearsal brick (3:00 bike + 3.5 mi run/walk)'],
+  ['2027-04-29', 'First open-water swim (Pine Lake)'],
+  ['2027-05-07', 'Peak long run — 7 mi'],
+  ['2027-05-13', 'Race-distance OWS'],
+  ['2027-05-16', 'Race-rehearsal brick (3:00 bike + 3.5 mi run/walk)'],
   ['2027-05-17', 'Last strength session'],
   ['2027-05-28', 'Travel to Victoria'],
   ['2027-05-30', 'RACE DAY'],
 ];
 
+export const WEEKLY_SHAPE = {
+  rows: [
+    ['Mon', 'Threshold swim + S-FULL-A (easy day after the long ride)'],
+    ['Tue', 'Keiser tempo ride + short brick'],
+    ['Wed', '50s swim + S-FULL-B'],
+    ['Thu', 'Long swim + easy ride'],
+    ['Fri', 'Easy / long run + M-RUN (+ optional technique swim)'],
+    ['Sat', 'Rest / active rest — hike or ski, easy, optional'],
+    ['Sun', 'Long ride in the morning (+ short brick from mid-March)'],
+  ],
+  note: 'Saturday and Sunday are interchangeable. On weeks you ski or hike Sunday, do the long ride Saturday and drop the brick off it. Travel weeks (Japan, Whistler) and race week (race is Sunday May 30) keep their own shape.',
+};
+
 export const GUARDRAILS = [
   ['Shins', 'Low-run plan: 1 run/wk in January, 2/wk Feb–early Mar, max 3/wk from Mar 8 (two are always ~15-min bricks; the 3rd run only happens if the last one left the shins quiet). Long run grows ≤0.5 mi/wk and caps at 7 mi. Any run can swap for equal-time Keiser, stairmaster or ski erg — never make it up later. Pain that changes your gait or soreness the next morning → skip the next run. Orthotics + soft surface for every run.'],
-  ['Swim streak', 'Mon + Wed + Fri clear ~6,000 yd in most weeks. The Sunday technique swim is the first to drop. Japan week (Wk 8) is a planned pause.'],
-  ['Strength + mobility', '2×/wk through Wk 19 (S-FULL-B becomes a 30-min lite version from March), 1× in down weeks and taper. Last session Mon May 17. M-RUN after every run and on Thursdays — this replaces the run mileage.'],
+  ['Swim streak', 'Mon + Wed + Thu clear ~6,000 yd in most weeks. The Friday technique swim is the first to drop. Japan week (Wk 8) is a planned pause.'],
+  ['Strength + mobility', '2×/wk through Wk 19 (S-FULL-B becomes a 30-min lite version from March), 1× in down weeks and taper. Last session Mon May 17. M-RUN after every run and on Saturday rest days — this replaces the run mileage.'],
   ['Fuelling', 'Practise race nutrition on every ride ≥ 2 h. Build to 60–80 g carbs/hr by April.'],
+  ['Weekend swap', 'Saturday is rest / active rest: an easy hike or ski is welcome but optional, and not a workout. Long ride Sunday morning. Skiing or hiking Sunday instead? Swap: long ride Saturday, drop the brick off it (Friday’s run is the day before). Big leg day on Saturday → trim Sunday’s ride by up to 30 min.'],
   ['Unplanned days', 'Skiing or a big hike counts as the day’s training. Move the key session (long run, long ride, tempo) to the next free day; drop easy extras instead of stacking them.'],
 ];
 
@@ -105,13 +119,13 @@ export const WORKOUT_TYPES = [
     why: 'Sweet-spot / race-power work that builds the race engine. Indoor on the Keiser so the power is controlled.',
     how: ['Sweet spot 164–173 W unless the plan says otherwise.', 'Cadence 85–95.', 'If a brick is listed, run straight after.'] },
   { id: 'long-ride', cat: 'bike', name: 'Long', match: (s) => s.category === 'bike' && /long ride/i.test(s.title),
-    why: 'The main aerobic engine of the plan: the bike is ~60% of race time and spares the shins. Easy Z2 unless the session says otherwise; 3:00 by late January, three 4:00 rides by May. Indoors on the Keiser is fine (5-min break each hour allowed). Also fuelling practice and, outside, bike handling. Counts toward the outdoor-ride goal.',
+    why: 'Sunday mornings (Saturday on weeks you ski/hike Sunday). The main aerobic engine of the plan: the bike is ~60% of race time and spares the shins. Easy Z2 unless the session says otherwise; 3:00 by late January, three 4:00 rides by May. Indoors on the Keiser is fine (5-min break each hour allowed). Also fuelling practice and, outside, bike handling. Counts toward the outdoor-ride goal.',
     how: ['Z2 104–140 W / 130–145 bpm.', 'Eat on a timer: 60–80 g carbs/hr by April.', 'Outside: practise bottle grabs, corners and gearing; Keiser is the weather fallback.'] },
   { id: 'easy-ride', cat: 'bike', name: 'Easy', match: (s) => s.category === 'bike' && /easy/i.test(s.title),
     why: 'Extra aerobic time with low stress. Can go outside: counts toward the outdoor-ride goal.',
     how: ['Z2 the whole time.', 'Indoors: single-leg drills for pedal stroke.', 'Should feel easier at the end than the start.'] },
   { id: 'brick', cat: 'run', name: 'Brick run', match: (s) => s.flags?.brick,
-    why: 'Teaches the legs to run off the bike. Kept short (~10–20 min) and frequent — the aerobic work already happened on the bike. One longer race rehearsal on May 15: 3.5 mi run/walk at the race-day 9:1 split.',
+    why: 'Teaches the legs to run off the bike. Kept short (~10–20 min) and frequent — the aerobic work already happened on the bike. One longer race rehearsal on Sun May 16: 3.5 mi run/walk at the race-day 9:1 split.',
     how: ['Out the door within 5 min of the ride.', 'Easy (~9:30–10:00/mi), short quick stride.', 'Shins talk → walk it in.'] },
   { id: 'walk-run', cat: 'run', name: 'Walk/run', match: (s) => s.category === 'run' && /walk\/run/i.test(s.title),
     why: 'Re-introduces impact gently after a break. Pass = shins quiet the next morning.',
@@ -131,9 +145,9 @@ export const WORKOUT_TYPES = [
   { id: 'ski', cat: 'other', name: 'Ski day', match: (s) => s.category === 'ski',
     why: 'Active rest. Skiing is the training.',
     how: ['Hydrate, eat, sleep.', 'No runs on ski trips. Optional hotel spin or M-RUN, not counted.'] },
-  { id: 'rest', cat: 'rest', name: 'Rest / travel', match: (s) => s.category === 'rest' || s.category === 'travel',
-    why: 'Adaptation happens here.',
-    how: ['M-RUN mobility (15–20 min), a walk.', 'On travel days: walk the airport, calf raises on the plane.'] },
+  { id: 'rest', cat: 'rest', name: 'Rest / active rest / travel', match: (s) => s.category === 'rest' || s.category === 'travel',
+    why: 'Adaptation happens here. Saturday is the weekly rest day: an easy hike or ski counts as active rest, not training.',
+    how: ['No structured training. Hike or ski easy and conversational, or rest.', 'M-RUN mobility (15–20 min), a walk.', 'Log a hike or ski with + Add workout — it is active rest, not a make-up session.', 'On travel days: walk the airport, calf raises on the plane.'] },
 ];
 
 // `by` = date it should be sorted by (drives the "needed by" badge).
@@ -144,7 +158,7 @@ export const GEAR = [
       { id: 'swim-fins', name: 'Short fins', note: 'Technique days', by: '2027-01-03' },
       { id: 'swim-snorkel', name: 'Centre-mount snorkel', note: 'Technique days', by: '2027-01-03' },
       { id: 'swim-paddles', name: 'Small paddles', note: 'For pull sets', by: '2027-01-04' },
-      { id: 'swim-wetsuit', name: 'Full-sleeve wetsuit', note: 'Get it before the first OWS (Apr 30); try it in the pool', by: '2027-04-15' },
+      { id: 'swim-wetsuit', name: 'Full-sleeve wetsuit', note: 'Get it before the first OWS (Apr 29); try it in the pool', by: '2027-04-15' },
       { id: 'swim-neoprene', name: 'Neoprene cap + booties', note: 'For lake swims under 58°F', by: '2027-04-25' },
       { id: 'swim-towfloat', name: 'Tow float', note: 'Every lake swim', by: '2027-04-25' },
       { id: 'swim-antifog', name: 'Anti-fog spray', note: '', by: '2027-04-25' },
@@ -205,7 +219,7 @@ export const GEAR = [
     ] },
     { group: 'Nutrition', items: [
       { id: 'nut-plan', name: 'Written race nutrition plan', note: 'g carbs/hr, when and what', by: '2027-05-01' },
-      { id: 'race-nut-breakfast', name: 'Race-morning breakfast', note: 'Same as your long-brick breakfast, ~3 h before the start', by: '2027-05-15' },
+      { id: 'race-nut-breakfast', name: 'Race-morning breakfast', note: 'Same as your long-brick breakfast, ~3 h before the start', by: '2027-05-16' },
       { id: 'race-nut-pack', name: 'Race nutrition packed', note: 'Bottles mixed, gels on the bike, gels in the belt', by: '2027-05-29' },
     ] },
     { group: 'Kit', items: [
