@@ -10,6 +10,8 @@ plan-export.json
 
 # Local AI coach daily reports (see .github/skills/coach/SKILL.md)
 coach/log/
+# Phone-delivery credentials for scripts/send-brief.mjs (tokens, phone numbers)
+coach/notify.local.json
 
 # Local environment files
 .env
