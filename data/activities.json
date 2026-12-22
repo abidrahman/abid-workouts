@@ -1,5 +1,23 @@
 [
   {
+    "id": "21423527326",
+    "name": "Lunch Swim",
+    "type": "Swim",
+    "sportType": "Swim",
+    "startTime": "2026-12-21T11:44:17Z",
+    "duration": 2644,
+    "elapsed": 3285,
+    "distance": 2103.1,
+    "elevationGain": 0,
+    "avgHr": 139.1,
+    "maxHr": 173,
+    "avgSpeed": 0.795,
+    "cadence": 21.5,
+    "kudosCount": 1,
+    "commentCount": 0,
+    "trainer": true
+  },
+  {
     "id": "21413577728",
     "name": "Lunch Workout",
     "type": "Workout",
