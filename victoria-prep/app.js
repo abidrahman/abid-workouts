@@ -1,7 +1,7 @@
 import api from '../app-api.js';
 import { planData } from './plan-data.js';
 import { blockConfig } from './config.js';
-import { RACE, ZONES, KEY_DATES, WEEKLY_SHAPE, GUARDRAILS, STRENGTH, WORKOUT_TYPES, GEAR, OUTDOOR_RIDE_GOAL, OUTDOOR_WINDOW_START } from './content.js';
+import { RACE, ZONES, KEY_DATES, WEEKLY_SHAPE, GUARDRAILS, STRENGTH, WORKOUT_TYPES, GEAR, OUTDOOR_RIDE_GOAL, OUTDOOR_WINDOW_START, PLAN_BASIS, TEST_HISTORY } from './content.js';
 
 // ── Setup ────────────────────────────────────────────────────────────────────
 
@@ -45,7 +45,7 @@ let todayKey = (DEBUG && params.get('today')) || dateToKey(new Date());
 // ── State ────────────────────────────────────────────────────────────────────
 
 function emptyState() {
-  return { updatedAt: 0, sessions: {}, extras: {}, activities: {}, gear: {}, customGear: [], gearHidden: {}, ui: { progressMode: 'count' } };
+  return { updatedAt: 0, sessions: {}, extras: {}, activities: {}, gear: {}, customGear: [], gearHidden: {}, tests: [], ui: { progressMode: 'count' } };
 }
 function normalizeState(s) {
   const base = emptyState();
@@ -54,6 +54,7 @@ function normalizeState(s) {
     ...base, ...s,
     sessions: s.sessions || {}, extras: s.extras || {}, activities: s.activities || {},
     gear: s.gear || {}, customGear: Array.isArray(s.customGear) ? s.customGear : [], gearHidden: s.gearHidden || {},
+    tests: Array.isArray(s.tests) ? s.tests : [],
     ui: { ...base.ui, ...(s.ui || {}) },
   };
 }
@@ -636,6 +637,140 @@ function phaseRuns() {
   return runs;
 }
 
+// ── Test log & derived zones ─────────────────────────────────────────────────
+
+const toSec = (v) => { const m = String(v ?? '').trim().match(/^(\d{1,2}):([0-5]\d(?:\.\d+)?)$/); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+const mmss = (sec) => { const r = Math.round(sec); return `${Math.floor(r / 60)}:${pad(r % 60)}`; };
+
+function allTests(kind) {
+  return [...TEST_HISTORY.map((t) => ({ ...t, seeded: true })), ...state.tests]
+    .filter((t) => t.kind === kind)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+function currentCss() { const test = allTests('css').at(-1); return { sec: toSec(test?.css) ?? toSec(PLAN_BASIS.css), test }; }
+function currentFtp() { const test = allTests('ftp').at(-1); return { w: Number(test?.ftp) || PLAN_BASIS.ftp, test }; }
+
+const paceRange = (css, lo, hi) => `${mmss(css + lo)}–${mmss(css + hi)} / 100 yd`;
+const wattRange = (ftp, lo, hi, step = 1) => { const r = (x) => Math.round((ftp * x) / step) * step; return `${r(lo)}–${r(hi)} W`; };
+
+function derivedZoneRows(cat) {
+  if (cat === 'swim') {
+    const { sec, test } = currentCss();
+    return [
+      ['CSS', `${mmss(sec)} / 100 yd${test ? ` · ${fmtDay(test.date)}` : ''}`],
+      ['Threshold reps', paceRange(sec, -2, 2)],
+      ['Fast 50s', paceRange(sec, -8, -5)],
+      ['Long continuous', paceRange(sec, 10, 15)],
+      ['Easy · WU · CD', paceRange(sec, 18, 25)],
+    ];
+  }
+  if (cat === 'bike') {
+    const { w, test } = currentFtp();
+    return [
+      ['FTP', `${w} W${test ? ` · ${fmtDay(test.date)}` : ''}`],
+      ['Z2', wattRange(w, 0.56, 0.75)],
+      ['Sweet spot', wattRange(w, 0.88, 0.93)],
+      ['Threshold', wattRange(w, 0.95, 1.05)],
+      ['Race power', wattRange(w, 0.8, 0.86, 5)],
+    ];
+  }
+  return [];
+}
+
+// Workouts quote paces/watts cut from PLAN_BASIS; tell the athlete how to shift them.
+function zoneHint(s) {
+  if (s.extra) return '';
+  const text = s.details || '';
+  if (s.category === 'swim' && /\d:\d\d\s*[–-]\s*\d:\d\d/.test(text)) {
+    const { sec } = currentCss();
+    const d = Math.round(sec - toSec(PLAN_BASIS.css));
+    if (d) return `Paces here assume CSS ${PLAN_BASIS.css}. At your current CSS of ${mmss(sec)}, swim them ${Math.abs(d)} s/100 ${d > 0 ? 'slower' : 'faster'}.`;
+  }
+  if (s.category === 'bike' && /\d+\s*W\b/.test(text)) {
+    const { w } = currentFtp();
+    if (w !== PLAN_BASIS.ftp) {
+      const pct = Math.round((w / PLAN_BASIS.ftp - 1) * 100);
+      return `Watts here assume FTP ${PLAN_BASIS.ftp} W. At your current FTP of ${w} W, ride them ${Math.abs(pct)}% ${pct > 0 ? 'higher' : 'lower'}.`;
+    }
+  }
+  return '';
+}
+
+const testKindOf = (s) => (s.extra ? null : /FTP test/i.test(s.label) ? 'ftp' : /CSS test/i.test(s.label) ? 'css' : null);
+
+function testList(kind) {
+  return `<ol class="tests">${allTests(kind).reverse().map((t, i) => {
+    const main = kind === 'css' ? `${t.css} / 100 yd` : `${t.ftp} W`;
+    const sub = kind === 'css' ? [t.t400 && `400 in ${t.t400}`, t.t200 && `200 in ${t.t200}`].filter(Boolean).join(' · ') : t.avg20 ? `20-min avg ${t.avg20} W` : '';
+    return `<li class="${i === 0 ? 'is-current' : ''}">
+      <time>${fmtDay(t.date)}${t.date.slice(0, 4) !== blockConfig.startKey.slice(0, 4) ? ` ’${t.date.slice(2, 4)}` : ''}</time>
+      <div><b>${esc(main)}</b>${sub ? ` <span class="muted">${esc(sub)}</span>` : ''}${t.note ? `<small>${esc(t.note)}</small>` : ''}</div>
+      ${!t.seeded && !READ_ONLY ? `<button type="button" class="gear-x" data-action="test-remove" data-id="${esc(t.id)}" aria-label="Remove test" title="Remove">×</button>` : ''}
+    </li>`;
+  }).join('')}</ol>`;
+}
+
+function testForm(kind) {
+  if (READ_ONLY) return '';
+  const time = 'pattern="\\d{1,2}:\\d{2}" inputmode="numeric"';
+  const fields = kind === 'css'
+    ? `<div class="field-row">
+        <label class="field"><span>400 yd TT</span><input name="t400" placeholder="6:40" ${time} /></label>
+        <label class="field"><span>200 yd TT</span><input name="t200" placeholder="3:12" ${time} /></label>
+      </div>
+      <label class="field"><span>Working CSS override <small>(blank = (400 − 200) ÷ 2)</small></span><input name="css" placeholder="1:48" ${time} /></label>`
+    : `<div class="field-row">
+        <label class="field"><span>20-min avg (W)</span><input name="avg20" type="number" min="50" max="600" placeholder="200" /></label>
+        <label class="field"><span>FTP override (W)</span><input name="ftp" type="number" min="50" max="600" placeholder="95% of avg" /></label>
+      </div>`;
+  return `<details class="test-form" id="test-form-${kind}">
+    <summary>Log a ${kind === 'css' ? 'CSS' : 'FTP'} test</summary>
+    <form class="form" data-form="test" data-kind="${kind}">
+      <label class="field"><span>Date</span><input type="date" name="date" value="${todayKey}" required /></label>
+      ${fields}
+      <label class="field"><span>Note</span><input name="note" maxlength="160" placeholder="How it felt, pacing, bike…" /></label>
+      <div class="btn-row"><button class="btn btn--go" type="submit">Save test</button></div>
+    </form>
+  </details>`;
+}
+
+function saveTest(form) {
+  const f = new FormData(form);
+  const kind = form.dataset.kind;
+  const date = String(f.get('date') || todayKey);
+  const note = String(f.get('note') || '').trim();
+  const entry = { id: `t-${Date.now().toString(36)}`, kind, date, ...(note ? { note } : {}) };
+  if (kind === 'css') {
+    const t400 = toSec(f.get('t400')), t200 = toSec(f.get('t200')), override = toSec(f.get('css'));
+    let css = override;
+    if (css == null) {
+      if (t400 == null || t200 == null || t400 <= t200) { toast('Enter both TT times (m:ss), or a working CSS'); return; }
+      css = (t400 - t200) / 2;
+    }
+    Object.assign(entry, { css: mmss(css), ...(t400 != null ? { t400: mmss(t400) } : {}), ...(t200 != null ? { t200: mmss(t200) } : {}) });
+  } else {
+    const avg20 = Number(f.get('avg20')) || null, override = Number(f.get('ftp')) || null;
+    const ftp = override || (avg20 ? Math.round(avg20 * 0.95) : null);
+    if (!ftp) { toast('Enter the 20-min average or an FTP'); return; }
+    Object.assign(entry, { ftp, ...(avg20 ? { avg20 } : {}) });
+  }
+  state.tests.push(entry);
+  commit();
+  toast(kind === 'css' ? `CSS ${entry.css} saved — zones updated` : `FTP ${entry.ftp} W saved — zones updated`);
+}
+
+function gotoTestForm(kind, dateKey) {
+  closeSheet();
+  if (location.hash !== '#info') location.hash = '#info';
+  requestAnimationFrame(() => {
+    const d = $(`#test-form-${kind}`);
+    if (!d) return;
+    d.open = true;
+    if (dateKey) d.querySelector('[name="date"]').value = dateKey;
+    d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
 function renderInfo() {
   const totalDays = diffDays(blockConfig.startKey, blockConfig.raceKey) + 1;
   const pctTime = Math.max(0, Math.min(100, (diffDays(blockConfig.startKey, todayKey) / totalDays) * 100));
@@ -653,7 +788,16 @@ function renderInfo() {
 
     <article class="panel">
       <h2>Zones &amp; numbers</h2>
-      <div class="zones">${ZONES.map((z) => `<div class="zone zone--${z.cat}"><h3>${z.label}</h3><dl>${z.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('')}</div>
+      <div class="zones">${ZONES.map((z) => `<div class="zone zone--${z.cat}"><h3>${z.label}</h3><dl>${[...derivedZoneRows(z.cat), ...z.rows].map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`).join('')}</div>
+      <p class="fine">Swim and bike zones follow the latest test below. Workouts in the calendar were written for CSS ${PLAN_BASIS.css} and FTP ${PLAN_BASIS.ftp} W; a session's details show the offset when your numbers differ.</p>
+    </article>
+
+    <article class="panel" id="test-log">
+      <h2>Test log</h2>
+      <div class="zones">
+        <section class="zone zone--swim"><h3>Swim CSS</h3>${testList('css')}${testForm('css')}</section>
+        <section class="zone zone--bike"><h3>Bike FTP</h3>${testList('ftp')}${testForm('ftp')}</section>
+      </div>
     </article>
 
     <article class="panel">
@@ -831,6 +975,74 @@ function activityCard(a, { unlink = true } = {}) {
   </div>`;
 }
 
+// ── Strava recap ─────────────────────────────────────────────────────────────
+// "Day N of 150:" plus the workout steps, for pasting into a Strava description;
+// Strava already has the date, distance, time and pace.
+
+const RECAP_CATS = new Set(['swim', 'bike', 'run', 'strength', 'race']);
+const splitClauses = (t) => t.split(/,\s(?![^(]*\))/);
+const dropAsides = (t) => t.replace(/\s*\([^()\d]*\)/g, '');
+const capFirst = (t) => t && t[0].toUpperCase() + t.slice(1);
+
+function recapLine(raw) {
+  let t = dropAsides(String(raw)).split(/\.\s+(?=[A-Z])/)[0];
+  t = t.replace(/^.*:\s+(?=[^:]*\d)/, '').split(/\s+—\s+/)[0];
+  t = t.replace(/^WU\b/i, 'Warm-up').replace(/^CD\b/i, 'Cool-down');
+  t = /^drills?\b/i.test(t) && /\d/.test(t) ? t.replace(/\s*\([^)]*\)/g, '') : t.replace(/\s*\([^()\d]*\)/g, '');
+  const [first, ...rest] = splitClauses(t);
+  t = [first, ...rest.filter((c) => /\d/.test(c))].join(', ');
+  return capFirst(t.replace(/\s{2,}/g, ' ').replace(/[.:,;\s]+$/, '').trim());
+}
+
+function recapLines(s) {
+  if (s.category === 'strength') {
+    const listed = s.details?.match(/:\s*(.+)$/)?.[1];
+    if (listed) return splitClauses(listed.split(/\.\s+/)[0]).map(recapLine).filter(Boolean);
+    const lib = STRENGTH[s.title.match(/S-FULL-[AB]/)?.[0]] || [];
+    return lib.filter((x) => !/^From /.test(x) || s.dateKey >= '2027-03-01').map(recapLine).filter(Boolean);
+  }
+  const details = dropAsides(s.details || '');
+  const stepped = details.includes(' · ');
+  const parts = stepped ? details.split(' · ') : details.split(/\.\s+(?=[A-Z])/);
+  const lines = parts
+    .filter((p) => !/M-RUN|^\s*fallback\b/i.test(p) && !/^optional$/i.test(p.trim()))
+    .map(recapLine)
+    .filter((l) => l && (stepped || /\d/.test(l)));
+  return lines.length ? lines : [capFirst(s.label)].filter(Boolean);
+}
+
+function recapDay(dateKey) {
+  const total = diffDays(blockConfig.startKey, blockConfig.raceKey) + 1;
+  const n = diffDays(blockConfig.startKey, dateKey) + 1;
+  return n >= 1 && n <= total ? `Day ${n} of ${total}` : '';
+}
+
+function buildRecap(s) {
+  if (!s || s.extra || !RECAP_CATS.has(s.category)) return '';
+  const lines = recapLines(s);
+  if (!lines.length) return '';
+  const day = recapDay(s.dateKey);
+  return [day && `${day}:`, ...lines.map((l) => `• ${l}`)].filter(Boolean).join('\n');
+}
+
+async function copyRecap(id, btn) {
+  const text = buildRecap(model.byId[id]);
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (!ok) { toast('Couldn’t copy — select the text and copy it'); return; }
+  }
+  toast('Strava recap copied');
+  if (btn) { btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = 'Copy'; }, 1500); }
+}
+
 function openSession(id) {
   buildModel();
   const s = model.byId[id];
@@ -843,6 +1055,9 @@ function openSession(id) {
     .sort((a, b) => scoreMatch(b, s) - scoreMatch(a, s));
   const canEdit = !READ_ONLY && !s.flags?.locked;
   const trainable = isTrainable(s);
+  const recap = buildRecap(s);
+  const hint = zoneHint(s);
+  const testKind = testKindOf(s);
   openSheet(`
     <header class="sheet__head sheet__head--${s.category}">
       <span class="badge badge--${s.category}">${CAT_LABEL[s.category] || s.category}${s.flags?.optional ? ' · optional' : ''}${s.extra ? ' · unplanned' : ''}</span>
@@ -851,7 +1066,13 @@ function openSession(id) {
       <p class="muted">${fmtDay(s.dateKey)}${s.moved ? ` · moved from ${fmtDay(s.origKey)}` : ''}${s.week != null ? ` · Week ${s.week}` : ''}</p>
     </header>
     ${s.details ? `<p class="sheet__details">${esc(s.details)}</p>` : ''}
+    ${hint ? `<p class="zone-hint">${esc(hint)}</p>` : ''}
+    ${testKind && !READ_ONLY ? `<div class="btn-row"><button type="button" class="btn" data-action="goto-test" data-kind="${testKind}">Log ${testKind === 'css' ? 'CSS' : 'FTP'} result →</button></div>` : ''}
     ${s.parts.length && !s.extra ? `<p class="sheet__plan">Planned: ${s.parts.map((p) => p.cat === 'swim' ? `${fmtInt(p.yards)} yd swim` : p.cat === 'bike' ? `${fmtDur(p.minutes)} bike (≈${fmt1(p.miles)} mi)` : p.cat === 'run' ? `${fmt1(p.miles)} mi run` : p.minutes ? fmtDur(p.minutes) : '').filter(Boolean).join(' + ')}</p>` : ''}
+    ${recap ? `<section class="recap" aria-label="Strava recap">
+      <div class="recap__head"><span class="sheet__sub">Strava recap</span><button type="button" class="btn btn--ghost recap__copy" data-action="copy-recap">Copy</button></div>
+      <pre class="recap__text">${esc(recap)}</pre>
+    </section>` : ''}
     ${s.extra && !acts.length ? `<p class="sheet__plan">${s.parts.map((p) => [p.yards ? `${fmtInt(p.yards)} yd` : '', p.miles ? `${fmt1(p.miles)} mi` : '', p.minutes ? fmtDur(p.minutes) : ''].filter(Boolean).join(' · ')).join('')}</p>` : ''}
 
     ${canEdit && trainable && !s.extra ? `<div class="btn-row">
@@ -1059,6 +1280,9 @@ document.addEventListener('click', (e) => {
       delete state.gear[t.dataset.id]; commit(); break;
     case 'gear-restore': state.gearHidden = {}; commit(); break;
     case 'today-status': setStatus(t.dataset.id, t.dataset.status || null); break;
+    case 'copy-recap': copyRecap(sid, t); break;
+    case 'test-remove': state.tests = state.tests.filter((x) => x.id !== t.dataset.id); commit(); toast('Test removed'); break;
+    case 'goto-test': gotoTestForm(t.dataset.kind, model.byId[sid]?.dateKey); break;
     case 'close': closeSheet(); break;
     case 'show-past': showPastWeeks = true; renderCalendar(); break;
   }
@@ -1095,6 +1319,7 @@ document.addEventListener('submit', (e) => {
     const { id, isEdit } = saveExtra(form);
     if (isEdit) { closeSheet(); toast('Saved'); } else openAdjust(id);
   } else if (form.dataset.form === 'adjust') applyAdjust(form);
+  else if (form.dataset.form === 'test') saveTest(form);
   else if (form.dataset.form === 'gear-add') {
     const f = new FormData(form);
     const name = String(f.get('name')).trim();

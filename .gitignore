@@ -4,10 +4,6 @@ node_modules/
 # Production build
 dist/
 
-# Intermediate artifact from `npm run plan:xlsx` (the .xlsx itself is committed)
-plan-export.json
-~$*.xlsx
-
 # Local AI coach daily reports (see .github/skills/coach/SKILL.md)
 coach/log/
 # Phone-delivery credentials for scripts/send-brief.mjs (tokens, phone numbers)

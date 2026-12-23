@@ -8,15 +8,20 @@ const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const distDir = join(repoRoot, "dist");
 const victoriaDir = join(repoRoot, "victoria-prep");
 const victoriaDist = join(distDir, "victoria-prep");
+// Permanent archive URL for the fall block: /abid-workouts/fall-2026/.
+const fallArchiveDist = join(distDir, "fall-2026");
 
 const staticFiles = ["index.html", "styles.css", "site.webmanifest"];
 
 async function copyStaticFiles() {
   await rm(distDir, { recursive: true, force: true });
-  await mkdir(distDir, { recursive: true });
+  await mkdir(fallArchiveDist, { recursive: true });
 
   await Promise.all(
-    staticFiles.map((fileName) => copyFile(join(repoRoot, fileName), join(distDir, fileName))),
+    staticFiles.flatMap((fileName) => [
+      copyFile(join(repoRoot, fileName), join(distDir, fileName)),
+      copyFile(join(repoRoot, fileName), join(fallArchiveDist, fileName)),
+    ]),
   );
 
   // GitHub Pages should serve files as-is instead of running them through Jekyll.
@@ -27,13 +32,17 @@ async function copyStaticFiles() {
 }
 
 async function bundleJS() {
-  await build({
-    entryPoints: [join(repoRoot, "app.js")],
-    bundle: true,
-    format: "esm",
-    outfile: join(distDir, "app.js"),
-    platform: "browser",
-  });
+  await Promise.all(
+    [distDir, fallArchiveDist].map((outDir) =>
+      build({
+        entryPoints: [join(repoRoot, "app.js")],
+        bundle: true,
+        format: "esm",
+        outfile: join(outDir, "app.js"),
+        platform: "browser",
+      }),
+    ),
+  );
 }
 
 // Victoria 70.3 prep lives at /victoria-prep/ as its own app until it replaces the root.

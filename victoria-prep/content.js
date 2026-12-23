@@ -16,18 +16,15 @@ export const RACE = {
   ],
 };
 
+// Swim and bike zones are derived in app.js from the latest entry in the test log
+// (TEST_HISTORY + tests logged on the Info tab). Only the static rows live here.
 export const ZONES = [
   { cat: 'swim', label: 'Swim', rows: [
-    ['CSS', '1:45 / 100 yd'],
-    ['Threshold reps', '1:43–1:47 / 100 yd'],
-    ['Long continuous', '1:55–2:00 / 100 yd'],
     ['Retests', 'Feb 8 · Apr 12'],
   ] },
   { cat: 'bike', label: 'Bike', rows: [
-    ['FTP', '~190 W (retest Jan 5 · Apr 6)'],
-    ['Z2', '104–140 W · 130–145 bpm'],
-    ['Sweet spot', '164–173 W'],
-    ['Race power', '150–160 W'],
+    ['Z2 heart rate', '130–145 bpm'],
+    ['Retests', 'Jan 5 · Apr 6'],
     ['Keiser miles', 'Estimated @ 16 mph'],
   ] },
   { cat: 'run', label: 'Run', rows: [
@@ -36,6 +33,17 @@ export const ZONES = [
     ['Long run cap', '7 mi (May 7)'],
     ['Frequency', '1/wk Jan · 2/wk Feb–early Mar · max 3/wk from Mar 8 (2 are short bricks)'],
   ] },
+];
+
+// The CSS and FTP the plan's workout paces and watts were written against.
+export const PLAN_BASIS = { css: '1:45', ftp: 186 };
+
+// Results carried over from the fall block. Tests logged on the Info tab are added on top.
+export const TEST_HISTORY = [
+  { id: 'h-css-1', kind: 'css', date: '2026-09-21', t400: '7:06', t200: '3:20', css: '1:53', note: 'Fall baseline.' },
+  { id: 'h-css-2', kind: 'css', date: '2026-11-10', t400: '6:34', t200: '3:19', css: '1:45', note: '200 was not a true max, so working CSS = 400 pace + ~6 s.' },
+  { id: 'h-css-3', kind: 'css', date: '2026-12-21', css: '1:50', note: 'Provisional: 4 × 300 at 1:45 felt too hard. Confirm at the Dec 29 retest.' },
+  { id: 'h-ftp-1', kind: 'ftp', date: '2026-10-01', avg20: 196, ftp: 186, note: 'Fall baseline (Keiser). Opened too hard, 12% fade.' },
 ];
 
 export const OUTDOOR_RIDE_GOAL = 15;

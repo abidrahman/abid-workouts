@@ -13,7 +13,6 @@
     "coach": "node scripts/coach-context.mjs",
     "coros:swim": "node scripts/coros-swim.mjs",
     "victoria:plan": "node scripts/build-victoria-plan.mjs",
-    "plan:xlsx": "node scripts/export-plan.mjs && python scripts/build-plan-xlsx.py",
     "preview": "node scripts/dev-server.mjs dist 4173 127.0.0.1"
   },
   "engines": {

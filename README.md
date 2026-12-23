@@ -87,9 +87,7 @@ npm run preview    # preview production build locally
 │   ├── build.mjs          # production build (esbuild bundle)
 │   ├── dev-server.mjs     # local dev server
 │   ├── fetch-strava.mjs   # Strava API fetch script (run by GitHub Actions)
-│   ├── export-plan.mjs    # plan.js → plan-export.json (self-validating)
-│   ├── coros-swim.mjs     # plan.js swims → COROS Training Hub console snippet
-│   └── build-plan-xlsx.py # plan-export.json → the .xlsx tracker
+│   └── coros-swim.mjs     # plan.js swims → COROS Training Hub console snippet
 ├── victoria-prep/         # 70.3 Victoria 2027 prep site (see below)
 ├── plan.js                # the training block: phases, weekly sessions, swim/run/strength data
 ├── app.js                 # main app logic
@@ -99,24 +97,17 @@ npm run preview    # preview production build locally
 └── package.json
 ```
 
-## Spreadsheet tracker
+## Fall 2026 archive (`/fall-2026/`)
 
-`Abid — Fall 2026 Training Block.xlsx` is the same block as a workbook, generated
-*from* `plan.js` so the two can never drift:
+`npm run build` also writes the fall app to `dist/fall-2026/`, so the block has a
+permanent URL that survives the Jan 1 switch to the Victoria site:
 
-```bash
-npm run plan:xlsx   # requires python + `pip install openpyxl`
+```
+https://abidrahman.github.io/abid-workouts/fall-2026/
 ```
 
-Six sheets: **Log** (all 191 sessions, one row each — the only sheet you type into),
-**Week Summary** (SUMIFS rollups, incl. the 6,000 yd/week floor indicator),
-**Swim** (CSS test log, pace zones, send-offs, drill progression), **Run** (ramp +
-lower-leg protocol), **Strength** (load tracking per template per week), and
-**Reference**. Blue cells are inputs, black cells are formulas.
-
-To use it in Google Sheets: upload to Drive and open with Sheets, or
-**File → Import → Upload**. Formulas, dropdowns, and conditional formatting carry
-over; spot-check the `m:ss` cells on the Swim sheet after importing.
+It's the same origin, so checked-off workouts, strength logs and Firestore sync
+carry over unchanged.
 
 ## COROS swim workouts
 
@@ -128,6 +119,7 @@ inside repeats) via the unofficial Training Hub API:
 ```bash
 npm run coros:swim -- 2026-12-09 --copy          # one day
 npm run coros:swim -- 2026-12-07 2026-12-13      # a range
+npm run coros:swim -- 2026-12-22 2026-12-27 --sync  # also unschedule swims no longer in the plan
 npm run coros:swim -- --check                    # parse every swim, compare to its yards
 ```
 
@@ -138,6 +130,12 @@ that already exist in the library and downloads `coros-swim-log-<dates>.json`.
 Then schedule the new workouts onto the calendar with the COROS MCP
 `scheduleWorkout`. Sessions whose parsed yardage doesn't match `yards` are skipped
 unless you pass `--force`.
+
+After the plan changes, use `--sync`. It first removes scheduled pool swims in the range
+whose day and name no longer match `plan.js`. Days before today and non-swim items are
+never touched. Library copies stay in place. The workout description on the watch is a
+short set list with send-offs and pace, for example `4×100y at CSS 1:48–1:52 on 2:10`.
+No HR targets are set, because in-water HR is unreliable.
 
 ## Features
 
@@ -235,7 +233,7 @@ activity feed rolling over.
 **Making it the main site (after Jan 1):** in `scripts/build.mjs`, emit the
 Victoria build into `dist/` instead of `dist/victoria-prep/` (or add a redirect
 from `/` to `/victoria-prep/`). Keep the `/victoria-prep/` path working so the
-archive URL never changes.
+archive URL never changes, and keep the fall build at `/fall-2026/`.
 
 **Strava fields:** `fetch-strava.mjs` now also saves sport type, elapsed time,
 HR, power, speed, cadence, kudos and comment counts. Up to 15 detail calls per
