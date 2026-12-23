@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "Coros": {
+      "type": "http",
+      "url": "https://mcpus.coros.com/mcp",
+      "tools": ["*"]
+    }
+  }
+}
