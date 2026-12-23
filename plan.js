@@ -1921,7 +1921,7 @@ export const planWeeks = [
         swim(
           2400,
           "Swim — speed",
-          "Warm-up 300. Drill 400 as 8 × 50, each drill twice: sighting / breaststroke timing / stroke-count ladder / front scull. Fins throughout; snorkel off for sighting and breaststroke timing. Main: 24 × 50 on 1:05 alternating — fast ones at 52–54 s, easy ones at 60 s or slower. 4 × 50 breaststroke. Cool-down 300. Swim only today. Check the gym's hours for Dec 24–27.",
+          "Warm-up 300. Drill 400 as 8 × 50, each drill twice: sighting / breaststroke timing / stroke-count ladder / front scull. Fins throughout; snorkel off for sighting and breaststroke timing. Main: 24 × 50 on 1:10 alternating — fast ones at 52–54 s (~16 s rest), easy ones around 60 s (~10 s rest, enough for a sip). If an easy one drifts past 62 s, pick it up a touch so the next fast one still gets its rest. 4 × 50 breaststroke. Cool-down 300. Swim only today. Check the gym's hours for Dec 24–27.",
         ),
         mobility("15 min", MOBILITY_CORE),
       ],
@@ -1976,7 +1976,7 @@ export const planWeeks = [
         swim(
           2000,
           "Swim — speed",
-          "Warm-up 300. Drill 400 as 8 × 50, each drill twice: 6-1-6 / closed-fist / sighting / breaststroke timing. Fins throughout; snorkel off for 6-1-6, sighting and breaststroke timing. Main: 20 × 50 on 1:05 alternating. Then 200 breaststroke continuous. Cool-down 300.",
+          "Warm-up 300. Drill 400 as 8 × 50, each drill twice: 6-1-6 / closed-fist / sighting / breaststroke timing. Fins throughout; snorkel off for 6-1-6, sighting and breaststroke timing. Main: 20 × 50 on 1:10 alternating — fast ones at 52–54 s, easy ones around 60 s (≥10 s rest every rep). Then 200 breaststroke continuous. Cool-down 300.",
         ),
         mobility("15 min", MOBILITY_CORE),
       ],

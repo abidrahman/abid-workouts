@@ -571,7 +571,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,000 yd",
    "label": "50s intervals 2,000 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -827,7 +827,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,100 yd",
    "label": "50s intervals 2,100 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1083,7 +1083,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,200 yd",
    "label": "50s intervals 2,200 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1339,7 +1339,7 @@ export const planData = {
    "title": "Swim — 50s intervals 1,800 yd",
    "label": "50s intervals 1,800 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1572,7 +1572,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,200 yd",
    "label": "50s intervals 2,200 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1852,7 +1852,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,300 yd",
    "label": "50s intervals 2,300 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2108,7 +2108,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,300 yd",
    "label": "50s intervals 2,300 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2495,7 +2495,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,000 yd",
    "label": "50s intervals 2,000 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2775,7 +2775,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,300 yd",
    "label": "50s intervals 2,300 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3079,7 +3079,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,400 yd",
    "label": "50s intervals 2,400 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 400 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 400 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3383,7 +3383,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,200 yd",
    "label": "50s intervals 2,200 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3637,7 +3637,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,400 yd",
    "label": "50s intervals 2,400 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 400 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 400 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3941,7 +3941,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,500 yd",
    "label": "50s intervals 2,500 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -4245,7 +4245,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,500 yd",
    "label": "50s intervals 2,500 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -4549,7 +4549,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,200 yd",
    "label": "50s intervals 2,200 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -4782,7 +4782,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,500 yd",
    "label": "50s intervals 2,500 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",

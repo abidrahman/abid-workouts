@@ -89,7 +89,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Jan 4:** **Swim — CSS pyramid 2,400 yd** (WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Jan 5:** **Bike — FTP test (Keiser) 1:00 (≈16 mi)** (FTP RETEST (Keiser): WU 20 incl. 3 × 1 min high cadence · 5 min hard · 10 easy · 20-min all-out · CD. FTP = 95% of 20-min avg; re-cut all zones)
-- **Wed Jan 6:** **Swim — 50s intervals 2,000 yd** (WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
+- **Wed Jan 6:** **Swim — 50s intervals 2,000 yd** (WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
 - **Thu Jan 7:** **Swim — long continuous 2,600 yd** (WU 300 · 2,100 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 45 min (≈12 mi)** (Easy Z2 104–140 W, cadence 85–95)
 - **Fri Jan 8:** **Run — walk/run 2.0 mi** (5 × (4 min easy jog / 1 min walk), flat soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,300 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Jan 9:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -100,7 +100,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Jan 11:** **Swim — threshold 100s 2,500 yd** (WU 400 · drill 200 (fingertip drag / breathe-3) · 17 × 100 @ CSS on 2:05 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Jan 12:** **Bike — tempo (Keiser) 1:15 (≈20 mi)** (WU 15 · 2 × 12 min sweet spot 164–173 W (5 min easy between) · rest Z2 104–140 W)
-- **Wed Jan 13:** **Swim — 50s intervals 2,100 yd** (WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
+- **Wed Jan 13:** **Swim — 50s intervals 2,100 yd** (WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
 - **Thu Jan 14:** **Swim — long continuous 2,700 yd** (WU 300 · 2,200 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Easy Z2 104–140 W, single-leg drills)
 - **Fri Jan 15:** **Run — walk/run 2.0 mi** (3 × (7 min easy jog / 1 min walk), flat soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,300 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Jan 16:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -111,7 +111,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Jan 18:** **Swim — CSS pyramid 2,600 yd** (WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 4 × 50 fast on 1:00 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Jan 19:** **Bike — tempo (Keiser) 1:15 (≈20 mi)** (WU 15 · 3 × 10 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W)
-- **Wed Jan 20:** **Swim — 50s intervals 2,200 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
+- **Wed Jan 20:** **Swim — 50s intervals 2,200 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
 - **Thu Jan 21:** **Swim — long continuous 2,800 yd** (WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Easy Z2 104–140 W, single-leg drills)
 - **Fri Jan 22:** **Run — easy 2.5 mi** (Continuous easy jog if the last two were pain-free; otherwise keep the 1-min walk breaks. Then M-RUN 15 min) **+** **Swim — technique / tools 1,400 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Jan 23:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -122,7 +122,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Jan 25:** **Swim — threshold 200s 2,200 yd** (WU 400 · drill 200 (fingertip drag / breathe-3) · 7 × 200 @ CSS on 4:10 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Jan 26:** **Bike — easy ride 1:00 (≈16 mi)** (Easy Z2 104–140 W, cadence 85–95; 4 × 1 min high-cadence spin-ups)
-- **Wed Jan 27:** **Swim — 50s intervals 1,800 yd** (WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · CD 200)
+- **Wed Jan 27:** **Swim — 50s intervals 1,800 yd** (WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · CD 200)
 - **Thu Jan 28:** **Swim — long continuous 2,400 yd** (WU 300 · 1,900 continuous @ 1:55–2:00 (bilateral) · CD 200)
 - **Fri Jan 29:** **Run — easy 2.0 mi** (Down week. Easy, flat, soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,200 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Jan 30:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -133,7 +133,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Feb 1:** **Swim — CSS pyramid 2,600 yd** (WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 4 × 50 fast on 1:00 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Feb 2:** **Bike — tempo (Keiser) 1:15 (≈20 mi)** (WU 15 · 2 × 15 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W) **+** **Run — brick off the bike 1.0 mi** (~10 min easy jog straight off the bike, short quick stride. Shins talk → walk it in)
-- **Wed Feb 3:** **Swim — 50s intervals 2,200 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
+- **Wed Feb 3:** **Swim — 50s intervals 2,200 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
 - **Thu Feb 4:** **Swim — long continuous 2,800 yd** (WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Z2 104–140 W, single-leg drills)
 - **Fri Feb 5:** **Run — long easy 3.0 mi** (easy, soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,400 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Feb 6:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -144,7 +144,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Feb 8:** **Swim — CSS TEST 2,200 yd** (WU 600 incl. 4 × 50 build · 400 TT all-out · 10 min easy/kick · 200 TT all-out (a true max — no fade-to-cruise) · CD 600+) **+** **S-FULL-A** (40–45 min)
 - **Tue Feb 9:** **Bike — tempo (Keiser) 1:15 (≈20 mi)** (WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W) **+** **Run — brick off the bike 1.0 mi** (~10 min easy jog straight off the bike, short quick stride. Shins talk → walk it in)
-- **Wed Feb 10:** **Swim — 50s intervals 2,300 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
+- **Wed Feb 10:** **Swim — 50s intervals 2,300 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
 - **Thu Feb 11:** **Swim — long continuous 3,000 yd** (WU 300 · 2,500 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Z2 104–140 W, single-leg drills)
 - **Fri Feb 12:** **Run — long easy 3.5 mi** (easy, soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,400 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Feb 13:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -155,7 +155,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Feb 15:** **Swim — CSS pyramid 2,600 yd** (WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 4 × 50 fast on 1:00 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Feb 16:** **Bike — tempo (Keiser) 1:30 (≈24 mi)** (WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W)
-- **Wed Feb 17:** **Swim — 50s intervals 2,300 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **Run — long easy 3.5 mi** (easy, soft surface. Pulled forward — no long run in Japan. Then M-RUN 15 min)
+- **Wed Feb 17:** **Swim — 50s intervals 2,300 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **Run — long easy 3.5 mi** (easy, soft surface. Pulled forward — no long run in Japan. Then M-RUN 15 min)
 - **Thu Feb 18:** **Swim — long continuous 3,000 yd** (WU 300 · 2,500 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — long ride 2:00 (≈32 mi)** (Easy Z2 104–140 W. Last ride before the trip)
 - **Fri Feb 19:** **Travel → Japan** (Fly out. Walk the airport, hydrate, calf raises on the plane)
 - **Sat Feb 20:** **Ski day — Japan** (Active rest. Skiing is the training)
@@ -177,7 +177,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Mar 1:** **Travel home from Japan** (Fly home. Rest, hydrate, short walk)
 - **Tue Mar 2:** **Swim — re-entry technique 2,000 yd** (2,000 easy: 400 swim · 6 × 50 drill · 8 × 100 @ aerobic on 2:20 · 300 pull · 200 easy) **+** **Bike — easy ride 45 min (≈12 mi)** (Easy Z2 104–140 W, jet-lag flush)
-- **Wed Mar 3:** **Swim — 50s intervals 2,000 yd** (WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **Run — walk/run 2.0 mi** (First run back after 10 days off: 5 × (4 min easy jog / 1 min walk), flat soft surface. Just check the shins. Then M-RUN 15 min)
+- **Wed Mar 3:** **Swim — 50s intervals 2,000 yd** (WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **Run — walk/run 2.0 mi** (First run back after 10 days off: 5 × (4 min easy jog / 1 min walk), flat soft surface. Just check the shins. Then M-RUN 15 min)
 - **Thu Mar 4:** **Swim — long continuous 2,400 yd** (WU 300 · 1,900 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Fri Mar 5:** **Run — long easy 3.0 mi** (easy, soft surface. Only if Wed's walk/run left the shins quiet — otherwise keep the walk breaks. Then M-RUN 15 min) **+** **Swim — technique / tools 1,200 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Mar 6:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -188,7 +188,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Mar 8:** **Swim — threshold 200s 2,600 yd** (WU 400 · drill 200 (fingertip drag / breathe-3) · 9 × 200 @ CSS on 4:10 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Mar 9:** **Bike — tempo (Keiser) 1:15 (≈20 mi)** (WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W) **+** **Run — brick off the bike 1.5 mi** (~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in)
-- **Wed Mar 10:** **Swim — 50s intervals 2,300 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
+- **Wed Mar 10:** **Swim — 50s intervals 2,300 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
 - **Thu Mar 11:** **Swim — long continuous 3,000 yd** (WU 300 · 2,500 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Z2 104–140 W, single-leg drills)
 - **Fri Mar 12:** **Run — long easy 4.0 mi** (easy, soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,400 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Mar 13:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -199,7 +199,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Mar 15:** **Swim — CSS pyramid 2,700 yd** (WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 6 × 50 fast on 1:00 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Mar 16:** **Bike — tempo (Keiser) 1:15 (≈20 mi)** (WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W) **+** **Run — brick off the bike 1.5 mi** (~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in)
-- **Wed Mar 17:** **Swim — 50s intervals 2,400 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 400 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
+- **Wed Mar 17:** **Swim — 50s intervals 2,400 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 400 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
 - **Thu Mar 18:** **Swim — long continuous 3,200 yd** (WU 300 · 2,700 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Z2 104–140 W, single-leg drills)
 - **Fri Mar 19:** **Run — long easy 4.5 mi** (easy, soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,500 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Mar 20:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -210,7 +210,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Mar 22:** **Swim — threshold 200s 2,400 yd** (WU 400 · drill 200 (fingertip drag / breathe-3) · 8 × 200 @ CSS on 4:10 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Mar 23:** **Bike — tempo (Keiser) 1:15 (≈20 mi)** (WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W) **+** **Run — brick off the bike 1.5 mi** (~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in)
-- **Wed Mar 24:** **Swim — 50s intervals 2,200 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
+- **Wed Mar 24:** **Swim — 50s intervals 2,200 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
 - **Thu Mar 25:** **Swim — long continuous 2,800 yd** (WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — long ride 1:45 (≈28 mi)** (Long ride pulled forward from Sun — Whistler weekend: Z2 104–140 W)
 - **Fri Mar 26:** **Travel → Whistler + ski** (Drive up, ski)
 - **Sat Mar 27:** **Ski day — Whistler** (Optional: M-RUN after skiing (not counted). No runs this trip)
@@ -221,7 +221,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Mar 29:** **Swim — CSS pyramid 2,700 yd** (WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 6 × 50 fast on 1:00 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Mar 30:** **Bike — tempo (Keiser) 1:30 (≈24 mi)** (WU 15 · 3 × 15 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W) **+** **Run — brick off the bike 1.5 mi** (~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in)
-- **Wed Mar 31:** **Swim — 50s intervals 2,400 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 400 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
+- **Wed Mar 31:** **Swim — 50s intervals 2,400 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 400 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
 - **Thu Apr 1:** **Swim — long continuous 3,200 yd** (WU 300 · 2,700 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Z2 104–140 W, single-leg drills)
 - **Fri Apr 2:** **Run — long easy 5.0 mi** (easy, soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,500 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Apr 3:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -232,7 +232,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Apr 5:** **Swim — threshold 200s 2,800 yd** (WU 400 · drill 200 (fingertip drag / breathe-3) · 10 × 200 @ CSS on 4:10 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Apr 6:** **Bike — FTP test (Keiser) 1:00 (≈16 mi)** (FTP RETEST (Keiser): WU 20 incl. 3 × 1 min high cadence · 5 min hard · 10 easy · 20-min all-out · CD. FTP = 95% of 20-min avg; re-cut all zones) **+** **Run — brick off the bike 1.0 mi** (~10 min easy jog straight off the bike, short quick stride. Shins talk → walk it in)
-- **Wed Apr 7:** **Swim — 50s intervals 2,500 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
+- **Wed Apr 7:** **Swim — 50s intervals 2,500 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
 - **Thu Apr 8:** **Swim — long continuous 3,300 yd** (WU 300 · 2,800 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Z2 104–140 W, single-leg drills)
 - **Fri Apr 9:** **Run — long easy 5.5 mi** (easy, soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,500 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Apr 10:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -243,7 +243,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Apr 12:** **Swim — CSS TEST 2,400 yd** (WU 600 incl. 4 × 50 build · 400 TT all-out · 10 min easy/kick · 200 TT all-out (a true max — no fade-to-cruise) · CD 800+) **+** **S-FULL-A** (40–45 min)
 - **Tue Apr 13:** **Bike — tempo (Keiser) 1:30 (≈24 mi)** (WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W) **+** **Run — brick off the bike 2.0 mi** (~20 min easy jog straight off the bike, short quick stride. Shins talk → walk it in)
-- **Wed Apr 14:** **Swim — 50s intervals 2,500 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
+- **Wed Apr 14:** **Swim — 50s intervals 2,500 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
 - **Thu Apr 15:** **Swim — long continuous 3,400 yd** (WU 300 · 2,900 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Z2 104–140 W, single-leg drills)
 - **Fri Apr 16:** **Run — long easy 6.0 mi** (easy, soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,500 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Apr 17:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -254,7 +254,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Apr 19:** **Swim — threshold 200s 2,400 yd** (WU 400 · drill 200 (fingertip drag / breathe-3) · 8 × 200 @ CSS on 4:10 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Apr 20:** **Bike — easy ride 1:00 (≈16 mi)** (Easy Z2 104–140 W, cadence 85–95; 4 × 1 min high-cadence spin-ups) **+** **Run — brick off the bike 1.5 mi** (~15 min easy jog straight off the bike, short quick stride. Shins talk → walk it in)
-- **Wed Apr 21:** **Swim — 50s intervals 2,200 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200)
+- **Wed Apr 21:** **Swim — 50s intervals 2,200 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200)
 - **Thu Apr 22:** **Swim — long continuous 2,600 yd** (WU 300 · 2,100 continuous @ 1:55–2:00 (bilateral) · CD 200)
 - **Fri Apr 23:** **Run — long easy 4.5 mi** (easy, soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,200 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Apr 24:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
@@ -265,7 +265,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 - **Mon Apr 26:** **Swim — CSS pyramid 2,800 yd** (WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 8 × 50 fast on 1:00 · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Apr 27:** **Bike — tempo (Keiser) 1:45 (≈28 mi)** (WU 15 · 3 × 20 min @ 70.3 race power 150–160 W (≈80–84% FTP, re-cut after April test), 5 min easy · practise fuelling every 20 min) **+** **Run — brick off the bike 1.5 mi** (~15 min easy jog straight off the bike, short quick stride — 3rd run of the week. Shins talk → walk it in or skip, no make-up)
-- **Wed Apr 28:** **Swim — 50s intervals 2,500 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:00 (odd fast 0:47–0:50, even @ CSS) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
+- **Wed Apr 28:** **Swim — 50s intervals 2,500 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B (lite)** (30 min, lower leg + core)
 - **Thu Apr 29:** **OWS #1 — Pine Lake acclimation 800 yd** (~20 min in wetsuit (+ neoprene cap/booties if <58°F). Get the face in, exhale-only for 2 min, then 8 × 1 min easy with 30 s float. Lake likely ~54–58°F — if below ~55°F, do 10 min and swim the rest in the pool. Never alone — go with a buddy/tow float) **+** **Bike — easy ride 45 min (≈12 mi)** (Z2 104–140 W, single-leg drills)
 - **Fri Apr 30:** **Run — long easy 6.5 mi** (easy, soft surface. Then M-RUN 15 min) **+** **Swim — long aerobic (pool) 2,500 yd** (WU 300 · 2,000 continuous @ 1:55–2:00 with a sighting lift every 6th length · CD 200. Covers the long swim lost to OWS on Thu)
 - **Sat May 1:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
