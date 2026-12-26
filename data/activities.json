@@ -1,5 +1,23 @@
 [
   {
+    "id": "21476033589",
+    "name": "Morning Swim",
+    "type": "Swim",
+    "sportType": "Swim",
+    "startTime": "2026-12-26T09:49:44Z",
+    "duration": 3285,
+    "elapsed": 3696,
+    "distance": 2560.3,
+    "elevationGain": 0,
+    "avgHr": 144.1,
+    "maxHr": 173,
+    "avgSpeed": 0.779,
+    "cadence": 19.7,
+    "kudosCount": 0,
+    "commentCount": 0,
+    "trainer": true
+  },
+  {
     "id": "21465855015",
     "name": "Lunch Workout",
     "type": "Workout",
