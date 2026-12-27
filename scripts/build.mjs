@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { generateVictoriaPlan } from "./build-victoria-plan.mjs";
+import { makeWidgetPlan } from "./widget-plan.mjs";
 
 const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const distDir = join(repoRoot, "dist");
@@ -30,9 +31,10 @@ async function clean() {
 
 // The Victoria 70.3 prep app is the main site at /.
 async function buildVictoria() {
-  const { warnings } = await generateVictoriaPlan({ write: true });
+  const { data, warnings } = await generateVictoriaPlan({ write: true });
   warnings.forEach((w) => console.warn(`[victoria-plan] ${w}`));
   await Promise.all([
+    writeFile(join(distDir, "widget-plan.json"), JSON.stringify(makeWidgetPlan(data))),
     ...["index.html", "styles.css"].map((f) => copyFile(join(victoriaDir, f), join(distDir, f))),
     copyFile(join(repoRoot, "site.webmanifest"), join(distDir, "site.webmanifest")),
     // The app is hash-routed, but a 404 fallback makes accidental deep links friendlier.

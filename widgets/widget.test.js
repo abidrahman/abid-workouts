@@ -1,0 +1,211 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { runInNewContext } from "node:vm";
+import { buildWidget } from "../scripts/build-widget.mjs";
+import { generateVictoriaPlan } from "../scripts/build-victoria-plan.mjs";
+import { makeWidgetPlan } from "../scripts/widget-plan.mjs";
+import { activityLog, healthSummary, mergeCalories, mergeHealth, trainingSummary } from "./model.js";
+import { applyEdits, checkPlan, scheduleEdits, site } from "./schedule.js";
+
+const { data } = await generateVictoriaPlan({ write: false });
+const plan = checkPlan(JSON.parse(JSON.stringify(makeWidgetPlan(data))));
+const today = "2027-04-15";
+
+function workout(id, name, day, hour, distance, duration = 1800) {
+  return {
+    id: String(id), name, source: { name: "COROS", identifier: "com.coros.coros" },
+    start: `2027-04-${day} ${hour}:00:00 -0700`, distance, duration,
+  };
+}
+
+test("actuals, weekly targets and tonight's markers are three different quantities", () => {
+  const activities = [
+    ["12", "Swimming", { qty: 2400 * 0.9144, units: "m" }], ["12", "Traditional Strength Training"],
+    ["13", "Indoor Cycling", null, 5400], ["13", "Running", { qty: 2, units: "mi" }],
+    ["14", "Swimming", { qty: 2500, units: "yd" }], ["14", "Functional Strength Training"],
+    ["15", "Swimming", { qty: 3400, units: "yd" }], ["11", "Running", { qty: 5, units: "km" }],
+    ["16", "Cycling", null, 3600],
+  ].map(([day, name, distance, duration], i) => workout(i, name, day, `0${i}`, distance, duration));
+  const log = activityLog([...activities, activities[0]].reverse(), today);
+  const view = trainingSummary(plan, today, log);
+  assert.deepEqual(view.rows.map((r) => [Math.round(r.actual), r.planned, r.target]), [
+    [8300, 8300, 9800], [90, 150, 390], [2, 2, 9.5], [2, 2, 2],
+  ]);
+  assert.equal(view.scene, "bike");
+  assert.equal(view.detail, "60 min · Zone 2 · 104–140 W");
+  assert.match(view.tomorrow, /6 mi run.*1,500 yd swim \(opt\.\)/);
+  assert.match(view.progress, /^7 of 8/);
+  assert.match(view.bricks, /^1 of 2/);
+  assert.equal(trainingSummary(plan, today, [...log, { date: today, sport: "bike", amount: 65 }]).scene, "rest");
+});
+
+test("a run before a ride is not a completed brick; generic workouts are not lifts", () => {
+  const log = activityLog([
+    workout(1, "Running", "13", "08", { qty: 2.2, units: "km" }),
+    workout(2, "Cycling", "13", "09", null, 6000),
+    workout(3, "Workout", "13", "11"),
+  ], today);
+  const view = trainingSummary(plan, "2027-04-13", log);
+  assert.equal(view.title, "Brick run");
+  assert.match(view.bricks, /^0 of 2/);
+  assert.equal(view.rows[3].actual, 0);
+});
+
+test("COROS source, local midnight, missing distances and invalid exports", () => {
+  const a = workout(1, "Running", "14", "23", { qty: 1.609344, units: "km" });
+  const other = [
+    { ...a, id: "2", source: { name: "Strava" } },
+    { ...a, id: "3", source: { name: "COROS", identifier: "another.app" } },
+    { ...a, id: "4", source: null, heartRateData: [{ source: "COROS" }] },
+    workout(5, "Cycling", "08", "09"),
+  ];
+  assert.throws(() => activityLog(other, today), /No supported COROS/);
+  const log = activityLog([...other, a, { ...a, source: "COROS" }], today);
+  assert.equal(log.length, 1);
+  assert.equal(log[0].date, "2027-04-14");
+  assert.equal(log[0].amount, 1);
+  const missing = activityLog([{ ...a, distance: null }], today);
+  assert.equal(trainingSummary(plan, today, missing).rows[2].actual, null);
+  assert.throws(() => activityLog([{ ...a, start: "2027-02-30 12:00:00 -0700" }], today), /start/);
+  assert.throws(() => activityLog([{ ...a, distance: { qty: 5, units: "laps" } }], today), /distance/);
+});
+
+test("synced changes shift targets and previews, never import website completions or notes", () => {
+  const move = (fields) => ({ mapValue: { fields } });
+  const [swim, ride] = plan.days[today].sessions;
+  const edits = scheduleEdits({ fields: { sessions: move({
+    [swim.id]: move({ dateKey: { stringValue: "2027-04-19" }, note: { stringValue: "private" } }),
+    [ride.id]: move({ status: { stringValue: "done" } }),
+    [plan.days["2027-04-16"].sessions[0].id]: move({ status: { stringValue: "skipped" } }),
+  }) } }, "sessions");
+  assert.deepEqual(Object.keys(edits).sort(), [swim.id, "2027-04-16-run"].sort());
+  const edited = applyEdits(plan, {}, edits);
+  const view = trainingSummary(edited, today, []);
+  assert.equal(view.scene, "bike");
+  assert.equal(view.rows[0].target, 6400);
+  assert.doesNotMatch(view.tomorrow, /run/);
+  assert.equal(edited.days["2027-04-19"].sessions[0].id, swim.id);
+  const empty = applyEdits(plan, {}, { [swim.id]: { skipped: true }, [ride.id]: { skipped: true } });
+  assert.equal(trainingSummary(empty, today, []).title, "Rest day");
+  assert.equal(trainingSummary(plan, today, []).scene, "swim");
+});
+
+test("fall reschedules use the website's derived IDs and move window", () => {
+  const edits = scheduleEdits({ fields: { data: { mapValue: { fields: {
+    "w14-2026-12-26-1": { stringValue: "2026-12-27" },
+    "w14-2026-12-26-2": { stringValue: "2026-12-30" },
+  } } } } }, "data");
+  const view = trainingSummary(applyEdits(plan, edits, {}), "2026-12-26", null);
+  assert.equal(view.scene, "mobility");
+  assert.match(view.tomorrow, /2,800 yd swim/);
+});
+
+test("week zero excludes December; tomorrow crosses blocks and missing data is not zero", () => {
+  assert.match(trainingSummary(plan, "2026-12-31", []).tomorrow, /1.5 mi run/);
+  const ramp = trainingSummary(plan, "2027-01-01", null);
+  assert.deepEqual(ramp.rows.map((r) => r.target), [3800, 90, 1.5, 0]);
+  assert.ok(ramp.rows.every((r) => r.actual === null));
+  assert.equal(trainingSummary(plan, "2027-01-02", []).scene, "rest");
+  assert.equal(trainingSummary(plan, "2027-05-30", []).scene, "race");
+  assert.equal(trainingSummary(plan, "2027-05-31", []), null);
+});
+
+test("a Shortcut updates today's values without double-counting, filling gaps or losing sleep", () => {
+  const previous = mergeHealth({}, { "2027-04-08": 100, "2027-04-09": 0, "2027-04-14": 600 }, today);
+  const partial = mergeHealth(previous, JSON.stringify([{ date: today, activeCalories: 800, sleepMinutes: 447 }]), today);
+  const history = mergeHealth(partial, 1200, today);
+  const view = healthSummary(history, today);
+  assert.equal(view.sleepMinutes, 447);
+  assert.equal(view.average, 600);
+  assert.deepEqual(view.days.map((d) => d.calories), [0, undefined, undefined, undefined, undefined, 600, 1200]);
+  assert.equal(healthSummary(history, "2027-04-16").calories, undefined);
+  assert.throws(() => mergeHealth(history, { calories: -1 }, today), /Invalid calories/);
+  assert.throws(() => mergeHealth(history, { date: "2027-02-30", kcal: 7 }, today), /local date/);
+  assert.throws(() => mergeHealth(history, { other: 123 }, today), /No recent/);
+});
+
+test("cals.txt uses its modification date, preserves gaps, zero and other Health metrics", () => {
+  const history = mergeCalories({ [today]: { hrv: 64 } }, "1,010\r\n\r\n0\r\n425\n", "2027-04-14");
+  const view = healthSummary(history, today);
+  assert.deepEqual(view.days.map((day) => day.calories), [undefined, undefined, 425, 0, undefined, 1010, undefined]);
+  assert.equal(view.hrv, 64);
+  assert.equal(view.count, 3);
+  assert.throws(() => mergeCalories({}, "200\n-20", today), /Invalid/);
+});
+
+test("the pasteable script imports locally, loads the website and survives failed refreshes", async () => {
+  const { script } = JSON.parse(JSON.stringify(await buildWidget()));
+  assert.doesNotMatch(script, /activities\.json|WIDGET_PLAN|2027-04-15-swim|plan-source\.md/);
+  const files = new Map();
+  const storage = {
+    libraryDirectory: () => "local", documentsDirectory: () => "docs",
+    joinPath: (dir, name) => `${dir}/${name}`, fileExists: (path) => files.has(path),
+    readString: (path) => files.get(path), writeString: (path, text) => files.set(path, text),
+  };
+  const requests = [];
+  let online = true;
+  const text = [];
+  const noop = () => {};
+  class Shape {
+    addRoundedRect() {} addLines() {} closeSubpath() {} setPadding() {}
+  }
+  const cloud = {
+    ...storage, fileExists: (path) => path === "docs/cals.txt",
+    downloadFileFromiCloud: noop, modificationDate: () => new Date(`${today}T09:00:00`),
+    readString: () => "532\n617\n", writeString: () => assert.fail("Unexpected iCloud write"),
+  };
+  const context = {
+    Date: class extends Date { constructor(...args) { super(...(args.length ? args : [`${today}T12:00:00`])); } },
+    FileManager: { local: () => storage, iCloud: () => cloud },
+    Request: class {
+      constructor(url) { this.url = url; requests.push(this); }
+      loadString() {
+        this.response = { statusCode: 200 };
+        if (this.url === `${site}widget-plan.json`) return online ? JSON.stringify(plan) : "{}";
+        if (!online) throw new Error("offline");
+        return JSON.stringify({ fields: { sessions: { mapValue: { fields: {
+          "2027-04-15-swim": { mapValue: { fields: { status: { stringValue: "skipped" } } } },
+        } } } } });
+      }
+    },
+    ListWidget: Shape, Color: Shape, Rect: Shape, Size: Shape, Path: Shape, Point: Shape,
+    DrawContext: class {
+      constructor() { return new Proxy(this, { get: (_, key) => key === "drawTextInRect" ? (s) => text.push(s) : noop }); }
+    },
+    Font: { boldSystemFont: noop, mediumSystemFont: noop },
+    Script: { setShortcutOutput: noop, setWidget: noop, complete: noop },
+    console: { warn: noop },
+  };
+  const run = (shortcutParameter, widgetFamily = "large") => runInNewContext(`(async () => {${script}\n})()`, {
+    ...context, args: { shortcutParameter }, config: { runsInWidget: !shortcutParameter, widgetFamily },
+  });
+  await run({ restingHR: 54 });
+  await run(null, "medium");
+  assert.ok(text.includes("532") && text.includes("617") && text.includes("54 bpm"));
+  assert.equal(requests.length, 0);
+  online = false;
+  await run();
+  assert.ok(text.includes("Plan unavailable"));
+  requests.length = 0;
+  online = true;
+  const ride = { ...workout(1, "Cycling", "15", "08"), route: [{ lat: 1 }], note: "private" };
+  await run(JSON.stringify({ data: { workouts: [ride, ride] } }));
+  const saved = files.get("local/Victoria-coros.json");
+  assert.doesNotMatch(saved, /route|private|identifier/);
+  assert.equal(JSON.parse(saved).log.length, 1);
+  await assert.rejects(run({ workouts: [{ ...ride, source: "Strava" }] }), /No supported COROS/);
+  assert.equal(files.get("local/Victoria-coros.json"), saved);
+  assert.equal(requests.length, 0);
+  await run();
+  assert.deepEqual(requests.map((r) => r.url), [
+    `${site}widget-plan.json`,
+    "https://firestore.googleapis.com/v1/projects/abid-workouts/databases/(default)/documents/users/abid-primary/blocks/victoria-2027?mask.fieldPaths=sessions",
+  ]);
+  assert.ok(requests.every((r) => !r.body && !r.method));
+  assert.ok(text.includes("All done"));
+  text.length = 0;
+  online = false;
+  await run();
+  assert.ok(text.includes("All done"));
+  assert.ok(text.includes("Cached 04-15"));
+});
