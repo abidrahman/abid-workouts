@@ -1,5 +1,22 @@
 [
   {
+    "id": "21488649434",
+    "name": "Morning Ride",
+    "type": "Ride",
+    "sportType": "Ride",
+    "startTime": "2026-12-27T10:17:08Z",
+    "duration": 5405,
+    "elapsed": 5405,
+    "distance": 0,
+    "elevationGain": 0,
+    "avgHr": 139.8,
+    "maxHr": 155,
+    "avgSpeed": 0,
+    "kudosCount": 0,
+    "commentCount": 0,
+    "trainer": true
+  },
+  {
     "id": "21478330553",
     "name": "Afternoon Alpine Ski",
     "type": "AlpineSki",
