@@ -1,5 +1,22 @@
 [
   {
+    "id": "21478330553",
+    "name": "Afternoon Alpine Ski",
+    "type": "AlpineSki",
+    "sportType": "AlpineSki",
+    "startTime": "2026-12-26T14:14:36Z",
+    "duration": 811,
+    "elapsed": 5812,
+    "distance": 579,
+    "elevationGain": 20.3,
+    "avgHr": 105.8,
+    "maxHr": 134,
+    "avgSpeed": 0.714,
+    "cadence": 20.3,
+    "kudosCount": 1,
+    "commentCount": 0
+  },
+  {
     "id": "21476033589",
     "name": "Morning Swim",
     "type": "Swim",
