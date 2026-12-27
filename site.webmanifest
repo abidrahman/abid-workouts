@@ -1,10 +1,10 @@
 {
-  "name": "Abid Workouts",
-  "short_name": "Workouts",
-  "description": "Summer 2026 training plan and progress tracker.",
+  "name": "70.3 Victoria Prep",
+  "short_name": "Victoria 70.3",
+  "description": "IRONMAN 70.3 Victoria prep plan and progress tracker, Jan 1 to May 30, 2027.",
   "start_url": "/abid-workouts/",
   "scope": "/abid-workouts/",
   "display": "standalone",
-  "background_color": "#f4f7f4",
-  "theme_color": "#116a5c"
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
 }

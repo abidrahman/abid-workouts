@@ -852,7 +852,9 @@ function renderInfo() {
   <article class="panel">
     <h2>Strength + mobility menus</h2>
     <div class="zones">${Object.entries(STRENGTH).map(([k, list]) => `<div class="zone zone--strength"><h3>${k}</h3><ol>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>
-  </article>`;
+  </article>
+
+  <p class="fine archive-link"><a href="./fall-2026/">Fall 2026 base block (archive) →</a></p>`;
 }
 
 const TYPE_GROUPS = [['Swim', ['swim']], ['Bike', ['bike']], ['Run', ['run']], ['Strength &amp; other', ['strength', 'other', 'rest']]];

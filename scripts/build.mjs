@@ -7,63 +7,71 @@ import { generateVictoriaPlan } from "./build-victoria-plan.mjs";
 const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const distDir = join(repoRoot, "dist");
 const victoriaDir = join(repoRoot, "victoria-prep");
-const victoriaDist = join(distDir, "victoria-prep");
 // Permanent archive URL for the fall block: /abid-workouts/fall-2026/.
 const fallArchiveDist = join(distDir, "fall-2026");
+// Old Victoria URL, kept as a redirect so bookmarks and home-screen links still work.
+const victoriaLegacyDist = join(distDir, "victoria-prep");
 
-const staticFiles = ["index.html", "styles.css", "site.webmanifest"];
+const bundle = (entry, outDir) =>
+  build({
+    entryPoints: [entry],
+    bundle: true,
+    format: "esm",
+    outfile: join(outDir, "app.js"),
+    platform: "browser",
+  });
 
-async function copyStaticFiles() {
+async function clean() {
   await rm(distDir, { recursive: true, force: true });
-  await mkdir(fallArchiveDist, { recursive: true });
-
-  await Promise.all(
-    staticFiles.flatMap((fileName) => [
-      copyFile(join(repoRoot, fileName), join(distDir, fileName)),
-      copyFile(join(repoRoot, fileName), join(fallArchiveDist, fileName)),
-    ]),
-  );
-
+  await mkdir(distDir, { recursive: true });
   // GitHub Pages should serve files as-is instead of running them through Jekyll.
   await writeFile(join(distDir, ".nojekyll"), "");
-
-  // The app is hash-routed, but a 404 fallback makes accidental deep links friendlier.
-  await copyFile(join(repoRoot, "index.html"), join(distDir, "404.html"));
 }
 
-async function bundleJS() {
-  await Promise.all(
-    [distDir, fallArchiveDist].map((outDir) =>
-      build({
-        entryPoints: [join(repoRoot, "app.js")],
-        bundle: true,
-        format: "esm",
-        outfile: join(outDir, "app.js"),
-        platform: "browser",
-      }),
-    ),
-  );
-}
-
-// Victoria 70.3 prep lives at /victoria-prep/ as its own app until it replaces the root.
+// The Victoria 70.3 prep app is the main site at /.
 async function buildVictoria() {
   const { warnings } = await generateVictoriaPlan({ write: true });
   warnings.forEach((w) => console.warn(`[victoria-plan] ${w}`));
-  await mkdir(victoriaDist, { recursive: true });
-  await Promise.all(
-    ["index.html", "styles.css"].map((f) => copyFile(join(victoriaDir, f), join(victoriaDist, f))),
-  );
-  await build({
-    entryPoints: [join(victoriaDir, "app.js")],
-    bundle: true,
-    format: "esm",
-    outfile: join(victoriaDist, "app.js"),
-    platform: "browser",
-  });
+  await Promise.all([
+    ...["index.html", "styles.css"].map((f) => copyFile(join(victoriaDir, f), join(distDir, f))),
+    copyFile(join(repoRoot, "site.webmanifest"), join(distDir, "site.webmanifest")),
+    // The app is hash-routed, but a 404 fallback makes accidental deep links friendlier.
+    copyFile(join(victoriaDir, "index.html"), join(distDir, "404.html")),
+    bundle(join(victoriaDir, "app.js"), distDir),
+  ]);
 }
 
-await copyStaticFiles();
-await bundleJS();
-await buildVictoria();
+// The fall 2026 base block (root index.html/app.js/plan.js), frozen at /fall-2026/.
+async function buildFallArchive() {
+  await mkdir(fallArchiveDist, { recursive: true });
+  await Promise.all([
+    ...["index.html", "styles.css", "site.webmanifest"].map((f) =>
+      copyFile(join(repoRoot, f), join(fallArchiveDist, f)),
+    ),
+    bundle(join(repoRoot, "app.js"), fallArchiveDist),
+  ]);
+}
+
+async function writeVictoriaRedirect() {
+  await mkdir(victoriaLegacyDist, { recursive: true });
+  await writeFile(
+    join(victoriaLegacyDist, "index.html"),
+    `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>70.3 Victoria Prep</title>
+    <meta http-equiv="refresh" content="0; url=../" />
+    <link rel="canonical" href="../" />
+    <script>location.replace("../" + location.search + location.hash);</script>
+  </head>
+  <body><p>Moved to <a href="../">the main site</a>.</p></body>
+</html>
+`,
+  );
+}
+
+await clean();
+await Promise.all([buildVictoria(), buildFallArchive(), writeVictoriaRedirect()]);
 
 console.log("Built static site into dist/");

@@ -2,7 +2,10 @@
 
 A personal web app for tracking my training blocks.
 
-**Current block: Fall 2026 base — Sep 21 to Dec 31, 2026 (15 weeks).**
+**Current block: IRONMAN 70.3 Victoria prep — Jan 1 to May 30, 2027**, served at `/`
+(see [Victoria 70.3 prep](#victoria-703-prep-)).
+
+**Previous block (archived at `/fall-2026/`): Fall 2026 base — Sep 21 to Dec 31, 2026 (15 weeks).**
 
 The priorities, in order:
 
@@ -21,13 +24,15 @@ The priorities, in order:
 From Week 5, weekends stay open: a flex slot for riding, hiking or skiing, plus the
 long run, which floats between Saturday and Sunday.
 
-It feeds into the January 2027 Victoria 70.3 build. The whole rationale lives in the
-app's **The Plan** tab; the week-by-week schedule lives in `plan.js`.
+It fed into the January 2027 Victoria 70.3 build. The whole rationale lives in the
+fall app's **The Plan** tab; the week-by-week schedule lives in `plan.js`.
 
 ## Hosted
 
 ```
-https://abidrahman.github.io/abid-workouts/
+https://abidrahman.github.io/abid-workouts/            # Victoria 70.3 prep (current)
+https://abidrahman.github.io/abid-workouts/fall-2026/  # Fall 2026 base (archive)
+https://abidrahman.github.io/abid-workouts/victoria-prep/  # old URL, redirects to /
 ```
 
 ## Data flow
@@ -88,19 +93,21 @@ npm run preview    # preview production build locally
 │   ├── dev-server.mjs     # local dev server
 │   ├── fetch-strava.mjs   # Strava API fetch script (run by GitHub Actions)
 │   └── coros-swim.mjs     # plan.js swims → COROS Training Hub console snippet
-├── victoria-prep/         # 70.3 Victoria 2027 prep site (see below)
-├── plan.js                # the training block: phases, weekly sessions, swim/run/strength data
-├── app.js                 # main app logic
-├── app-api.js             # Firebase/Firestore sync layer
-├── index.html             # app shell
-├── styles.css             # styles
+├── victoria-prep/         # 70.3 Victoria 2027 prep site, served at / (see below)
+├── plan.js                # fall 2026 block (archive): phases, weekly sessions, swim/run/strength data
+├── app.js                 # fall app logic (built to /fall-2026/)
+├── app-api.js             # Firebase/Firestore sync layer (shared by both apps)
+├── index.html             # fall app shell
+├── styles.css             # fall app styles
+├── site.webmanifest       # home-screen manifest (Victoria at /)
 └── package.json
 ```
 
 ## Fall 2026 archive (`/fall-2026/`)
 
-`npm run build` also writes the fall app to `dist/fall-2026/`, so the block has a
-permanent URL that survives the Jan 1 switch to the Victoria site:
+The root now serves the Victoria site. `npm run build` writes the fall app (root
+`index.html`, `app.js`, `plan.js`, `styles.css`) to `dist/fall-2026/`, its permanent URL.
+Don't delete those files; they are the archive. The Victoria Info tab links to it:
 
 ```
 https://abidrahman.github.io/abid-workouts/fall-2026/
@@ -187,11 +194,12 @@ To start a new block, rewrite `planWeeks` and update `calendarStartDate` /
 }
 ```
 
-## Victoria 70.3 prep (`/victoria-prep/`)
+## Victoria 70.3 prep (`/`)
 
-A separate app for the Jan 1 – May 30, 2027 block, hosted at
-`https://abidrahman.github.io/abid-workouts/victoria-prep/`. The fall site at
-`/` is untouched.
+The app for the Jan 1 – May 30, 2027 block and the main site, hosted at
+`https://abidrahman.github.io/abid-workouts/`. `npm run build` emits it into `dist/`
+(also as `404.html`). The old `/victoria-prep/` URL is a redirect to `/` that keeps
+the query string and hash. In `npm run dev` it is still at `/victoria-prep/`.
 
 - **Tabs:** Calendar (Today's workouts panel, drag/move workouts, weekly stats
   per week, Strava inbox, progress bars with a Workouts / Volume / Hours
@@ -230,10 +238,9 @@ Add `&today=YYYY-MM-DD` to fake the date.
 details are snapshotted into the saved state, so the archive survives the
 activity feed rolling over.
 
-**Making it the main site (after Jan 1):** in `scripts/build.mjs`, emit the
-Victoria build into `dist/` instead of `dist/victoria-prep/` (or add a redirect
-from `/` to `/victoria-prep/`). Keep the `/victoria-prep/` path working so the
-archive URL never changes, and keep the fall build at `/fall-2026/`.
+**Main site:** since Dec 26, 2026, `scripts/build.mjs` emits the Victoria build into
+`dist/`, keeps the fall build at `/fall-2026/` and redirects `/victoria-prep/` to `/`.
+Re-add the home-screen shortcut from `/` to pick up the new manifest name.
 
 **Strava fields:** `fetch-strava.mjs` now also saves sport type, elapsed time,
 HR, power, speed, cadence, kudos and comment counts. Up to 15 detail calls per
