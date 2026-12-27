@@ -1,4 +1,4 @@
-import { activityLog, healthSummary, localDay, mergeCalories, mergeHealth, shift, trainingSummary, weekStart } from "./model.js";
+import { activityLog, dailyMetrics, formatMinutes, healthSummary, localDay, mergeCalories, mergeHealth, shift, trainingSummary, weekStart } from "./model.js";
 import { applyEdits, checkPlan, scheduleEdits, site } from "./schedule.js";
 import { drawHealth, drawTraining } from "./draw.js";
 
@@ -12,18 +12,43 @@ function readLocal(path) {
   return fm.fileExists(path) ? JSON.parse(fm.readString(path)) : null;
 }
 
+function saveHealth(input) {
+  const history = mergeHealth(readLocal(healthPath) ?? {}, input, today);
+  fm.writeString(healthPath, JSON.stringify(history));
+  return history;
+}
+
 function importShortcut(parameter) {
   const input = typeof parameter === "string" ? JSON.parse(parameter) : parameter;
   const workouts = input?.data?.workouts ?? input?.workouts ??
     (Array.isArray(input) && input.some((a) => a?.start) ? input : null);
-  if (workouts != null) {
+  const metrics = input?.data?.metrics ?? input?.metrics ??
+    (Array.isArray(input) && input.some((a) => Array.isArray(a?.data)) ? input : null);
+  if (workouts == null && metrics == null) {
+    saveHealth(input);
+    return "Victoria: Health updated";
+  }
+
+  // A metrics-only export can include an empty workouts array, and vice versa.
+  const messages = [];
+  if (workouts != null && (workouts.length !== 0 || metrics == null)) {
     const log = activityLog(workouts, today);
     fm.writeString(workoutPath, JSON.stringify({ date: today, log }));
-    return `Victoria: ${log.length} COROS workout${log.length === 1 ? "" : "s"} in the last 7 days`;
+    messages.push(`${log.length} COROS workout${log.length === 1 ? "" : "s"} in the last 7 days`);
   }
-  const history = mergeHealth(readLocal(healthPath) ?? {}, input, today);
-  fm.writeString(healthPath, JSON.stringify(history));
-  return "Victoria: Health updated";
+  if (metrics != null && (metrics.length !== 0 || !messages.length)) {
+    const readings = dailyMetrics(metrics, today);
+    const missing = [];
+    if (readings[today]?.sleepMinutes == null) missing.push("Sleep");
+    if (readings[today]?.restingHR == null) missing.push("Resting HR");
+    messages.push(missing.length ? `Missing from today's export: ${missing.join(", ")}. Check Apple Health and read permissions.`
+      : "Sleep and Resting HR updated.");
+    if (Object.keys(readings).length) {
+      const { sleepDebtMinutes, sleepNights } = healthSummary(saveHealth(readings), today);
+      if (sleepNights) messages.push(`Sleep debt: ${formatMinutes(sleepDebtMinutes)} (${sleepNights}/7 nights).`);
+    }
+  }
+  return `Victoria: ${messages.join("\n")}`;
 }
 
 async function loadCalendar(name, url, field) {
@@ -71,15 +96,19 @@ async function trainingImage(view) {
 
 async function healthImage() {
   const file = args.widgetParameter?.trim();
+  let history = readLocal(healthPath) ?? {};
   if (file) {
     if (!/^[^/\\]+\.json$/i.test(file)) throw new Error("Use a local JSON filename, not a path.");
     const path = fm.joinPath(fm.documentsDirectory(), file);
     if (!fm.fileExists(path)) throw new Error(`Scriptable local file not found: ${file}`);
     const changed = fm.modificationDate(path);
     if (!changed) throw new Error(`Cannot determine the date of ${file}.`);
-    return drawHealth(healthSummary(mergeHealth({}, fm.readString(path), localDay(changed)), today));
+    const fromFile = mergeHealth({}, fm.readString(path), localDay(changed));
+    for (const [date, entry] of Object.entries(fromFile)) {
+      history[date] = { ...history[date], ...entry };
+    }
+    return drawHealth(healthSummary(history, today));
   }
-  let history = readLocal(healthPath) ?? {};
   let warning = "";
   try {
     const cloud = FileManager.iCloud();
@@ -104,6 +133,7 @@ async function widget(family) {
   if (family === "large") {
     view.backgroundImage = await trainingImage(view);
   } else if (family === "medium") {
+    view.url = "shortcuts://run-shortcut?name=Open%20COROS";
     view.backgroundImage = await healthImage();
   } else {
     view.addText("Victoria needs a large or medium widget.");

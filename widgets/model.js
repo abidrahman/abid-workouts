@@ -4,6 +4,7 @@ const names = {
   cardio: "Cardio", race: "Victoria 70.3", rest: "Rest day", travel: "Travel day", ski: "Ski day",
 };
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const sleepGoalMinutes = 8 * 60;
 const dateOf = (key) => new Date(`${key}T12:00:00`);
 const pad = (n) => String(n).padStart(2, "0");
 export const localDay = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -83,20 +84,59 @@ export function mergeCalories(history, text, modified) {
 export function healthSummary(history, today) {
   const days = Array.from({ length: 7 }, (_, i) => {
     const date = shift(today, i - 6);
-    return { label: weekdays[dateOf(date).getDay()], calories: history[date]?.calories };
+    const { calories, sleepMinutes } = history[date] ?? {};
+    return { label: weekdays[dateOf(date).getDay()], calories, sleepMinutes };
   });
   const values = days.map((day) => day.calories).filter(Number.isFinite);
   const average = values.length ? values.reduce((sum, n) => sum + n, 0) / values.length : null;
-  return { ...history[today], days, count: values.length, average };
+  const nights = days.map((day) => day.sleepMinutes).filter(Number.isFinite);
+  const sleepDebtMinutes = nights.length
+    ? nights.reduce((sum, minutes) => sum + Math.max(0, sleepGoalMinutes - minutes), 0)
+    : null;
+  return { ...history[today], days, count: values.length, average, sleepDebtMinutes, sleepNights: nights.length };
 }
 
-function workoutStart(start) {
+function exportTime(start, field) {
   // Health Auto Export v2 uses a wall time plus an offset, not ISO 8601.
   const stamp = String(start).replace(" ", "T").replace(/ ([+-]\d\d)(\d\d)$/, "$1:$2");
   const time = Date.parse(stamp);
   if (!isDay(stamp.slice(0, 10)) || !/T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(stamp) ||
-      !Number.isFinite(time)) throw new Error("Invalid workout start. Use JSON v2 with time zones.");
+      !Number.isFinite(time)) throw new Error(`Invalid ${field}. Use JSON v2 with time zones.`);
   return { time, date: stamp.endsWith("Z") ? localDay(new Date(time)) : stamp.slice(0, 10) };
+}
+
+// Keep one sleep summary per wake date and only today's resting HR.
+export function dailyMetrics(metrics, today) {
+  if (!Array.isArray(metrics)) throw new Error("Expected Health Auto Export metrics in JSON format.");
+  const first = shift(today, -6);
+  const readings = {};
+  const latest = {};
+  for (const metric of metrics) {
+    const sleep = metric?.name === "sleep_analysis";
+    if (!sleep && metric?.name !== "resting_heart_rate") continue;
+    if (!Array.isArray(metric.data)) throw new Error(`Invalid ${metric.name} data.`);
+    const field = sleep ? "sleepMinutes" : "restingHR";
+    const units = sleep ? ["hr", "h"] : ["count/min", "bpm"];
+    if (metric.units && !units.includes(metric.units)) {
+      throw new Error(`Unexpected units for ${metric.name}. Turn off Localize Units.`);
+    }
+    for (const sample of metric.data) {
+      if (sleep && sample.value != null && sample.totalSleep == null) {
+        throw new Error("For Sleep Analysis, turn on Summarize Data and group by Days.");
+      }
+      const value = valueOf(sleep ? sample.totalSleep : sample.qty, metric.name);
+      if (!value) continue;
+      const stamp = sleep ? sample.sleepEnd || sample.date : sample.date;
+      const { date, time } = isDay(stamp) ? { date: stamp, time: Date.parse(stamp) } : exportTime(stamp, metric.name);
+      if (date < (sleep ? first : today) || date > today) continue;
+      const key = `${date}:${field}`;
+      if (latest[key] != null && time <= latest[key]) continue;
+      latest[key] = time;
+      readings[date] ??= {};
+      readings[date][field] = sleep ? Math.round(value * 60) : value;
+    }
+  }
+  return readings;
 }
 
 function workoutDistance(distance, sport) {
@@ -127,7 +167,7 @@ export function activityLog(workouts, today) {
     else if (/stair|elliptical/i.test(type)) sport = "cardio";
     else if (/ski|snowboard/i.test(type)) sport = "ski";
     else continue;
-    const { date, time } = workoutStart(a.start);
+    const { date, time } = exportTime(a.start, "workout start");
     if (date < first || date > today || seen.has(a.id)) continue;
     if (!a.id || !Number.isFinite(a.duration) || a.duration <= 0) {
       throw new Error("Expected a workout ID and duration in seconds. Use JSON v2.");

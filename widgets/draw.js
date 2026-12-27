@@ -193,7 +193,7 @@ export function drawTraining(summary, warning) {
 export function drawHealth(summary, warning) {
   const c = canvas(183, paper);
   const { text, rect } = c;
-  const { days, average, count, calories, sleepMinutes, restingHR, hrv } = summary;
+  const { days, average, count, calories, sleepMinutes, restingHR, sleepDebtMinutes, sleepNights } = summary;
   c.shape(orange, [[26, 15], [31, 21], [32, 19], [34, 24], [32, 29], [28, 31],
     [30, 27], [27, 23], [25, 28], [26, 31], [21, 28], [20, 24], [23, 20], [23, 24], [27, 19]]);
   text("Active kcal", 39, 15, 98, 14, ink, "left", true);
@@ -211,10 +211,11 @@ export function drawHealth(summary, warning) {
     text(day.label, x, 87, 32, 11.5, color, "center", i === 6);
   });
   rect(20, 110, 350, 1, "#CCDDD3");
+  const debtLabel = sleepNights && sleepNights < 7 ? `Sleep debt · ${sleepNights}/7` : "7-day sleep debt";
   const metrics = [
     ["Sleep", sleepMinutes == null ? "—" : formatMinutes(sleepMinutes), "#7368B1"],
     ["Resting HR", restingHR == null ? "—" : `${integer(restingHR)} bpm`, "#C44F54"],
-    ["HRV", hrv == null ? "—" : `${integer(hrv)} ms`, "#167962"],
+    [debtLabel, sleepDebtMinutes == null ? "—" : formatMinutes(sleepDebtMinutes), "#167962"],
   ];
   metrics.forEach(([name, value, color], i) => {
     const x = 15 + i * 120;

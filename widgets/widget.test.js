@@ -4,7 +4,7 @@ import { runInNewContext } from "node:vm";
 import { buildWidget } from "../scripts/build-widget.mjs";
 import { generateVictoriaPlan } from "../scripts/build-victoria-plan.mjs";
 import { makeWidgetPlan } from "../scripts/widget-plan.mjs";
-import { activityLog, healthSummary, mergeCalories, mergeHealth, trainingSummary } from "./model.js";
+import { activityLog, dailyMetrics, healthSummary, mergeCalories, mergeHealth, trainingSummary } from "./model.js";
 import { applyEdits, checkPlan, scheduleEdits, site } from "./schedule.js";
 
 const { data } = await generateVictoriaPlan({ write: false });
@@ -125,12 +125,64 @@ test("a Shortcut updates today's values without double-counting, filling gaps or
 });
 
 test("cals.txt uses its modification date, preserves gaps, zero and other Health metrics", () => {
-  const history = mergeCalories({ [today]: { hrv: 64 } }, "1,010\r\n\r\n0\r\n425\n", "2027-04-14");
+  const history = mergeCalories({ "2027-04-14": { sleepMinutes: 420 } }, "1,010\r\n\r\n0\r\n425\n", "2027-04-14");
   const view = healthSummary(history, today);
   assert.deepEqual(view.days.map((day) => day.calories), [undefined, undefined, 425, 0, undefined, 1010, undefined]);
-  assert.equal(view.hrv, 64);
+  assert.equal(view.sleepDebtMinutes, 60);
+  assert.equal(view.sleepNights, 1);
   assert.equal(view.count, 3);
   assert.throws(() => mergeCalories({}, "200\n-20", today), /Invalid/);
+});
+
+test("sleep debt rolls by wake date, never credits extra sleep or charges missing nights", () => {
+  const history = mergeHealth({}, {
+    "2027-04-09": { sleepMinutes: 390 },
+    "2027-04-10": { sleepMinutes: 570 },
+    "2027-04-14": { calories: 400 },
+    [today]: { sleepMinutes: 450 },
+  }, today);
+  const view = healthSummary(history, today);
+  assert.equal(view.sleepNights, 3);
+  assert.equal(view.sleepDebtMinutes, 120);
+  assert.equal(healthSummary(history, "2027-04-16").sleepDebtMinutes, 30);
+  const corrected = mergeHealth(history, { sleepMinutes: 480 }, today);
+  assert.equal(healthSummary(corrected, "2027-04-16").sleepDebtMinutes, 0);
+  assert.equal(healthSummary(corrected, "2027-04-22").sleepDebtMinutes, null);
+});
+
+const metrics = [
+  { name: "sleep_analysis", units: "hr", data: [{
+    date: "2027-04-14 00:00:00 -0700", sleepStart: "2027-04-14 22:30:00 -0700",
+    sleepEnd: "2027-04-15 07:00:00 -0700", totalSleep: 7.5, asleep: 0.5, core: 4, deep: 1, rem: 2, inBed: 8.5,
+  }] },
+  { name: "resting_heart_rate", units: "count/min", data: [{ date: today, qty: 53 }] },
+  { name: "heart_rate_variability", units: "ms", data: [
+    { date: "2027-04-15 23:23:00 -0700", qty: 62.4, source: "private" },
+    { date: "2027-04-15 06:00:00 -0700", qty: 59 },
+  ] },
+];
+
+test("Health Auto Export backfills sleep once per wake date and only today's resting HR", () => {
+  const noise = [
+    { name: "heart_rate", data: [{ date: today, Avg: 80 }] },
+    { name: "recovery_hrv", data: [{ date: today, qty: 84 }] },
+    { name: "resting_heart_rate", data: [{ date: "2027-04-14", qty: 49 }] },
+    { name: "sleep_analysis", data: [
+      { date: "2027-04-08", totalSleep: 6 }, { date: "2027-04-16", totalSleep: 6 },
+      { date: "2027-04-13", totalSleep: 0 },
+    ] },
+  ];
+  const sleep = { name: "sleep_analysis", data: [
+    { date: "2027-04-09", totalSleep: 7.25 },
+    { sleepEnd: "2027-04-15 06:00:00 -0700", totalSleep: 6 },
+  ] };
+  assert.deepEqual(dailyMetrics([...metrics, sleep, ...noise], today), {
+    "2027-04-09": { sleepMinutes: 435 }, [today]: { sleepMinutes: 450, restingHR: 53 },
+  });
+  assert.deepEqual(dailyMetrics(noise, today), {});
+  assert.deepEqual(dailyMetrics(metrics, "2027-04-16"), { [today]: { sleepMinutes: 450 } });
+  assert.throws(() => dailyMetrics([{ ...metrics[0], data: [{ value: "In Bed", qty: 8 }] }], today), /Summarize Data/);
+  assert.throws(() => dailyMetrics([{ ...metrics[0], units: "s" }], today), /units/);
 });
 
 test("the pasteable script imports locally, loads the website and survives failed refreshes", async () => {
@@ -144,6 +196,8 @@ test("the pasteable script imports locally, loads the website and survives faile
   };
   const requests = [];
   let online = true;
+  let rendered, result;
+  let currentDay = today;
   const text = [];
   const noop = () => {};
   class Shape {
@@ -155,7 +209,7 @@ test("the pasteable script imports locally, loads the website and survives faile
     readString: () => "532\n617\n", writeString: () => assert.fail("Unexpected iCloud write"),
   };
   const context = {
-    Date: class extends Date { constructor(...args) { super(...(args.length ? args : [`${today}T12:00:00`])); } },
+    Date: class extends Date { constructor(...args) { super(...(args.length ? args : [`${currentDay}T12:00:00`])); } },
     FileManager: { local: () => storage, iCloud: () => cloud },
     Request: class {
       constructor(url) { this.url = url; requests.push(this); }
@@ -173,11 +227,11 @@ test("the pasteable script imports locally, loads the website and survives faile
       constructor() { return new Proxy(this, { get: (_, key) => key === "drawTextInRect" ? (s) => text.push(s) : noop }); }
     },
     Font: { boldSystemFont: noop, mediumSystemFont: noop },
-    Script: { setShortcutOutput: noop, setWidget: noop, complete: noop },
+    Script: { setShortcutOutput: (s) => { result = s; }, setWidget: (w) => { rendered = w; }, complete: noop },
     console: { warn: noop },
   };
-  const run = (shortcutParameter, widgetFamily = "large") => runInNewContext(`(async () => {${script}\n})()`, {
-    ...context, args: { shortcutParameter }, config: { runsInWidget: !shortcutParameter, widgetFamily },
+  const run = (shortcutParameter, widgetFamily = "large", widgetParameter) => runInNewContext(`(async () => {${script}\n})()`, {
+    ...context, args: { shortcutParameter, widgetParameter }, config: { runsInWidget: !shortcutParameter, widgetFamily },
   });
   await run({ restingHR: 54 });
   await run(null, "medium");
@@ -194,6 +248,33 @@ test("the pasteable script imports locally, loads the website and survives faile
   assert.doesNotMatch(saved, /route|private|identifier/);
   assert.equal(JSON.parse(saved).log.length, 1);
   await assert.rejects(run({ workouts: [{ ...ride, source: "Strava" }] }), /No supported COROS/);
+  await run(JSON.stringify({ data: { workouts: [], metrics: metrics.slice(0, 2) } }));
+  assert.match(result, /Sleep debt: 30 min \(1\/7 nights\)/);
+  assert.doesNotMatch(result, /Missing|HRV/);
+  const health = files.get("docs/Victoria-health.json");
+  assert.deepEqual(JSON.parse(health), { [today]: { sleepMinutes: 450, restingHR: 53 } });
+  await run({ metrics: [metrics[0]] });
+  assert.match(result, /Missing.*Resting HR\./);
+  assert.equal(files.get("docs/Victoria-health.json"), health);
+  text.length = 0;
+  await run(null, "medium");
+  assert.ok(["532", "7h 30m", "53 bpm", "Sleep debt · 1/7", "30 min"].every((label) => text.includes(label)));
+  const week = { name: "sleep_analysis", units: "hr", data: [
+    ...[8, 7, 9, 7.25, 8, 8].map((totalSleep, i) => ({ date: `2027-04-${String(i + 9).padStart(2, "0")}`, totalSleep })),
+    ...metrics[0].data,
+  ] };
+  await run({ metrics: [week, ...metrics.slice(1)] });
+  assert.match(result, /Sleep debt: 2h 15m \(7\/7 nights\)/);
+  text.length = 0;
+  await run(null, "medium");
+  assert.ok(["532", "7h 30m", "53 bpm", "7-day sleep debt", "2h 15m"].every((label) => text.includes(label)));
+  assert.ok(!text.includes("HRV"));
+  files.set("docs/custom.json", JSON.stringify({ [today]: 750 }));
+  storage.modificationDate = () => new Date(`${today}T09:00:00`);
+  text.length = 0;
+  await run(null, "medium", "custom.json");
+  assert.ok(text.includes("750") && text.includes("2h 15m"));
+  assert.equal(rendered.url, "shortcuts://run-shortcut?name=Open%20COROS");
   assert.equal(files.get("local/Victoria-coros.json"), saved);
   assert.equal(requests.length, 0);
   await run();
@@ -208,4 +289,10 @@ test("the pasteable script imports locally, loads the website and survives faile
   await run();
   assert.ok(text.includes("All done"));
   assert.ok(text.includes("Cached 04-15"));
+  currentDay = "2026-12-31";
+  await run();
+  assert.equal(rendered.url, `${site}fall-2026/`);
+  currentDay = "2027-01-01";
+  await run();
+  assert.equal(rendered.url, site);
 });

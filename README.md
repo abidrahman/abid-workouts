@@ -82,7 +82,9 @@ npm run preview    # preview production build locally
 `npm run build` publishes the website's schedule at `widget-plan.json`. The large
 Scriptable widget reads it and the synced calendar moves/skips. Completions come
 only from COROS workouts imported locally via Apple Health and Shortcuts, not the
-website activity feed. The medium widget can read the existing `cals.txt`.
+website activity feed. The medium widget combines the existing `cals.txt` with
+locally imported sleep and resting heart rate. It shows seven-day sleep debt
+against an eight-hour nightly target. Tap it to run **Open COROS**.
 
 Run `npm run widget` **after** the site build for `dist/widget/Victoria-Paste.txt`
 (editor) or `Victoria.scriptable` (import). Schedule changes need no reinstall.
