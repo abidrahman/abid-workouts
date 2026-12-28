@@ -1,7 +1,7 @@
 // Prints the planned training around a date for the local AI coach (/coach).
 // Usage: node scripts/coach-context.mjs [YYYY-MM-DD] [--back N] [--ahead N]
 // Reads the fall block (plan.js, through Dec 31 2026) and the Victoria block
-// (victoria-prep/plan-data.js, from Jan 1 2027). Output is markdown for the agent.
+// (victoria-prep/plan-data.js, from Mon Jan 4 2027). Output is markdown for the agent.
 
 const args = process.argv.slice(2);
 const flag = (name, def) => {
@@ -49,7 +49,7 @@ function sessionsFor(key) {
 function weekFor(key) {
   if (key >= vic.startKey) {
     const w = vic.weeks.find((x) => key >= x.startKey && key <= x.endKey);
-    return w && { block: "Victoria 70.3 (Jan 1 – May 30, 2027)", label: `Wk ${w.n} · ${w.phase}`, start: w.startKey, target: w.target };
+    return w && { block: "Victoria 70.3 (Jan 4 – May 30, 2027)", label: `Wk ${w.n} · ${w.phase}`, start: w.startKey, target: w.target };
   }
   const w = fall.weekByDateKey[key];
   return w && {

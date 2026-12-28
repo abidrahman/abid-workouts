@@ -2,7 +2,7 @@
 
 A personal web app for tracking my training blocks.
 
-**Current block: IRONMAN 70.3 Victoria prep — Jan 1 to May 30, 2027**, served at `/`
+**Current block: IRONMAN 70.3 Victoria prep — Mon Jan 4 to May 30, 2027**, served at `/`
 (see [Victoria 70.3 prep](#victoria-703-prep-)).
 
 **Previous block (archived at `/fall-2026/`): Fall 2026 base — Sep 21 to Dec 31, 2026 (15 weeks).**
@@ -209,7 +209,7 @@ To start a new block, rewrite `planWeeks` and update `calendarStartDate` /
 
 ## Victoria 70.3 prep (`/`)
 
-The app for the Jan 1 – May 30, 2027 block and the main site, hosted at
+The app for the Jan 4 – May 30, 2027 block and the main site, hosted at
 `https://abidrahman.github.io/abid-workouts/`. `npm run build` emits it into `dist/`
 (also as `404.html`). The old `/victoria-prep/` URL is a redirect to `/` that keeps
 the query string and hash. In `npm run dev` it is still at `/victoria-prep/`.

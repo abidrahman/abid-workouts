@@ -399,7 +399,7 @@ function renderHeader() {
   let text;
   if (days < 0) text = `<b>Race done</b><span>${fmtDay(blockConfig.raceKey)}, 2027</span>`;
   else if (days === 0) text = `<b>RACE DAY</b><span>Go get it</span>`;
-  else text = `<b>${days}</b><span>days to race${wk ? ` · Wk ${wk.n} ${esc(wk.phase)}` : todayKey < blockConfig.startKey ? ' · starts Jan 1' : ''}</span>`;
+  else text = `<b>${days}</b><span>days to race${wk ? ` · Wk ${wk.n} ${esc(wk.phase)}` : todayKey < blockConfig.startKey ? ' · starts Mon Jan 4' : ''}</span>`;
   $('#countdown').innerHTML = text;
   $('#archive-banner').hidden = !READ_ONLY;
   document.body.classList.toggle('is-archived', READ_ONLY);
@@ -503,7 +503,7 @@ function renderInbox() {
   if (!items.length) {
     const before = todayKey < blockConfig.startKey;
     el.innerHTML = `<div class="panel__head"><h2>Strava inbox</h2><span class="tag tag--ok">All matched</span></div>
-      <p class="fine">${before ? 'Activities from Jan 1 show up here (Strava syncs hourly). Matches are automatic when the sport, day and duration line up.' : 'Everything from Strava is matched. New activities sync hourly.'}
+      <p class="fine">${before ? 'Activities from Jan 4 show up here (Strava syncs hourly). Matches are automatic when the sport, day and duration line up.' : 'Everything from Strava is matched. New activities sync hourly.'}
       ${ignored.length ? `<button type="button" class="linkish" data-action="unignore-all">Restore ${ignored.length} ignored</button>` : ''}</p>`;
     return;
   }
@@ -802,7 +802,7 @@ function renderInfo() {
 
     <article class="panel">
       <h2>The build</h2>
-      <p class="fine">${counts.swim + 1} swims · ${counts.bike + 1} rides · ${counts.run + 1} runs · ${counts.strength} lifts across ${planData.weeks.length - 1} weeks + a 3-day on-ramp.</p>
+      <p class="fine">${counts.swim + 1} swims · ${counts.bike + 1} rides · ${counts.run + 1} runs · ${counts.strength} lifts across ${planData.weeks.length} weeks.</p>
       <div class="build-bar" aria-hidden="true"><i style="width:${pctTime}%"></i></div>
       <ol class="phases">${phaseRuns().map((r) => {
         const now = todayKey >= r.start && todayKey <= r.end;

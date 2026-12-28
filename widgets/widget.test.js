@@ -100,12 +100,12 @@ test("fall reschedules use the website's derived IDs and move window", () => {
   assert.match(view.tomorrow, /2,800 yd swim/);
 });
 
-test("week zero excludes December; tomorrow crosses blocks and missing data is not zero", () => {
-  assert.match(trainingSummary(plan, "2026-12-31", []).tomorrow, /1.5 mi run/);
-  const ramp = trainingSummary(plan, "2027-01-01", null);
-  assert.deepEqual(ramp.rows.map((r) => r.target), [3800, 90, 1.5, 0]);
+test("week one starts Jan 4; the Jan 1-3 recovery gap has no plan and missing data is not zero", () => {
+  assert.equal(trainingSummary(plan, "2027-01-03", []), null);
+  const ramp = trainingSummary(plan, "2027-01-04", null);
+  assert.deepEqual(ramp.rows.map((r) => r.target), [8300, 225, 1.5, 2]);
   assert.ok(ramp.rows.every((r) => r.actual === null));
-  assert.equal(trainingSummary(plan, "2027-01-02", []).scene, "rest");
+  assert.equal(trainingSummary(plan, "2027-01-09", []).scene, "rest");
   assert.equal(trainingSummary(plan, "2027-05-30", []).scene, "race");
   assert.equal(trainingSummary(plan, "2027-05-31", []), null);
 });
@@ -292,7 +292,7 @@ test("the pasteable script imports locally, loads the website and survives faile
   currentDay = "2026-12-31";
   await run();
   assert.equal(rendered.url, `${site}fall-2026/`);
-  currentDay = "2027-01-01";
+  currentDay = "2027-01-04";
   await run();
   assert.equal(rendered.url, site);
 });

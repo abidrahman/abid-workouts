@@ -9,7 +9,7 @@ export const blockConfig = {
   title: '70.3 Victoria Prep',
   status: 'active', // 'active' | 'archived'
   userId: 'abid-primary',
-  startKey: '2027-01-01',
+  startKey: '2027-01-04',
   endKey: '2027-05-30',
   raceKey: '2027-05-30',
   activitiesUrl: 'https://raw.githubusercontent.com/abidrahman/abid-workouts/main/data/activities.json',

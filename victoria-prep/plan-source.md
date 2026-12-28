@@ -1,41 +1,40 @@
 # IRONMAN 70.3 Victoria — Training Plan
-**Fri Jan 1 → Sun May 30, 2027 · 21 weeks + 3-day on-ramp**
+**Mon Jan 4 → Sun May 30, 2027 · 21 weeks**
 
 <!-- Source of truth for /victoria-prep. Edit this file, then run `npm run victoria:plan` (also runs on `npm run build`). -->
 <!-- Day lines must keep the format: - **Mon Jan 4:** **Title** (details) **+** **Title 2** (details) -->
 
 
-Five-month build to IRONMAN 70.3 Victoria (May 30, 2027): aerobic, swim- and bike-led, deliberately low-run to protect the shins. Run fitness comes mostly from bike aerobic work + lower-leg strength + daily-ish mobility, not run mileage. Working numbers: CSS 1:45/100 yd · Bike Z2 104–140 W / 130–145 bpm, sweet spot 164–173 W (FTP ~190 W, retested Jan 5 and Apr 6) · Run easy ~9:30–10:15/mi. Indoor rides are on the gym Keiser bikes.
+Five-month build to IRONMAN 70.3 Victoria (May 30, 2027): aerobic, swim- and bike-led, deliberately low-run to protect the shins. Run fitness comes mostly from bike aerobic work + lower-leg strength + daily-ish mobility, not run mileage. Working numbers: CSS 1:45/100 yd · Bike Z2 104–140 W / 130–145 bpm, sweet spot 164–173 W (FTP ~190 W, retested Tue Jan 5 and Apr 6) · Run easy ~9:30–10:15/mi. Indoor rides are on the gym Keiser bikes.
 
 **Weekly shape:** Mon swim threshold + S-FULL-A (easy day after the long ride) · Tue Keiser tempo ride + short brick · Wed 50s swim + strength B · Thu long swim + easy ride · Fri easy/long run + M-RUN + optional technique swim · **Sat rest / active rest — hike or ski, easy, optional** (no structured training) · **Sun morning long ride: easy Z2, 3:00 by Jan 24, 3:30–4:00 from mid-Feb** (+ short brick off it mid-Mar–May). No midweek rest day.
 
 **Saturday and Sunday are interchangeable.** On weeks you ski or hike on Sunday instead, do the long ride on Saturday and treat Sunday as the active-rest day. On a swap week drop the brick off the long ride (Friday's long run is the day before) — no make-up.
 
-## 1. Summary totals (Jan 1 – May 30, race included)
+## 1. Summary totals (Jan 4 – May 30, race included)
 
 | Metric | Total |
 |---|---|
-| Days in plan | 150 |
-| Training days | 117 (incl. race day) |
-| Rest / active-rest days | 19 (every Saturday except travel/race weeks: hike or ski optional; plus Thu May 27 pre-race) |
+| Days in plan | 147 (21 full Mon–Sun weeks) |
+| Training days | 115 (incl. race day) |
+| Rest / active-rest days | 18 (every Saturday except travel/race weeks: hike or ski optional; plus Thu May 27 pre-race) |
 | Ski / travel days (active rest) | 14 (Japan Feb 19–Mar 1, Whistler Mar 26–28) |
-| Swims | **80** = 70 pool + 9 open water (Pine Lake ×8, Elk Lake ×1) + race swim |
-| Swim volume | ~173,412 yd (~99 mi) |
-| Bike rides | **55** = 2 FTP tests + 15 tempo + 20 long + 17 easy + race. **Goal: 15 outdoor** (long and easy rides can go outside; tracked in the app) |
-| Bike volume | ~97 h, ~1,560 mi (indoor miles estimated @ 16 mph). 15 rides of 3 h+ (first Jan 24), three 4-hour rides (Sun Mar 21, Apr 18, May 9). Peak week 6.5 h |
-| Runs | **44** = 19 Fri easy/long + 22 short brick runs + 2 standalone easy + race · ~122 mi total (~109 mi before race day) |
+| Swims | **78** = 68 pool + 9 open water (Pine Lake ×8, Elk Lake ×1) + race swim |
+| Swim volume | ~169,612 yd (~96 mi) |
+| Bike rides | **54** = 2 FTP tests + 15 tempo + 19 long + 17 easy + race. **Goal: 15 outdoor** (long and easy rides can go outside; tracked in the app) |
+| Bike volume | ~96 h, ~1,540 mi (indoor miles estimated @ 16 mph). 15 rides of 3 h+ (first Jan 24), three 4-hour rides (Sun Mar 21, Apr 18, May 9). Peak week 6.5 h |
+| Runs | **43** = 18 Fri easy/long + 22 short brick runs + 2 standalone easy + race · ~120 mi total (~107 mi before race day) |
 | Bricks (bike → run) | 22 + race (incl. the Sun May 16 race rehearsal: 3:00 bike + 3.5 mi run/walk) |
 | Strength sessions | 33 (+ M-RUN mobility after every run and on rest days) |
 | Optional extras (not counted) | 45–60 min spin if you can find a bike, or M-RUN, on ski trips (Japan Feb 23, 26 · Whistler Mar 27, 28) — no runs; skiing already loads the legs |
 
-1 run/week in January (Fri walk/run), 2/week in February–early March (Fri easy/long + a short Tue brick), then **3/week from Mar 8** in build/peak weeks: Tue brick · Fri easy/long · Sun ≤15-min brick off the long ride — never two run days back to back. The Sun brick is the droppable 3rd run mid-Mar–mid-Apr; from late April the Sun brick is the key one and Tue's becomes the droppable 3rd run. Down weeks and travel weeks stay at 2. Short frequent runs load the tibia better than one long run (bone responds to the first ~20 loading cycles, then needs rest), so weekly mileage only rises ~1.5 mi while frequency goes up. Long run caps at 7 mi (Fri May 7); the race half is run/walk, rehearsed Sun May 16 (3.5 mi run/walk off the race-sim ride). Prep running is ~40% lower than the original plan (~179 → ~109 mi); the time goes into longer rides (the bike is ~60% of race time, so it carries the aerobic load), a 2nd strength session in late April–May, and M-RUN mobility.
+1 run/week in January (Fri walk/run), 2/week in February–early March (Fri easy/long + a short Tue brick), then **3/week from Mar 8** in build/peak weeks: Tue brick · Fri easy/long · Sun ≤15-min brick off the long ride — never two run days back to back. The Sun brick is the droppable 3rd run mid-Mar–mid-Apr; from late April the Sun brick is the key one and Tue's becomes the droppable 3rd run. Down weeks and travel weeks stay at 2. Short frequent runs load the tibia better than one long run (bone responds to the first ~20 loading cycles, then needs rest), so weekly mileage only rises ~1.5 mi while frequency goes up. Long run caps at 7 mi (Fri May 7); the race half is run/walk, rehearsed Sun May 16 (3.5 mi run/walk off the race-sim ride). Prep running is ~40% lower than the original plan (~179 → ~107 mi); the time goes into longer rides (the bike is ~60% of race time, so it carries the aerobic load), a 2nd strength session in late April–May, and M-RUN mobility.
 
 ## 2. Weekly stats
 
 | Wk | Dates | Phase | Swim yd | Bike h (≈mi) | Run mi | Long run | Long ride | Str | Notes |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
-| 0 | Jan 1–3 | On-ramp | 3,800 | 1.5 (≈24) | 1.5 | 1.5 mi | 1:30 (≈24) | 0 | Partial week (Fri–Sun). Dec 28–31 swims from the fall block keep the 6k streak alive. First run since Dec 16: walk/run restart (Fri). Sat Jan 2 is the first Saturday rest/active-rest day; long ride Sun Jan 3 |
-| 1 | Jan 4–10 | Base 1 | 8,300 | 3.8 (≈60) | 2.0 | 2.0 mi | 2:00 (≈32) | 2 | FTP retest Tue (due first week of Jan). All bike zones re-cut from it. January = 1 run/wk (Fri walk/run), no bricks. 3 rides/wk from here (Thu easy ride added); long rides are easy Z2 |
+| 1 | Jan 4–10 | Base 1 | 8,300 | 3.8 (≈60) | 1.5 | 1.5 mi | 2:00 (≈32) | 2 | Fresh start Mon Jan 4 (Dec 28–Jan 3 is a self-directed recovery week: ~6,000 yd swim, 1–2 rides, 1–2 lifts, no runs). FTP retest Tue. First run since Dec 16: walk/run restart (Fri). All bike zones re-cut from it. January = 1 run/wk (Fri walk/run), no bricks. 3 rides/wk from here (Thu easy ride added); long rides are easy Z2 |
 | 2 | Jan 11–17 | Base 1 | 8,600 | 4.8 (≈76) | 2.0 | 2.0 mi | 2:30 (≈40) | 2 | Tue tempo +15 min replaces the brick |
 | 3 | Jan 18–24 | Base 1 | 9,000 | 5.3 (≈84) | 2.5 | 2.5 mi | 3:00 (≈48) | 2 | First 3-hour ride (Sun Jan 24, indoor, easy Z2) |
 | 4 | Jan 25–31 | Recovery | 7,600 | 3.0 (≈48) | 2.0 | 2.0 mi | 2:00 (≈32) | 1 | Down week: ~20% less volume, 1 strength session |
@@ -77,21 +76,14 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 
 **Legend:** *S-FULL-A* = RDL, single-leg RDL, pull-ups, single-leg straight-knee calf raise (slow, heavy, 3×10–12), tibialis raises, straight-arm pulldown. *S-FULL-B* = Smith Bulgarian split squat, step-ups, single-leg bent-knee calf raise + seated soleus raise, tib raises, hip airplanes / banded abduction, Copenhagen plank, push-ups (*lite* = 30-min lower-leg/core version). From March, add low pogo hops 2×10 to either session only if the shins are quiet. *M-RUN* (~15–20 min) = calf + soleus stretch, tibialis anterior stretch, couch/hip-flexor stretch, hamstrings, foot doming / toe yoga, foam roll calves, quads and glutes (not on the shin bone). *Brick run* = easy (~9:30–10:00/mi) straight off the bike, short quick stride, orthotics in — shins talk → walk it in. *Long run* = easy ~9:30–10:15/mi on soft surface (Sammamish River Trail / Marymoor), walk 1 min every 2 mi allowed. Bike Z2 = 104–140 W / 130–145 bpm. CSS = 1:45/100 yd.
 
-### Week 0 · Fri Jan 1 – Sun Jan 3 · On-ramp
-*3,800 yd swim · 1.5 h bike · 1.5 mi run · 0 strength*
-
-- **Fri Jan 1:** **Run — walk/run 1.5 mi** (Restart after the Dec pause: 5 × (3 min easy jog / 1 min walk), flat soft surface, orthotics in. Pass = shins quiet the next morning. Then M-RUN 15 min) **+** **Swim — long continuous 2,600 yd** (WU 300 · 2,100 continuous @ 1:55–2:00 (bilateral) · CD 200)
-- **Sat Jan 2:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
-- **Sun Jan 3:** **Bike — long ride 1:30 (≈24 mi)** (New-year on-ramp: easy Z2 104–140 W. Note avg HR at 130 W — the baseline for aerobic drift) **+** **Swim — technique / tools 1,200 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
-
 ### Week 1 · Mon Jan 4 – Sun Jan 10 · Base 1
-*8,300 yd swim · 3.8 h bike · 2.0 mi run · 2 strength*
+*8,300 yd swim · 3.8 h bike · 1.5 mi run · 2 strength*
 
 - **Mon Jan 4:** **Swim — CSS pyramid 2,400 yd** (WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) · CD 200) **+** **S-FULL-A** (40–45 min)
 - **Tue Jan 5:** **Bike — FTP test (Keiser) 1:00 (≈16 mi)** (FTP RETEST (Keiser): WU 20 incl. 3 × 1 min high cadence · 5 min hard · 10 easy · 20-min all-out · CD. FTP = 95% of 20-min avg; re-cut all zones)
 - **Wed Jan 6:** **Swim — 50s intervals 2,000 yd** (WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
 - **Thu Jan 7:** **Swim — long continuous 2,600 yd** (WU 300 · 2,100 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 45 min (≈12 mi)** (Easy Z2 104–140 W, cadence 85–95)
-- **Fri Jan 8:** **Run — walk/run 2.0 mi** (5 × (4 min easy jog / 1 min walk), flat soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,300 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
+- **Fri Jan 8:** **Run — walk/run 1.5 mi** (First run since Dec 16 — restart: 5 × (3 min easy jog / 1 min walk), flat soft surface, orthotics in. Pass = shins quiet the next morning. Then M-RUN 15 min) **+** **Swim — technique / tools 1,300 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Jan 9:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
 - **Sun Jan 10:** **Bike — long ride 2:00 (≈32 mi)** (Easy Z2 104–140 W, last 20 min at top of Z2. Fuel 40–60 g carbs/hr, building to 60–80 g by April)
 
@@ -102,7 +94,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 - **Tue Jan 12:** **Bike — tempo (Keiser) 1:15 (≈20 mi)** (WU 15 · 2 × 12 min sweet spot 164–173 W (5 min easy between) · rest Z2 104–140 W)
 - **Wed Jan 13:** **Swim — 50s intervals 2,100 yd** (WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
 - **Thu Jan 14:** **Swim — long continuous 2,700 yd** (WU 300 · 2,200 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Easy Z2 104–140 W, single-leg drills)
-- **Fri Jan 15:** **Run — walk/run 2.0 mi** (3 × (7 min easy jog / 1 min walk), flat soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,300 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
+- **Fri Jan 15:** **Run — walk/run 2.0 mi** (5 × (4 min easy jog / 1 min walk), flat soft surface. Then M-RUN 15 min) **+** **Swim — technique / tools 1,300 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Jan 16:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
 - **Sun Jan 17:** **Bike — long ride 2:30 (≈40 mi)** (Easy Z2 104–140 W, morning. Fuel 40–60 g carbs/hr, building to 60–80 g by April)
 
@@ -113,7 +105,7 @@ Wk 21 includes the race (1.2 mi swim / 56 mi bike / 13.1 mi run; bike time assum
 - **Tue Jan 19:** **Bike — tempo (Keiser) 1:15 (≈20 mi)** (WU 15 · 3 × 10 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W)
 - **Wed Jan 20:** **Swim — 50s intervals 2,200 yd** (WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200) **+** **S-FULL-B** (40–45 min)
 - **Thu Jan 21:** **Swim — long continuous 2,800 yd** (WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200) **+** **Bike — easy ride 1:00 (≈16 mi)** (Easy Z2 104–140 W, single-leg drills)
-- **Fri Jan 22:** **Run — easy 2.5 mi** (Continuous easy jog if the last two were pain-free; otherwise keep the 1-min walk breaks. Then M-RUN 15 min) **+** **Swim — technique / tools 1,400 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
+- **Fri Jan 22:** **Run — easy 2.5 mi** (3 × (7 min easy jog / 1 min walk); go continuous if the last two were pain-free. Then M-RUN 15 min) **+** **Swim — technique / tools 1,400 yd** (drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional)
 - **Sat Jan 23:** **Rest / active rest — hike or ski, easy, optional** (No structured training. An easy hike or ski counts as active rest, not a workout; keep it conversational, the long ride is tomorrow. Otherwise rest + M-RUN 15–20 min. Skiing Sunday instead? Swap: long ride today)
 - **Sun Jan 24:** **Bike — long ride 3:00 (≈48 mi)** (First 3-hour ride: easy Z2 104–140 W, morning. Drink every 15 min, eat every 20. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed)
 

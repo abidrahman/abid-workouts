@@ -50,7 +50,9 @@ export const OUTDOOR_RIDE_GOAL = 15;
 export const OUTDOOR_WINDOW_START = '2027-03-01';
 
 export const KEY_DATES = [
+  ['2027-01-04', 'Plan starts · Week 1'],
   ['2027-01-05', 'FTP retest #1'],
+  ['2027-01-08', 'First run back (walk/run restart)'],
   ['2027-02-08', 'CSS retest #1'],
   ['2027-02-19', 'Japan ski trip (→ Mar 1)'],
   ['2027-03-02', 'Outdoor-ride window opens (goal: 15 outside by race day)'],

@@ -28,7 +28,7 @@ instead of steps 1–2, then run the imported script. Use only one copy.
 ## Widget taps
 
 **Large:** opens the [fall archive](https://abidrahman.github.io/abid-workouts/fall-2026/)
-through December 31. The first widget refresh on or after January 1, 2027
+until the Victoria plan starts. The first widget refresh on or after Monday, January 4, 2027
 (local time) switches it to [Victoria](https://abidrahman.github.io/abid-workouts/)
 automatically. iOS may not refresh it at midnight.
 
