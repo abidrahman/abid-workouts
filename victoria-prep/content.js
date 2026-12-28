@@ -73,8 +73,8 @@ export const WEEKLY_SHAPE = {
     ['Mon', 'Threshold swim + S-FULL-A (easy day after the long ride)'],
     ['Tue', 'Keiser tempo ride + short brick'],
     ['Wed', '50s swim + S-FULL-B'],
-    ['Thu', 'Long swim + easy ride'],
-    ['Fri', 'Easy / long run + M-RUN (+ optional technique swim)'],
+    ['Thu', 'Technique / tools swim (optional) + easy ride'],
+    ['Fri', 'Easy / long run + M-RUN + long swim'],
     ['Sat', 'Rest / active rest — hike or ski, easy, optional'],
     ['Sun', 'Long ride in the morning (+ short brick from mid-March)'],
   ],
@@ -83,7 +83,7 @@ export const WEEKLY_SHAPE = {
 
 export const GUARDRAILS = [
   ['Shins', 'Low-run plan: 1 run/wk in January, 2/wk Feb–early Mar, max 3/wk from Mar 8 (two are always ~15-min bricks; the 3rd run only happens if the last one left the shins quiet). Long run grows ≤0.5 mi/wk and caps at 7 mi. Any run can swap for equal-time Keiser, stairmaster or ski erg — never make it up later. Pain that changes your gait or soreness the next morning → skip the next run. Orthotics + soft surface for every run.'],
-  ['Swim streak', 'Mon + Wed + Thu clear ~6,000 yd in most weeks. The Friday technique swim is the first to drop. Japan week (Wk 8) is a planned pause.'],
+  ['Swim streak', 'Mon + Wed + Fri clear ~6,000 yd in most weeks. The Thursday technique swim is the first to drop. Japan week (Wk 8) is a planned pause.'],
   ['Strength + mobility', '2×/wk through Wk 19 (S-FULL-B becomes a 30-min lite version from March), 1× in down weeks and taper. Last session Mon May 17. M-RUN after every run and on Saturday rest days — this replaces the run mileage.'],
   ['Fuelling', 'Practise race nutrition on every ride ≥ 2 h. Build to 60–80 g carbs/hr by April.'],
   ['Weekend swap', 'Saturday is rest / active rest: an easy hike or ski is welcome but optional, and not a workout. Long ride Sunday morning. Skiing or hiking Sunday instead? Swap: long ride Saturday, drop the brick off it (Friday’s run is the day before). Big leg day on Saturday → trim Sunday’s ride by up to 30 min.'],

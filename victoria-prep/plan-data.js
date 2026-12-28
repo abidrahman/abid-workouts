@@ -484,15 +484,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-07",
-   "title": "Swim — long continuous 2,600 yd",
-   "label": "long continuous 2,600 yd",
+   "title": "Swim — technique / tools 1,300 yd",
+   "label": "technique / tools 1,300 yd",
    "category": "swim",
-   "details": "WU 300 · 2,100 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 2600,
-     "minutes": 62
+     "yards": 1300,
+     "minutes": 31
     }
    ],
    "flags": {
@@ -500,7 +500,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-01-07-swim",
@@ -556,15 +556,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-08",
-   "title": "Swim — technique / tools 1,300 yd",
-   "label": "technique / tools 1,300 yd",
+   "title": "Swim — long continuous 2,600 yd",
+   "label": "long continuous 2,600 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,100 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1300,
-     "minutes": 31
+     "yards": 2600,
+     "minutes": 62
     }
    ],
    "flags": {
@@ -572,7 +572,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-01-08-swim",
@@ -740,15 +740,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-14",
-   "title": "Swim — long continuous 2,700 yd",
-   "label": "long continuous 2,700 yd",
+   "title": "Swim — technique / tools 1,300 yd",
+   "label": "technique / tools 1,300 yd",
    "category": "swim",
-   "details": "WU 300 · 2,200 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 2700,
-     "minutes": 65
+     "yards": 1300,
+     "minutes": 31
     }
    ],
    "flags": {
@@ -756,7 +756,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-01-14-swim",
@@ -812,15 +812,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-15",
-   "title": "Swim — technique / tools 1,300 yd",
-   "label": "technique / tools 1,300 yd",
+   "title": "Swim — long continuous 2,700 yd",
+   "label": "long continuous 2,700 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,200 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1300,
-     "minutes": 31
+     "yards": 2700,
+     "minutes": 65
     }
    ],
    "flags": {
@@ -828,7 +828,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-01-15-swim",
@@ -996,15 +996,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-21",
-   "title": "Swim — long continuous 2,800 yd",
-   "label": "long continuous 2,800 yd",
+   "title": "Swim — technique / tools 1,400 yd",
+   "label": "technique / tools 1,400 yd",
    "category": "swim",
-   "details": "WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 2800,
-     "minutes": 67
+     "yards": 1400,
+     "minutes": 34
     }
    ],
    "flags": {
@@ -1012,7 +1012,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-01-21-swim",
@@ -1068,15 +1068,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-22",
-   "title": "Swim — technique / tools 1,400 yd",
-   "label": "technique / tools 1,400 yd",
+   "title": "Swim — long continuous 2,800 yd",
+   "label": "long continuous 2,800 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1400,
-     "minutes": 34
+     "yards": 2800,
+     "minutes": 67
     }
    ],
    "flags": {
@@ -1084,7 +1084,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-01-22-swim",
@@ -1229,15 +1229,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-28",
-   "title": "Swim — long continuous 2,400 yd",
-   "label": "long continuous 2,400 yd",
+   "title": "Swim — technique / tools 1,200 yd",
+   "label": "technique / tools 1,200 yd",
    "category": "swim",
-   "details": "WU 300 · 1,900 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 2400,
-     "minutes": 58
+     "yards": 1200,
+     "minutes": 29
     }
    ],
    "flags": {
@@ -1245,7 +1245,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-01-28-swim",
@@ -1277,15 +1277,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-01-29",
-   "title": "Swim — technique / tools 1,200 yd",
-   "label": "technique / tools 1,200 yd",
+   "title": "Swim — long continuous 2,400 yd",
+   "label": "long continuous 2,400 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 1,900 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1200,
-     "minutes": 29
+     "yards": 2400,
+     "minutes": 58
     }
    ],
    "flags": {
@@ -1293,7 +1293,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-01-29-swim",
@@ -1485,15 +1485,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-04",
-   "title": "Swim — long continuous 2,800 yd",
-   "label": "long continuous 2,800 yd",
+   "title": "Swim — technique / tools 1,400 yd",
+   "label": "technique / tools 1,400 yd",
    "category": "swim",
-   "details": "WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 2800,
-     "minutes": 67
+     "yards": 1400,
+     "minutes": 34
     }
    ],
    "flags": {
@@ -1501,7 +1501,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-02-04-swim",
@@ -1557,15 +1557,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-05",
-   "title": "Swim — technique / tools 1,400 yd",
-   "label": "technique / tools 1,400 yd",
+   "title": "Swim — long continuous 2,800 yd",
+   "label": "long continuous 2,800 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1400,
-     "minutes": 34
+     "yards": 2800,
+     "minutes": 67
     }
    ],
    "flags": {
@@ -1573,7 +1573,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-02-05-swim",
@@ -1765,15 +1765,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-11",
-   "title": "Swim — long continuous 3,000 yd",
-   "label": "long continuous 3,000 yd",
+   "title": "Swim — technique / tools 1,400 yd",
+   "label": "technique / tools 1,400 yd",
    "category": "swim",
-   "details": "WU 300 · 2,500 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 3000,
-     "minutes": 72
+     "yards": 1400,
+     "minutes": 34
     }
    ],
    "flags": {
@@ -1781,7 +1781,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-02-11-swim",
@@ -1837,15 +1837,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-02-12",
-   "title": "Swim — technique / tools 1,400 yd",
-   "label": "technique / tools 1,400 yd",
+   "title": "Swim — long continuous 3,000 yd",
+   "label": "long continuous 3,000 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,500 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1400,
-     "minutes": 34
+     "yards": 3000,
+     "minutes": 72
     }
    ],
    "flags": {
@@ -1853,7 +1853,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-02-12-swim",
@@ -2409,15 +2409,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-04",
-   "title": "Swim — long continuous 2,400 yd",
-   "label": "long continuous 2,400 yd",
+   "title": "Swim — technique / tools 1,200 yd",
+   "label": "technique / tools 1,200 yd",
    "category": "swim",
-   "details": "WU 300 · 1,900 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 2400,
-     "minutes": 58
+     "yards": 1200,
+     "minutes": 29
     }
    ],
    "flags": {
@@ -2425,7 +2425,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-03-04-swim",
@@ -2480,15 +2480,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-05",
-   "title": "Swim — technique / tools 1,200 yd",
-   "label": "technique / tools 1,200 yd",
+   "title": "Swim — long continuous 2,400 yd",
+   "label": "long continuous 2,400 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 1,900 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1200,
-     "minutes": 29
+     "yards": 2400,
+     "minutes": 58
     }
    ],
    "flags": {
@@ -2496,7 +2496,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-03-05-swim",
@@ -2688,15 +2688,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-11",
-   "title": "Swim — long continuous 3,000 yd",
-   "label": "long continuous 3,000 yd",
+   "title": "Swim — technique / tools 1,400 yd",
+   "label": "technique / tools 1,400 yd",
    "category": "swim",
-   "details": "WU 300 · 2,500 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 3000,
-     "minutes": 72
+     "yards": 1400,
+     "minutes": 34
     }
    ],
    "flags": {
@@ -2704,7 +2704,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-03-11-swim",
@@ -2760,15 +2760,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-12",
-   "title": "Swim — technique / tools 1,400 yd",
-   "label": "technique / tools 1,400 yd",
+   "title": "Swim — long continuous 3,000 yd",
+   "label": "long continuous 3,000 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,500 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1400,
-     "minutes": 34
+     "yards": 3000,
+     "minutes": 72
     }
    ],
    "flags": {
@@ -2776,7 +2776,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-03-12-swim",
@@ -2992,15 +2992,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-18",
-   "title": "Swim — long continuous 3,200 yd",
-   "label": "long continuous 3,200 yd",
+   "title": "Swim — technique / tools 1,500 yd",
+   "label": "technique / tools 1,500 yd",
    "category": "swim",
-   "details": "WU 300 · 2,700 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 3200,
-     "minutes": 77
+     "yards": 1500,
+     "minutes": 36
     }
    ],
    "flags": {
@@ -3008,7 +3008,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-03-18-swim",
@@ -3064,15 +3064,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-03-19",
-   "title": "Swim — technique / tools 1,500 yd",
-   "label": "technique / tools 1,500 yd",
+   "title": "Swim — long continuous 3,200 yd",
+   "label": "long continuous 3,200 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,700 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1500,
-     "minutes": 36
+     "yards": 3200,
+     "minutes": 77
     }
    ],
    "flags": {
@@ -3080,7 +3080,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-03-19-swim",
@@ -3550,15 +3550,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-01",
-   "title": "Swim — long continuous 3,200 yd",
-   "label": "long continuous 3,200 yd",
+   "title": "Swim — technique / tools 1,500 yd",
+   "label": "technique / tools 1,500 yd",
    "category": "swim",
-   "details": "WU 300 · 2,700 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 3200,
-     "minutes": 77
+     "yards": 1500,
+     "minutes": 36
     }
    ],
    "flags": {
@@ -3566,7 +3566,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-04-01-swim",
@@ -3622,15 +3622,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-02",
-   "title": "Swim — technique / tools 1,500 yd",
-   "label": "technique / tools 1,500 yd",
+   "title": "Swim — long continuous 3,200 yd",
+   "label": "long continuous 3,200 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,700 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1500,
-     "minutes": 36
+     "yards": 3200,
+     "minutes": 77
     }
    ],
    "flags": {
@@ -3638,7 +3638,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-04-02-swim",
@@ -3854,15 +3854,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-08",
-   "title": "Swim — long continuous 3,300 yd",
-   "label": "long continuous 3,300 yd",
+   "title": "Swim — technique / tools 1,500 yd",
+   "label": "technique / tools 1,500 yd",
    "category": "swim",
-   "details": "WU 300 · 2,800 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 3300,
-     "minutes": 79
+     "yards": 1500,
+     "minutes": 36
     }
    ],
    "flags": {
@@ -3870,7 +3870,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-04-08-swim",
@@ -3926,15 +3926,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-09",
-   "title": "Swim — technique / tools 1,500 yd",
-   "label": "technique / tools 1,500 yd",
+   "title": "Swim — long continuous 3,300 yd",
+   "label": "long continuous 3,300 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,800 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1500,
-     "minutes": 36
+     "yards": 3300,
+     "minutes": 79
     }
    ],
    "flags": {
@@ -3942,7 +3942,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-04-09-swim",
@@ -4158,15 +4158,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-15",
-   "title": "Swim — long continuous 3,400 yd",
-   "label": "long continuous 3,400 yd",
+   "title": "Swim — technique / tools 1,500 yd",
+   "label": "technique / tools 1,500 yd",
    "category": "swim",
-   "details": "WU 300 · 2,900 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 3400,
-     "minutes": 82
+     "yards": 1500,
+     "minutes": 36
     }
    ],
    "flags": {
@@ -4174,7 +4174,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-04-15-swim",
@@ -4230,15 +4230,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-16",
-   "title": "Swim — technique / tools 1,500 yd",
-   "label": "technique / tools 1,500 yd",
+   "title": "Swim — long continuous 3,400 yd",
+   "label": "long continuous 3,400 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,900 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1500,
-     "minutes": 36
+     "yards": 3400,
+     "minutes": 82
     }
    ],
    "flags": {
@@ -4246,7 +4246,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-04-16-swim",
@@ -4439,15 +4439,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-22",
-   "title": "Swim — long continuous 2,600 yd",
-   "label": "long continuous 2,600 yd",
+   "title": "Swim — technique / tools 1,200 yd",
+   "label": "technique / tools 1,200 yd",
    "category": "swim",
-   "details": "WU 300 · 2,100 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
    "parts": [
     {
      "cat": "swim",
-     "yards": 2600,
-     "minutes": 62
+     "yards": 1200,
+     "minutes": 29
     }
    ],
    "flags": {
@@ -4455,7 +4455,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": false,
+    "optional": true,
     "locked": false
    },
    "id": "2027-04-22-swim",
@@ -4487,15 +4487,15 @@ export const planData = {
   },
   {
    "dateKey": "2027-04-23",
-   "title": "Swim — technique / tools 1,200 yd",
-   "label": "technique / tools 1,200 yd",
+   "title": "Swim — long continuous 2,600 yd",
+   "label": "long continuous 2,600 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 300 · 2,100 continuous @ 1:55–2:00 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
-     "yards": 1200,
-     "minutes": 29
+     "yards": 2600,
+     "minutes": 62
     }
    ],
    "flags": {
@@ -4503,7 +4503,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-04-23-swim",
@@ -4770,7 +4770,7 @@ export const planData = {
    "title": "Swim — long aerobic (pool) 2,500 yd",
    "label": "long aerobic (pool) 2,500 yd",
    "category": "swim",
-   "details": "WU 300 · 2,000 continuous @ 1:55–2:00 with a sighting lift every 6th length · CD 200. Covers the long swim lost to OWS on Thu",
+   "details": "WU 300 · 2,000 continuous @ 1:55–2:00 with a sighting lift every 6th length · CD 200. The usual Friday long swim, with sighting practice",
    "parts": [
     {
      "cat": "swim",
