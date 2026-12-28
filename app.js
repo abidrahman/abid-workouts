@@ -81,9 +81,9 @@ const calendarCategoryDisplayLabels = {
 const calendarMilestones = {
   swim: { dateKey: "2026-12-31", label: "2,000 yd continuous" },
   run: { dateKey: blockMeta.raceDateKey, label: "Reindeer Romp 5 mi" },
-  bike: { dateKey: "2026-12-31", label: "winter base complete" },
+  bike: { dateKey: blockMeta.endDateKey, label: "winter base complete" },
   strength: { dateKey: blockMeta.raceDateKey, label: "Reindeer Romp 5 mi" },
-  cardio: { dateKey: "2026-12-31", label: "winter base complete" },
+  cardio: { dateKey: blockMeta.endDateKey, label: "winter base complete" },
   mobility: { dateKey: blockMeta.raceDateKey, label: "Reindeer Romp 5 mi" },
   default: { dateKey: blockMeta.raceDateKey, label: "Reindeer Romp 5 mi" },
 };

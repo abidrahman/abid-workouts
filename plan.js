@@ -1,5 +1,5 @@
 /**
- * plan.js — Fall 2026 training block (Sep 21 → Dec 31, 2026)
+ * plan.js — Fall 2026 training block (Sep 21, 2026 → Jan 3, 2027)
  *
  * Block intent
  * ------------
@@ -49,7 +49,7 @@
 export const blockMeta = {
   name: "Fall 2026 Base",
   startDateKey: "2026-09-21",
-  endDateKey: "2026-12-31",
+  endDateKey: "2027-01-03",
   raceDateKey: "2026-12-05",
   raceName: "Redmond Reindeer Romp 5 mile",
   bodyWeightKg: 72.6,
@@ -278,7 +278,7 @@ export const phases = [
       "Florida and North Carolina. Swims are front-loaded in Seattle Mon–Wed to protect the 6,000 yd streak, then the trip is run- and bodyweight-led until the North Carolina gym restores a normal week.",
   },
   {
-    date: "Dec 21 – Dec 31",
+    date: "Dec 21 – Jan 3",
     title: "Winter base → January on-ramp",
     detail:
       "Edmonton through Dec 28 with full gym access, then home. Rebuild the rhythm, close the block with a final CSS test back in the home pool, and hand a clean aerobic base to the Victoria 70.3 build.",
@@ -286,7 +286,7 @@ export const phases = [
 ];
 
 export const weekTargets = [
-  { value: "15", label: "weeks, Sep 21 → Dec 31" },
+  { value: "15", label: "weeks, Sep 21 → Jan 3" },
   { value: "4", label: "swims per week (was 3)" },
   { value: "6,200→9,500", label: "weekly swim yards" },
   { value: "5–10", label: "weekly run km (3–6 mi) from Nov" },
@@ -579,7 +579,7 @@ export const runRamp = [
   { week: "Week 12", dates: "Dec 7–13", runs: "2", volume: "9 km", longRun: "5 km", note: "Florida. Easy mornings in Orlando and Miami, nothing structured." },
   { week: "Week 13", dates: "Dec 14–20", runs: "2", volume: "10 km", longRun: "6 km", note: "North Carolina, then home. Hold — no ramp until January." },
   { week: "Week 14", dates: "Dec 21–27", runs: "2", volume: "10 km", longRun: "6 km", note: "Edmonton. Holiday gym hours — check before planning." },
-  { week: "Week 15", dates: "Dec 28–31", runs: "2", volume: "10 km", longRun: "6 km", note: "Close the block with ~6 mi/wk of quiet shins — the floor the January marathon/70.3 base builds on." },
+  { week: "Week 15", dates: "Dec 28–Jan 3", runs: "2", volume: "10 km", longRun: "6 km", note: "Close the block with ~6 mi/wk of quiet shins — the floor the January marathon/70.3 base builds on." },
 ];
 
 export const lowerLegProtocol = [
@@ -1953,41 +1953,46 @@ export const planWeeks = [
     phase: "winterbase",
     theme: "Close the block",
     focus:
-      "A short four-day week to finish. Fly home Monday, retest CSS on Tuesday in your home pool — the same water as Weeks 1 and 8, so the numbers are comparable — then close out easy and start the Victoria build in January knowing exactly what fifteen weeks bought you.",
-    travel: "Fly Edmonton → Seattle Mon Dec 28 · home Dec 29–31",
-    // Four-day close-out week (Mon–Thu) with a travel Monday. The weekly strength and
-    // bike minimums do not apply. Runs paused until Jan 1 (shins).
-    relaxed: ["strength", "bike", "run"],
+      "Bridge week into the Victoria build (Mon Jan 4). Retest CSS on Tuesday in your home pool — the same water as Weeks 1 and 8, so the numbers are comparable — and that result sets January's swim paces. Two full-body lifts, one longer ride, three swims (6,400 yd keeps the 6k streak), a ski day and a true rest day. Still no running; the restart is Fri Jan 8.",
+    travel: "Home in Seattle all week",
+    // Bridge week (Mon Dec 28 – Sun Jan 3) set by Abid: two lifts, one ride, a ski day
+    // and active rest. Runs paused until Jan 8 (shins); Saturday is a ski day, not the flex slot.
+    relaxed: ["strength", "bike", "run", "mobility", "weekend"],
     days: {
       "2026-12-28": [
-        swim(1400, "Technique swim (short)", (yards) => `${TECH_SWIM_NOTE(yards)} Travel day home — swim in Edmonton before the flight if the timing works. Easy and technical only; tomorrow is the CSS test. If the flight makes it awkward, drop it.`),
-        mobility("15 min", "Travel mobility — calves, hips, thoracic. Do it at the gate."),
+        strength("S-FULL-A", "Full body A. Log the RDL and split squat loads next to the Week 1 numbers. Keep it crisp, not to failure — tomorrow is the CSS test."),
+        cardio("30 min", "Stairmaster — easy aerobic", "After the lift. HR ≤145, steady step rate, full foot on each step, no hands on the rails. Swap to an easy spin or the ski erg if the shins or calves tighten."),
       ],
       "2026-12-29": [
         swim(
           1600,
           "Swim — FINAL CSS TEST (400 + 200 TT)",
-          "Moved from Monday so it happens in your home pool. Same protocol as Weeks 1 and 8. Warm-up 400, build 4 × 50, 400 all-out, 5 min rest, 200 all-out, cool-down 400. This is the block's headline number. Compare all three tests side by side — Week 1, Week 8, and today.",
+          "Same protocol as Weeks 1 and 8, in the home pool. Warm-up 400, build 4 × 50, 400 all-out, 5 min rest, 200 all-out, cool-down 400. This is the block's headline number and it sets the Victoria swim paces. Compare all three tests side by side — Week 1, Week 8, and today. Swim only today.",
         ),
-        strength("S-FULL-A", "Last full-body session of the year. Log the RDL and split squat loads next to the Week 1 numbers."),
       ],
       "2026-12-30": [
-        cardio("30–40 min", "Stairmaster — easy aerobic", "Replaces the easy run (runs paused until Jan 1). HR ≤145, steady step rate, no hands on the rails. Swap to the ski erg if the shins or calves tighten."),
         swim(
-          2000,
+          2200,
           "Swim — speed",
           "Warm-up 300. Drill 400 as 8 × 50, each drill twice: 6-1-6 / closed-fist / sighting / breaststroke timing. Fins throughout; snorkel off for 6-1-6, sighting and breaststroke timing. Main: 20 × 50 on 1:10 alternating — fast ones at 52–54 s, easy ones around 60 s (≥10 s rest every rep). Then 200 breaststroke continuous. Cool-down 300.",
         ),
-        mobility("15 min", MOBILITY_CORE),
+        bike("90 min", "Spin bike — endurance Z2", "Steady Z2 the whole way: 130–145 bpm, ~115–140 W, cadence 85–95. Swim first or ride first — whichever the day allows; if you ride after the swim, keep the first 10 min very easy. Practise fuelling: a bottle of carb drink or a gel every 30–40 min. A 5-min off-bike break mid-ride is fine."),
       ],
       "2026-12-31": [
-        bike("50–60 min", "Spin bike — endurance Z2", "Replaces the long run (runs paused until Jan 1). Steady Z2, 130–145 bpm (~120–140 W), cadence 85–95. The last ride of the block — keep it easy; the run restart in January is what matters next."),
         swim(
           2600,
           "Swim — long aerobic 2,000",
-          "Warm-up 300. Main: 2,000 continuous at the new aerobic pace. Cool-down 300. Fifteen weeks ago a 1,000 was the long swim. Finish the year with double it.",
+          "Warm-up 300. Main: 2,000 continuous at the new aerobic pace. Cool-down 300. Fifteen weeks ago a 1,000 was the long swim. Finish the year with double it. Swim only today.",
         ),
-        mobility("25 min", "Final mobility session of the block. Then step on the scale, log the CSS and lift numbers, and plan the January build — 70.3 base, a possible 2027 marathon, and the FTP retest in week one."),
+      ],
+      "2027-01-01": [
+        strength("S-FULL-B", "Full body B to open the year. Give the calf raises, tibialis raises and single-leg work full attention — they are what makes the Jan 8 run restart stick. Check holiday hours; swap to the home gym if the main gym is closed."),
+      ],
+      "2027-01-02": [
+        hike("Half or full day", "Ski day", "Downhill or cross-country — easy, social, no agenda. Fuel and hydrate like a long ride. Warm up the calves before the first run and stop if the shins or anterior compartment tighten in the boots."),
+      ],
+      "2027-01-03": [
+        mobility("20–30 min", "Active rest. A relaxed walk if you feel like it, then ankle dorsiflexion (knee-to-wall), calf and soleus stretch, hip flexors, thoracic rotation and 3 × 20 tibialis raises. Then step on the scale, log the CSS and lift numbers, and get ready for Week 1 of the Victoria build tomorrow.", "Active rest — walk + mobility"),
       ],
     },
   },

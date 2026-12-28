@@ -1,6 +1,6 @@
 // Prints the planned training around a date for the local AI coach (/coach).
 // Usage: node scripts/coach-context.mjs [YYYY-MM-DD] [--back N] [--ahead N]
-// Reads the fall block (plan.js, through Dec 31 2026) and the Victoria block
+// Reads the fall block (plan.js, through Sun Jan 3 2027) and the Victoria block
 // (victoria-prep/plan-data.js, from Mon Jan 4 2027). Output is markdown for the agent.
 
 const args = process.argv.slice(2);
