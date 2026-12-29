@@ -4,7 +4,7 @@ import { runInNewContext } from "node:vm";
 import { buildWidget } from "../scripts/build-widget.mjs";
 import { generateVictoriaPlan } from "../scripts/build-victoria-plan.mjs";
 import { makeWidgetPlan } from "../scripts/widget-plan.mjs";
-import { activityLog, dailyMetrics, healthSummary, mergeCalories, mergeHealth, trainingSummary } from "./model.js";
+import { activityLog, dailyMetrics, healthSummary, mergeCalories, mergeHealth, trainingSummary, weekboardSummary } from "./model.js";
 import { applyEdits, checkPlan, scheduleEdits, site } from "./schedule.js";
 
 const { data } = await generateVictoriaPlan({ write: false });
@@ -29,14 +29,55 @@ test("actuals, weekly targets and tonight's markers are three different quantiti
   const log = activityLog([...activities, activities[0]].reverse(), today);
   const view = trainingSummary(plan, today, log);
   assert.deepEqual(view.rows.map((r) => [Math.round(r.actual), r.planned, r.target]), [
-    [8300, 8300, 9800], [90, 150, 390], [2, 2, 9.5], [2, 2, 2],
+    [8300, 6400, 9800], [90, 150, 390], [2, 2, 9.5], [2, 2, 2],
   ]);
   assert.equal(view.scene, "bike");
   assert.equal(view.detail, "60 min · Zone 2 · 104–140 W");
-  assert.match(view.tomorrow, /6 mi run.*1,500 yd swim \(opt\.\)/);
+  assert.match(view.tomorrow, /6 mi run.*3,400 yd swim/);
   assert.match(view.progress, /^7 of 8/);
   assert.match(view.bricks, /^1 of 2/);
   assert.equal(trainingSummary(plan, today, [...log, { date: today, sport: "bike", amount: 65 }]).scene, "rest");
+
+  const board = weekboardSummary(plan, today, log);
+  assert.deepEqual([board.complete, board.due, board.duration, board.next], [7, 8, "13h 16m", "Easy ride"]);
+  assert.equal(board.caption, "incl. optional");
+  assert.equal(board.days.length, 7);
+  assert.deepEqual(board.days.filter((d) => d.today).map((d) => d.date), [today]);
+  assert.deepEqual(board.days[3].cells.map((c) => [c.value, c.done]), [["1,500 yd opt.", true], ["60 min", false]]);
+  assert.equal(board.days[4].cells[1].value, "3,400 yd");
+  assert.equal(board.days[5].cells[0].value, "Rest / optional hike or ski");
+  assert.match(board.days[6].cells[1].value, /brick/);
+});
+
+test("Weekboard follows moved, skipped and stacked sessions without reusing a completion", () => {
+  const [swim, ride] = plan.days[today].sessions;
+  const date = "2027-04-14";
+  const edited = applyEdits(plan, {}, { [swim.id]: { date }, [ride.id]: { skipped: true } });
+  const board = weekboardSummary(edited, today, [{ date, sport: "swim", amount: 2650 }]);
+  assert.equal(board.duration, "12h 16m");
+  assert.deepEqual(board.days[2].cells.map((c) => [c.sport, c.done]), [
+    ["swim", true], ["strength", false], ["swim", false],
+  ]);
+  assert.equal(board.days[3].cells[0].value, "Rest day");
+  assert.equal(board.next, "Rest day");
+  assert.deepEqual([board.complete, board.due], [1, 7]);
+});
+
+test("Weekboard distinguishes partial weeks, missing imports and untimed races", () => {
+  const partial = { ...plan, days: { ...plan.days } };
+  delete partial.days[today];
+  const board = weekboardSummary(partial, today, null);
+  assert.equal(board.complete, null);
+  assert.equal(board.caption, "partial week");
+  assert.equal(board.days[3].cells[0].value, "No plan");
+  assert.equal(board.days[4].cells[0].value, "6 mi");
+  assert.equal(weekboardSummary(plan, "2027-05-31", null), null);
+  const race = weekboardSummary(plan, plan.race, null);
+  assert.equal(race.caption, "+ race day");
+  assert.equal(race.duration, "2h 49m");
+  assert.equal(race.days[3].cells[0].value, "Rest day");
+  assert.deepEqual(race.days[4].cells.map((c) => c.sport), ["travel", "run"]);
+  assert.equal(weekboardSummary(plan, "2027-05-28", [{ date: "2027-05-28", sport: "run" }]).next, "All done today");
 });
 
 test("a run before a ride is not a completed brick; generic workouts are not lifts", () => {
@@ -47,8 +88,28 @@ test("a run before a ride is not a completed brick; generic workouts are not lif
   ], today);
   const view = trainingSummary(plan, "2027-04-13", log);
   assert.equal(view.title, "Brick run");
+  assert.equal(weekboardSummary(plan, "2027-04-13", log).days[1].cells[1].done, false);
   assert.match(view.bricks, /^0 of 2/);
   assert.equal(view.rows[3].actual, 0);
+});
+
+test("COROS Other matches only stairs on their scheduled day and adds no goal volume", () => {
+  const date = "2026-12-28";
+  const other = { ...workout(1, "Other", "15", "10"), start: `${date} 10:00:00 -0800` };
+  const log = activityLog([other, { ...other, id: "2", source: "Strava" }], date);
+  assert.equal(log.length, 1);
+  const board = weekboardSummary(plan, date, log);
+  assert.deepEqual(board.days[0].cells.map((s) => [s.value, s.done]), [["Full A", false], ["Stairs · 30m", true]]);
+  assert.deepEqual([board.complete, board.due], [1, 2]);
+  assert.deepEqual(trainingSummary(plan, date, log).rows.map((r) => r.actual), [0, 0, 0, 0]);
+
+  const stairs = plan.days[date].sessions[1];
+  const moved = applyEdits(plan, { [stairs.id]: { date: "2026-12-29" } }, {});
+  const tomorrow = weekboardSummary(moved, "2026-12-29", log);
+  assert.equal(tomorrow.complete, 0);
+  const skiDay = "2027-01-02";
+  const skiLog = activityLog([{ ...other, start: `${skiDay} 10:00:00 -0800` }], skiDay);
+  assert.equal(weekboardSummary(plan, skiDay, skiLog).days[5].cells[0].done, false);
 });
 
 test("COROS source, local midnight, missing distances and invalid exports", () => {
@@ -82,7 +143,7 @@ test("synced changes shift targets and previews, never import website completion
   const edited = applyEdits(plan, {}, edits);
   const view = trainingSummary(edited, today, []);
   assert.equal(view.scene, "bike");
-  assert.equal(view.rows[0].target, 6400);
+  assert.equal(view.rows[0].target, 8300);
   assert.doesNotMatch(view.tomorrow, /run/);
   assert.equal(edited.days["2027-04-19"].sessions[0].id, swim.id);
   const empty = applyEdits(plan, {}, { [swim.id]: { skipped: true }, [ride.id]: { skipped: true } });
@@ -220,6 +281,7 @@ test("the pasteable script imports locally, loads the website and survives faile
         this.response = { statusCode: 200 };
         if (this.url === `${site}widget-plan.json`) return online ? JSON.stringify(plan) : "{}";
         if (!online) throw new Error("offline");
+        if (this.url.endsWith("mask.fieldPaths=data")) return JSON.stringify({ fields: { data: { mapValue: {} } } });
         return JSON.stringify({ fields: { sessions: { mapValue: { fields: {
           "2027-04-15-swim": { mapValue: { fields: { status: { stringValue: "skipped" } } } },
         } } } } });
@@ -243,6 +305,9 @@ test("the pasteable script imports locally, loads the website and survives faile
   online = false;
   await run();
   assert.ok(text.includes("Plan unavailable"));
+  text.length = 0;
+  await run(null, "extraLargePortrait");
+  assert.ok(text.includes("Plan unavailable") && text.includes("532") && text.includes("54 bpm"));
   requests.length = 0;
   online = true;
   const ride = { ...workout(1, "Cycling", "15", "08"), route: [{ lat: 1 }], note: "private" };
@@ -287,15 +352,78 @@ test("the pasteable script imports locally, loads the website and survives faile
   ]);
   assert.ok(requests.every((r) => !r.body && !r.method));
   assert.ok(text.includes("All done"));
+  for (const style of [undefined, " Rings ", "bib"]) {
+    text.length = 0;
+    await run(null, "extraLargePortrait", style);
+    assert.equal(rendered.url, "shortcuts://run-shortcut?name=Open%20COROS");
+    for (const s of ["All done", "532", "7h 30m", "53 bpm", "2h 15m", "Tomorrow", "30 min / 6h 30m"]) {
+      assert.ok(text.includes(s), `Missing ${s} in Harbour Dawn (${style ?? "default"})`);
+    }
+    assert.equal(text.includes("DAYS LEFT"), style === "bib");
+  }
+  text.length = 0;
+  await run(null, "extraLargePortrait", "Weekboard");
+  assert.equal(rendered.url, site);
+  assert.ok(["Thu", "60 min", "1.5 mi brick", "1 of 7 completed", "12h 40m"].every((s) => text.includes(s)));
+  assert.ok(!text.includes("1,500 yd opt.") && !text.includes("Active kcal"));
   text.length = 0;
   online = false;
+  await run(null, "extraLargePortrait", "weekboard");
+  assert.ok(text.includes("Cached 04-15") && text.includes("12h 40m"));
+  text.length = 0;
   await run();
   assert.ok(text.includes("All done"));
   assert.ok(text.includes("Cached 04-15"));
+  online = true;
+
+  const checkProgress = async (expected) => {
+    text.length = 0;
+    await run(null, "extraLargePortrait", "weekboard");
+    assert.ok(text.includes(expected), `Missing Weekboard footer: ${expected}`);
+    assert.ok(!text.includes("Run COROS Shortcut"));
+  };
+  currentDay = "2026-12-27";
+  const lift = { ...workout(2, "Strength", "12", "09"), start: `${currentDay} 09:00:00 -0800` };
+  await run({ workouts: [lift] });
+  currentDay = "2026-12-28";
+  const readings = [{ name: "resting_heart_rate", data: [{ date: currentDay, qty: 54 }] }];
+  await run({ data: { workouts: [], metrics: readings } });
+  assert.match(result, /No workouts in this file/);
+  await checkProgress("2 due · awaiting sync");
+  await run({ workouts: [lift] });
+  assert.match(result, /Today: 0/);
+  await checkProgress("0 of 2 completed");
+  const strength = { ...lift, name: "Traditional Strength Training", start: `${currentDay} 09:00:00 -0800` };
+  await run({ workouts: [strength] });
+  await assert.rejects(run({ workouts: [] }), /Empty export conflicts/);
+  await checkProgress("1 of 2 completed");
+  assert.ok(text.includes("StairMaster"));
+  const stairs = { ...strength, id: "3", name: "Other", start: `${currentDay} 10:00:00 -0800` };
+  await run(JSON.stringify({ data: { workouts: [strength, stairs], metrics: readings } }));
+  assert.match(result, /2 COROS workouts in the last 7 days\nToday: 2 \(strength, other\)/);
+  assert.match(result, /Missing from today's export: Sleep\./);
+  await checkProgress("2 of 2 completed");
+  assert.ok(text.includes("All done today"));
+  text.length = 0;
+  await run(null, "extraLargePortrait", "sport");
+  assert.ok(["All done", "✓  Strength A + StairMaster", "2 of 2 sessions through today", "54 bpm"].every((s) => text.includes(s)));
+
   currentDay = "2026-12-31";
   await run();
   assert.equal(rendered.url, `${site}fall-2026/`);
+  currentDay = "2027-01-03";
+  text.length = 0;
+  await run(null, "extraLargePortrait", "weekboard");
+  assert.equal(rendered.url, `${site}fall-2026/`);
+  assert.ok(text.includes("Mobility · 30m") && !text.includes("No plan"));
+  text.length = 0;
+  await run(null, "extraLargePortrait", "sport");
+  assert.ok(text.includes("Mobility") && text.includes("2,400 yd swim + 45 min lift"));
   currentDay = "2027-01-04";
   await run();
+  assert.equal(rendered.url, site);
+  await checkProgress("2 due · awaiting sync");
+  await run({ data: { workouts: [] } });
+  await checkProgress("0 of 2 completed");
   assert.equal(rendered.url, site);
 });

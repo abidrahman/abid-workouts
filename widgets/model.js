@@ -17,8 +17,12 @@ export function shift(key, days) {
   return localDay(date);
 }
 
+export function mondayOf(today) {
+  return shift(today, -((dateOf(today).getDay() + 6) % 7));
+}
+
 export function weekStart(plan, today) {
-  const monday = shift(today, -((dateOf(today).getDay() + 6) % 7));
+  const monday = mondayOf(today);
   return today >= plan.start && monday < plan.start ? plan.start : monday;
 }
 
@@ -164,7 +168,8 @@ export function activityLog(workouts, today) {
     else if (/\b(ride|cycling|bike|biking)\b/i.test(type)) sport = "bike";
     else if (/\brun(ning)?\b/i.test(type)) sport = "run";
     else if (/\b(strength|weight training|weightlifting)\b/i.test(type)) sport = "strength";
-    else if (/stair|elliptical/i.test(type)) sport = "cardio";
+    else if (/stair|elliptical|gym cardio/i.test(type)) sport = "cardio";
+    else if (/^other$/i.test(type)) sport = "other";
     else if (/ski|snowboard/i.test(type)) sport = "ski";
     else continue;
     const { date, time } = exportTime(a.start, "workout start");
@@ -177,7 +182,7 @@ export function activityLog(workouts, today) {
       : sport === "bike" ? a.duration / 60 : 1;
     log.push({ date, time, sport, amount });
   }
-  if (!log.length) throw new Error("No supported COROS workouts in the last seven days. Check Health → Workouts and the export source.");
+  if (workouts.length && !log.length) throw new Error("No supported COROS workouts in the last seven days. Check Health → Workouts and the export source.");
   return log.sort((a, b) => a.time - b.time);
 }
 
@@ -222,13 +227,19 @@ function label(s) {
     const variant = title.match(/(?:FULL-|body )([AB])/)?.[1];
     return variant ? `Strength ${variant}` : "Strength";
   }
+  if (isStairSession(s)) return "StairMaster";
   return sport === "cardio" ? title : names[sport] ?? title;
+}
+
+function isStairSession(s) {
+  return s.sport === "cardio" && /stair/i.test(s.title);
 }
 
 function brief(s) {
   const { sport, volumes } = s;
   if (sport === "race" || !s.minutes) return names[sport] ?? s.title;
-  if (s.done && sport === "strength") return label(s);
+  if (s.done && (sport === "strength" || isStairSession(s))) return label(s);
+  if (isStairSession(s)) return `${s.minutes} min ${label(s)}`;
   const quantity = sport === "strength" || !Object.keys(volumes).length ? `${s.minutes} min`
     : formatVolume(sport, s.done ? s.logged : volumes[sport]);
   return `${quantity} ${s.brick ? "brick" : (names[sport] ?? sport).toLowerCase()}${s.optional ? " (opt.)" : ""}`;
@@ -248,31 +259,109 @@ function matchSessions(sessions, acts) {
   return sessions.map((s) => {
     const required = s.sport === "race" ? ["swim", "bike", "run"] : [s.sport];
     const matches = required.map((sport) => {
-      const i = available.findIndex((a) => a.sport === sport && (!s.brick ||
+      let i = available.findIndex((a) => a.sport === sport && (!s.brick ||
         acts.some((ride) => ride.sport === "bike" && ride.time < a.time)));
+      // COROS Gym Cardio can reach Apple Health as "Other". Only infer stairs on a planned stair day.
+      if (i < 0 && isStairSession(s)) i = available.findIndex((a) => a.sport === "other");
       return i < 0 ? null : available.splice(i, 1)[0];
     });
     return { ...s, done: matches.every(Boolean), logged: matches[0]?.amount };
   });
 }
 
-export function trainingSummary(plan, today, log) {
-  const day = plan.days[today];
-  if (!day) return null;
-  const date = dateOf(today);
-  const start = weekStart(plan, today);
-  const sunday = shift(today, (7 - date.getDay()) % 7);
-  const keys = Array.from({ length: 7 }, (_, i) => shift(start, i))
-    .filter((key) => key <= sunday && plan.days[key] && (key >= plan.start) === (today >= plan.start));
-  const activities = (log ?? []).filter((a) => keys.includes(a.date) && a.date <= today);
-  const scheduled = (key) => {
-    const sessions = plan.days[key]?.sessions;
-    const active = sessions?.filter((s) => !["rest", "travel"].includes(s.sport));
-    return active?.length ? active : sessions;
+function scheduled(sessions, keepTravel = false) {
+  const active = sessions?.filter((s) => s.sport !== "rest" && (keepTravel || s.sport !== "travel"));
+  return active?.length ? active : sessions;
+}
+
+function calendarWeek(plan, today, log) {
+  const monday = mondayOf(today);
+  return Array.from({ length: 7 }, (_, i) => {
+    const date = shift(monday, i);
+    const day = plan.days[date];
+    const activities = date <= today ? (log ?? []).filter((a) => a.date === date) : [];
+    const sessions = matchSessions(day?.sessions ?? [], activities);
+    return { date, week: day?.week, activities, sessions };
+  });
+}
+
+function dueSessions(calendar, today) {
+  return calendar.filter((day) => day.date <= today).flatMap((day) => day.sessions)
+    .filter((s) => Object.keys(s.volumes).length || isStairSession(s));
+}
+
+// Fall's calendar marks optional workouts in the title rather than with a flag.
+function optionalWorkout(s) {
+  return s.optional || (s.minutes && /\boptional\b/i.test(s.title));
+}
+
+function boardLabel(s) {
+  let value;
+  if (s.sport === "strength") value = label(s).replace("Strength ", "Full ") + (/lite/i.test(s.title) ? " · lite" : "");
+  else if (s.sport === "bike") value = s.volumes.bike >= 120 ? formatMinutes(s.volumes.bike) : `${s.volumes.bike} min`;
+  else if (s.sport === "swim" || s.sport === "run") value = formatVolume(s.sport, s.volumes[s.sport]);
+  else if (s.sport === "rest" && /hike or ski/i.test(s.title)) value = "Rest / optional hike or ski";
+  else if (s.sport === "cardio") value = isStairSession(s) ? "Stairs" : "Cardio";
+  else value = names[s.sport] ?? s.title;
+  if (s.minutes && ["cardio", "mobility"].includes(s.sport)) value += ` · ${s.minutes}m`;
+  return value + (s.brick ? " brick" : "") + (optionalWorkout(s) ? " opt." : "");
+}
+
+function boardNext(day) {
+  const next = scheduled(day.sessions).find((s) => !s.done);
+  if (!next) {
+    if (!day.week) return "No plan today";
+    return day.sessions.length ? "All done today" : "Rest day";
+  }
+  if (next.sport === "run" && /^race\b/i.test(next.title)) return `Race · ${boardLabel(next)}`;
+  if (next.sport === "run" && /shakeout/i.test(next.title)) return "Shakeout run";
+  return label(next).replace(/^(?:Weekend [^—]+ — |Optional )/i, "");
+}
+
+export function weekboardSummary(plan, today, log) {
+  const calendar = calendarWeek(plan, today, log);
+  const planned = calendar.filter((d) => d.week != null);
+  if (!planned.length) return null;
+  const days = calendar.map(({ date, week, sessions }) => ({
+    date, weekday: weekdays[dateOf(date).getDay()], today: date === today,
+    cells: sessions.length ? scheduled(sessions, true).map((s) => ({ sport: s.sport, value: boardLabel(s), done: s.done }))
+      : [{ sport: "rest", value: week == null ? "No plan" : "Rest day", done: false }],
+  }));
+  const sessions = calendar.flatMap((d) => d.sessions);
+  // The feed gives only the first leg's minutes for a race. Count it separately.
+  const timed = sessions.filter((s) => s.sport !== "race" && s.minutes);
+  const minutes = timed.reduce((sum, s) => sum + s.minutes, 0);
+  const due = dueSessions(calendar, today);
+  const current = calendar.find((d) => d.date === today);
+  const first = planned[0], last = planned[planned.length - 1];
+  const stamp = (d) => dateOf(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const [week, phase] = first.week.split(" · ");
+  const crossover = first.date < plan.start && last.date >= plan.start;
+  const race = sessions.some((s) => s.sport === "race");
+  const caption = planned.length < calendar.length ? "partial week"
+    : timed.some(optionalWorkout) ? "incl. optional" : "timed plan";
+  return {
+    days, range: `${stamp(calendar[0])} – ${stamp(calendar[6])}`,
+    week: crossover ? `${week} → ${last.week.split(" · ")[0].replace("Week ", "")}` : week,
+    phase: crossover ? "Fall → Victoria" : phase ?? "",
+    duration: minutes ? formatMinutes(minutes) : "Untimed",
+    caption: race ? "+ race day" : minutes ? caption : "no timed sessions",
+    complete: log ? due.filter((s) => s.done).length : null, due: due.length,
+    next: boardNext(current),
   };
-  const week = keys.flatMap((key) => matchSessions(scheduled(key),
-    activities.filter((a) => a.date === key)).map((s) => ({ ...s, date: key })));
-  const due = week.filter((s) => s.date <= today && Object.keys(s.volumes).length);
+}
+
+export function trainingSummary(plan, today, log, showPartialWeek = false) {
+  const day = plan.days[today];
+  if (!day && !showPartialWeek) return null;
+  const date = dateOf(today);
+  const calendar = calendarWeek(plan, today, log)
+    .filter((d) => (d.week != null || showPartialWeek) && (d.date >= plan.start) === (today >= plan.start));
+  const weekName = day?.week ?? calendar.find((d) => d.week)?.week;
+  if (!weekName) return null;
+  const activities = calendar.flatMap((d) => d.activities);
+  const week = calendar.flatMap((d) => d.sessions);
+  const due = dueSessions(calendar, today);
   const bricks = week.filter((s) => s.brick);
   const rows = sports.map((sport) => {
     const sum = (list) => list.reduce((n, s) => n + (s.volumes[sport] ?? 0), 0);
@@ -281,11 +370,11 @@ export function trainingSummary(plan, today, log) {
       ? records.reduce((n, a) => n + a.amount, 0) : null;
     return { sport, actual, target: sum(week), planned: sum(due) };
   });
-  const current = week.filter((s) => s.date === today);
+  const current = scheduled(calendar.find((d) => d.date === today).sessions);
   const next = current.find((s) => !s.done);
   const done = current.filter((s) => s.done);
   const later = current.filter((s) => !s.done && s !== next);
-  const tomorrow = scheduled(shift(today, 1));
+  const tomorrow = scheduled(plan.days[shift(today, 1)]?.sessions);
   const rest = !next || ["rest", "travel"].includes(next.sport);
   const stamp = date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   const daysLeft = (Date.parse(plan.race) - Date.parse(today)) / 86400000;
@@ -295,14 +384,14 @@ export function trainingSummary(plan, today, log) {
   const progress = due.length ? `${due.filter((s) => s.done).length} of ${due.length} sessions through today`
     : "No sessions due yet";
   return {
-    date: stamp.toUpperCase(),
+    date: stamp.toUpperCase(), daysLeft,
     countdown: daysLeft ? `Victoria 70.3 · ${daysLeft} ${daysLeft === 1 ? "day" : "days"}` : "Victoria · Race day",
     scene: next?.sport ?? "rest", kicker: rest ? "TODAY" : !log ? "PLANNED" : next.optional ? "OPTIONAL" : "UP NEXT",
-    title: next ? label(next) : done.length ? "All done" : "Rest day",
+    title: !day ? "No plan today" : next ? label(next) : done.length ? "All done" : "Rest day",
     detail: next ? details(next) : done.length ? "Today's plan is complete" : "No structured training",
-    status: status.join("  ·  ") || (rest ? "Recovery day" : "One session planned"),
+    status: !day ? "Partial training week" : status.join("  ·  ") || (rest ? "Recovery day" : "One session planned"),
     tomorrow: tomorrow ? tomorrow.map(brief).join(" + ") || "Rest day" : "No plan",
-    week: day.week, rows,
+    week: weekName, rows,
     progress: log ? progress : "Run COROS Shortcut",
     bricks: log && bricks.length ? `${bricks.filter((s) => s.done).length} of ${bricks.length} bricks` : "",
   };

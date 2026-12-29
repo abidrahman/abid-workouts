@@ -86,6 +86,10 @@ website activity feed. The medium widget combines the existing `cals.txt` with
 locally imported sleep and resting heart rate. It shows seven-day sleep debt
 against an eight-hour nightly target. Tap it to run **Open COROS**.
 
+On iOS 27+, the same script supports two portrait extra-large widgets.
+**Harbour Dawn** combines both views with a `sport`, `rings` or `bib` header.
+Use `weekboard` on a second page for the full Monday–Sunday schedule.
+
 Run `npm run widget` **after** the site build for `dist/widget/Victoria-Paste.txt`
 (editor) or `Victoria.scriptable` (import). Schedule changes need no reinstall.
 See the [iPhone setup guide](widgets/README.md). Run `npm run test:widget` for tests.
