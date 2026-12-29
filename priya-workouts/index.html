@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffae7" />
+    <title>Priya’s workouts</title>
+    <link rel="icon" href="./sun.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="strength" viewBox="0 0 48 48">
+        <g transform="rotate(-28 24 24)" stroke-width="5">
+          <path d="M4 24h40M13 12v24M35 12v24M6 17v14M42 17v14" />
+        </g>
+      </symbol>
+      <symbol id="run" viewBox="0 0 48 48">
+        <path d="M6 18l5-8q5 8 12 3l8 11 10 4q3 1 2 7H6zm0 12h36M23 20l5-3m-1 8 5-3M5 41h18" />
+      </symbol>
+      <symbol id="stairs" viewBox="0 0 48 48">
+        <path d="M5 40v-9h12V20h12V9h13v31zM6 19 18 7M8 7h10v10" />
+      </symbol>
+      <symbol id="rest" viewBox="0 0 48 48">
+        <path d="m3 39 15-26 15 26zm23-13 6-9 13 22H33M12 24l5 2 4-4 4 3" />
+        <circle cx="32" cy="8" r="4" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+    </svg>
+    <header>
+      <a class="brand" href="#calendar">
+        <img src="./sun.svg" alt="" width="56" height="56" />
+        Priya’s workouts
+      </a>
+      <nav aria-label="Main">
+        <a href="#calendar">Calendar</a>
+        <a href="#info">Info</a>
+      </nav>
+    </header>
+    <main>
+      <noscript>Turn on JavaScript to view your calendar and log workouts.</noscript>
+      <p class="notice" role="alert" hidden></p>
+      <section id="calendar" aria-label="Workout calendar">
+        <section id="today-workouts" aria-label="Today’s workouts"></section>
+        <div class="toolbar">
+          <h1>
+            <span id="month" aria-live="polite"></span>
+            <small>2027</small>
+            <svg class="chevron" aria-hidden="true"><use href="#arrow" /></svg>
+            <select id="months" aria-label="Jump to month"></select>
+          </h1>
+          <button id="today" hidden>Today</button>
+          <button id="previous" class="circle" aria-label="Previous month"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
+          <button id="next" class="circle" aria-label="Next month"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
+        </div>
+        <div id="weekdays" aria-hidden="true">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div id="workouts"></div>
+        <p class="hint">Tap for details. Drag to a date to move, or onto another workout to swap.</p>
+        <div id="feedback" hidden><span role="status"></span><button>Undo</button></div>
+        <div id="drag-label" aria-hidden="true" hidden></div>
+      </section>
+      <section id="info" hidden>
+        <h1>Getting stronger</h1>
+        <p class="intro">January 4 – May 30, 2027 · 21 weeks toward a first strict overhand pull-up.</p>
+        <article id="progress">
+          <h2>Lifting progress</h2>
+          <select id="lift" aria-label="Choose a lift"></select>
+          <div id="history" aria-live="polite"></div>
+        </article>
+        <article>
+          <h2>How the week works</h2>
+          <p>Lift Monday, Wednesday and Friday. Upper and lower body get the same number of working sets. Run easy on Tuesday and climb on Thursday. Both are for fitness, not speed.</p>
+          <p>Weekends are yours. Hike, ski or rest. A hard day on the mountain counts as hard work: if your legs are still tired, lighten your next lift or skip the last leg exercise.</p>
+          <p>On four-day weeks, do upper body, lower body, an easy run and a lighter full-body lift. Time off is built in, but you can move a session there if you want.</p>
+        </article>
+        <article>
+          <h2>One strict pull-up</h2>
+          <p>Use the assisted machine twice a week, early in the workout. Palms face away. From straight arms and active shoulders, pull until your chin clears the bar, then lower with control. No kick, jump or neck reach.</p>
+          <p><strong>Less assistance means more work.</strong> Record the machine’s assistance in pounds. Once every set hits the top of the range with two clean reps left, reduce support by one small step. Keep the same machine when possible.</p>
+          <p>Some sessions include an optional slow lower. In May, try a single unassisted rep only when you feel ready. Record 0 lb assistance for a strict rep. Needing less help at the same reps is progress, too.</p>
+        </article>
+        <article>
+          <h2>Choosing weights</h2>
+          <p>Start January with weights you can control. “2 reps in reserve” means you could do two more good reps when you stop. Try one more rep next time. When all sets reach the top of the range with two left, increase by the smallest available amount and start at the lower end.</p>
+          <p>Build through February, ease back in after the breaks, then lift a little heavier in April. Keep May’s pull-ups crisp. On lighter weeks, follow the reduced targets instead of chasing a record.</p>
+          <p>Practice sets don’t count. Rest longer if you need it. Stop if anything hurts, and don’t push through sharp or persistent pain.</p>
+        </article>
+        <article>
+          <h2>Using the calendar</h2>
+          <p>Tap the month to jump ahead. Drag a workout onto a date number to move it, or onto a workout to trade places. You can also open a workout and choose “Move or swap” for any date from January through May. The log moves with it.</p>
+          <p>Try to leave a day between hard sessions for the same muscles. The calendar won’t stop you from moving workouts onto weekends, trips or other training days.</p>
+          <p>Log dumbbells per hand and barbells including the bar. Leave unused rows blank. “Last time” shows the most recent earlier entry for that exercise, even in a different workout.</p>
+          <p>Sets, notes, swaps and check-offs save only in this browser on this device. They won’t sync to other devices, and clearing site data removes them.</p>
+        </article>
+      </section>
+    </main>
+    <dialog aria-labelledby="workout-title">
+      <div class="sheet-heading">
+        <div>
+          <p id="workout-date"></p>
+          <h2 id="workout-title"></h2>
+        </div>
+        <button id="close" class="circle" aria-label="Close workout" autofocus>×</button>
+      </div>
+      <div id="details"></div>
+      <footer>
+        <span id="save-status" role="status"></span>
+        <button id="done"></button>
+      </footer>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

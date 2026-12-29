@@ -31,6 +31,7 @@ fall app's **The Plan** tab; the week-by-week schedule lives in `plan.js`.
 
 ```
 https://abidrahman.github.io/abid-workouts/            # Victoria 70.3 prep (current)
+https://abidrahman.github.io/abid-workouts/priya-workouts/  # Priya's strength calendar
 https://abidrahman.github.io/abid-workouts/fall-2026/  # Fall 2026 base (archive)
 https://abidrahman.github.io/abid-workouts/victoria-prep/  # old URL, redirects to /
 ```
@@ -111,6 +112,7 @@ See the [iPhone setup guide](widgets/README.md). Run `npm run test:widget` for t
 │   ├── fetch-strava.mjs   # Strava API fetch script (run by GitHub Actions)
 │   └── coros-swim.mjs     # plan.js swims → COROS Training Hub console snippet
 ├── victoria-prep/         # 70.3 Victoria 2027 prep site, served at / (see below)
+├── priya-workouts/        # Priya's independent calendar, served at /priya-workouts/
 ├── plan.js                # fall 2026 block (archive): phases, weekly sessions, swim/run/strength data
 ├── app.js                 # fall app logic (built to /fall-2026/)
 ├── app-api.js             # Firebase/Firestore sync layer (shared by both apps)
@@ -119,6 +121,25 @@ See the [iPhone setup guide](widgets/README.md). Run `npm run test:widget` for t
 ├── site.webmanifest       # home-screen manifest (Victoria at /)
 └── package.json
 ```
+
+## Priya’s workouts (`/priya-workouts/`)
+
+Open `/priya-workouts/` on the dev or preview server. The standalone Calendar and
+Info tabs use `priya-workouts/plan.js` for Jan 4 – May 30, 2027. Normal weeks have
+three strength sessions, one run and one StairMaster session. Four-day weeks use
+an upper/lower split, an easy run and a full-body lift. Trips and weekends start free.
+
+The calendar shows today’s details and a full month. Drag to a date number to
+move or onto a workout to swap, including on touchscreens. The workout sheet’s
+**Move or swap** control also works across months. All January–May dates are
+available, including occupied dates. **Info → Lifting progress** plots the
+heaviest set (least assistance for pull-ups) per session and lists all logged sets.
+
+Moves, check-offs, sets and notes live only in this browser’s `priya:2027:workouts`
+localStorage entry. They move with the workout, and previous sets follow the
+rescheduled dates. Clearing site data erases the log. There is
+no Strava or Firestore connection. Run `node --test priya-workouts/plan.test.js`
+to check the schedule against Victoria’s dates and exercise history after swaps.
 
 ## Fall 2026 archive (`/fall-2026/`)
 

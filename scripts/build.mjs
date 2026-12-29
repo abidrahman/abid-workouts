@@ -29,28 +29,24 @@ async function clean() {
   await writeFile(join(distDir, ".nojekyll"), "");
 }
 
+async function buildApp(sourceDir, outDir, assets = []) {
+  await mkdir(outDir, { recursive: true });
+  await Promise.all([
+    ...["index.html", "styles.css", ...assets].map((f) => copyFile(join(sourceDir, f), join(outDir, f))),
+    bundle(join(sourceDir, "app.js"), outDir),
+  ]);
+}
+
 // The Victoria 70.3 prep app is the main site at /.
 async function buildVictoria() {
   const { data, warnings } = await generateVictoriaPlan({ write: true });
   warnings.forEach((w) => console.warn(`[victoria-plan] ${w}`));
   await Promise.all([
     writeFile(join(distDir, "widget-plan.json"), JSON.stringify(makeWidgetPlan(data))),
-    ...["index.html", "styles.css"].map((f) => copyFile(join(victoriaDir, f), join(distDir, f))),
+    buildApp(victoriaDir, distDir),
     copyFile(join(repoRoot, "site.webmanifest"), join(distDir, "site.webmanifest")),
     // The app is hash-routed, but a 404 fallback makes accidental deep links friendlier.
     copyFile(join(victoriaDir, "index.html"), join(distDir, "404.html")),
-    bundle(join(victoriaDir, "app.js"), distDir),
-  ]);
-}
-
-// The fall 2026 base block (root index.html/app.js/plan.js), frozen at /fall-2026/.
-async function buildFallArchive() {
-  await mkdir(fallArchiveDist, { recursive: true });
-  await Promise.all([
-    ...["index.html", "styles.css", "site.webmanifest"].map((f) =>
-      copyFile(join(repoRoot, f), join(fallArchiveDist, f)),
-    ),
-    bundle(join(repoRoot, "app.js"), fallArchiveDist),
   ]);
 }
 
@@ -74,6 +70,11 @@ async function writeVictoriaRedirect() {
 }
 
 await clean();
-await Promise.all([buildVictoria(), buildFallArchive(), writeVictoriaRedirect()]);
+await Promise.all([
+  buildVictoria(),
+  buildApp(repoRoot, fallArchiveDist, ["site.webmanifest"]),
+  buildApp(join(repoRoot, "priya-workouts"), join(distDir, "priya-workouts"), ["sun.svg"]),
+  writeVictoriaRedirect(),
+]);
 
 console.log("Built static site into dist/");
