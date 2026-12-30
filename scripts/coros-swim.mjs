@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Turn swim sessions in plan.js into COROS Training Hub workouts.
+ * Turn swim sessions into COROS Training Hub workouts: the fall plan (plan.js) before
+ * 2027-01-04, the IRONMAN 70.3 Victoria plan (victoria-prep/plan-data.js) from then on.
+ * Open-water (OWS) sessions are skipped; they are time-based lake swims, not pool workouts.
  *
  * The official COROS MCP connector cannot create swim workouts, so this generates a
  * snippet for the Training Hub's own API. Paste the snippet into the DevTools console
@@ -13,7 +15,7 @@
  *   node scripts/coros-swim.mjs 2026-12-07 2026-12-13      # a date range
  *   node scripts/coros-swim.mjs 2026-12-09 --copy          # also copy snippet to clipboard
  *   node scripts/coros-swim.mjs 2026-12-22 2026-12-27 --sync
- *       # also unschedule pool swims in the range (today onward) that plan.js no longer has
+ *       # also unschedule pool swims in the range (today onward) that the plan no longer has
  *   node scripts/coros-swim.mjs --check                    # parse every swim in the plan
  *
  * Workouts mirror the structure of the hand-built "Fall 26" workouts: 25 yd pool,
@@ -30,6 +32,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { plannedSessionsByDate } from "../plan.js";
+import { planData as victoriaPlan } from "../victoria-prep/plan-data.js";
 
 const CM_PER_YARD = 91.44;
 const SORT_STEP = 16777216;
@@ -55,15 +58,25 @@ const TOKEN = new RegExp(
     String.raw`pull\s+${NUM}`,
     String.raw`${NUM}\s+rounds\s+of\s+${NUM}${TIMES}${NUM}`,
     String.raw`${NUM}${TIMES}\(\s*${NUM}${TIMES}${NUM}\s*\)`,
-    String.raw`${NUM}${TIMES}${NUM}(\s+(?:breaststroke|kick|drill))?`,
-    String.raw`(?<!(?:over|than)\s)${NUM}(?:\s*yd)?\s+(?:easy\s+|aerobic\s+)?(breaststroke\s+)?(?:continuous|all-out)`,
+    String.raw`${NUM}${TIMES}${NUM}(\s+(?:breaststroke|kick|drill|pull))?`,
+    String.raw`(?<!(?:over|than)\s)${NUM}(?:\s*yd)?\s+(?:easy\s+|aerobic\s+|TT\s+)?(breaststroke\s+)?(?:continuous|all-out)`,
     String.raw`${NUM}\s*(min\s+(?:full\s+)?|s\s+full\s+)rest`,
+    // Victoria plan notes: "WU 400 · … · 200 pull … · CD 200".
+    String.raw`\bWU\s+${NUM}`,
+    String.raw`\bCD\s+${NUM}`,
+    String.raw`${NUM}\s+pull\b`,
+    String.raw`${NUM}\s+(?:swim|easy)\b(?!\s*:)`,
+    String.raw`${NUM}\s*min\s+easy\/kick`,
   ]
     .map((part) => `(?:${part})`)
     .join("|"),
   "gi",
 );
 const ROUND_REST = /(\d+)\s*(min|s)\w*\s+between\s+rounds/i;
+const PYRAMID = /pyramid\s+(\d+(?:-\d+)+)([^+·]*)/i;
+const PYRAMID_REST_S = 20;
+// "10 min easy/kick" between test efforts, counted at roughly 40 yd a minute.
+const EASY_YD_PER_MIN = 40;
 
 const int = (s) => Number(String(s).replace(/,/g, ""));
 const seconds = (n, unit) => int(n) * (unit.toLowerCase().startsWith("m") ? 60 : 1);
@@ -74,6 +87,7 @@ const PACE_MAX = 60;
 /** Short send-off/pace text that follows a set, e.g. "on 1:05" or "at CSS 1:48–1:52 on 2:10". */
 function paceNote(tail) {
   const text = tail
+    .replace(/@\s*/g, "at ")
     .split(/;|,?\s*\bthen\b/)[0]
     .replace(/\(([^)]*)\)/g, "$1")
     .replace(/\s+per\s+100\b/g, "/100")
@@ -97,14 +111,34 @@ function paceNote(tail) {
  */
 export function parseSwimNote(note) {
   // Keep parentheticals that hold a pace such as "(1:48–1:52)"; drop other asides.
-  const plan = note.split(/\bResults?,/)[0].replace(/\((?!\s*\d+\s*[×x])(?![^)]*\d:\d\d)[^)]*\)/g, "");
   const blocks = [];
+  for (let segment of note.split(/\bResults?,/)[0].split(/\s·\s/)) {
+  const pyramid = segment.match(PYRAMID);
+  if (pyramid) {
+    const pace = paceNote(pyramid[2].replace(/\([^)]*\brest\b[^)]*\)/g, ""));
+    const restMatch = pyramid[2].match(/(\d+)\s*s\s+rest/);
+    const rest = restMatch ? int(restMatch[1]) : PYRAMID_REST_S;
+    pyramid[1].split("-").map(int).forEach((yards, i) => {
+      if (i) blocks.push({ kind: "rest", seconds: rest });
+      blocks.push({ kind: "swim", reps: 1, yards, stroke: STROKE.free, pace });
+    });
+    segment = segment.replace(pyramid[0], "");
+  }
+  const plan = segment.replace(/\((?!\s*\d+\s*[×x])(?![^)]*\d:\d\d)[^)]*\)/g, "");
   for (const sentence of plan.split(/(?<=[.!?])\s+(?=[A-Z])/)) {
     const matches = [...sentence.matchAll(TOKEN)];
     for (const [i, m] of matches.entries()) {
-      const [, wu, cd, dTotal, dReps, dDist, dOnly, pull, rN, rReps, rDist, pN, pReps, pDist, reps, dist, mod, cont, contBreast, restN, restUnit] = m;
+      const [, wu, cd, dTotal, dReps, dDist, dOnly, pull, rN, rReps, rDist, pN, pReps, pDist, reps, dist, mod, cont, contBreast, restN, restUnit, wu2, cd2, pull2, easy, easyMin] = m;
       const pace = paceNote(sentence.slice(m.index + m[0].length, matches[i + 1]?.index ?? sentence.length));
-      if (wu) blocks.push({ kind: "warmup", reps: 1, yards: int(wu), stroke: STROKE.free });
+      if (wu2) {
+        // "WU 600 incl. 4 × 50 build": the rest of the segment describes the warm-up.
+        blocks.push({ kind: "warmup", reps: 1, yards: int(wu2), stroke: STROKE.free });
+        break;
+      } else if (cd2) return [...blocks, { kind: "cooldown", reps: 1, yards: int(cd2), stroke: 0 }];
+      else if (pull2) blocks.push({ kind: "pull", reps: 1, yards: int(pull2), stroke: STROKE.free, pace });
+      else if (easy) blocks.push({ kind: "continuous", reps: 1, yards: int(easy), stroke: STROKE.free, pace });
+      else if (easyMin) blocks.push({ kind: "continuous", reps: 1, yards: int(easyMin) * EASY_YD_PER_MIN, stroke: STROKE.free, pace: `easy/kick ~${int(easyMin)} min` });
+      else if (wu) blocks.push({ kind: "warmup", reps: 1, yards: int(wu), stroke: STROKE.free });
       // Anything after the cool-down is commentary ("drop the 6 × 100 if tired").
       else if (cd) return [...blocks, { kind: "cooldown", reps: 1, yards: int(cd), stroke: 0 }];
       else if (pull) blocks.push({ kind: "pull", reps: 1, yards: int(pull), stroke: STROKE.free });
@@ -123,14 +157,15 @@ export function parseSwimNote(note) {
         }
       } else if (reps && isPoolDistance(int(dist))) {
         const tag = mod?.trim().toLowerCase();
-        const stroke = tag === "breaststroke" ? STROKE.breaststroke : tag ? STROKE.drill : STROKE.free;
-        blocks.push({ kind: "repeat", reps: int(reps), yards: int(dist), stroke, pace });
+        const stroke = tag === "breaststroke" ? STROKE.breaststroke : tag && tag !== "pull" ? STROKE.drill : STROKE.free;
+        blocks.push({ kind: "repeat", reps: int(reps), yards: int(dist), stroke, pace, ...(tag === "pull" || tag === "kick" ? { label: tag } : {}) });
       } else if (cont) {
         blocks.push({ kind: "continuous", reps: 1, yards: int(cont), stroke: contBreast ? STROKE.breaststroke : STROKE.free, pace });
       } else if (restN) {
         blocks.push({ kind: "rest", seconds: seconds(restN, restUnit) });
       }
     }
+  }
   }
   return blocks;
 }
@@ -140,7 +175,7 @@ export const totalYards = (blocks) => blocks.reduce((sum, b) => sum + (b.kind ==
 const STROKE_LABEL = { [STROKE.breaststroke]: " breaststroke", [STROKE.drill]: " drill" };
 const describe = (b) => {
   if (b.kind === "rest") return b.seconds >= 60 ? `${b.seconds / 60} min rest` : `${b.seconds}s rest`;
-  const what = b.kind === "warmup" ? " warm-up" : b.kind === "cooldown" ? " cool-down" : STROKE_LABEL[b.stroke] ?? "";
+  const what = b.kind === "warmup" ? " warm-up" : b.kind === "cooldown" ? " cool-down" : b.label ? ` ${b.label}` : STROKE_LABEL[b.stroke] ?? "";
   const set = b.reps > 1 ? `${b.reps}×${b.yards}y${what}` : `${b.yards}y${b.kind === "continuous" ? " continuous" : b.kind === "pull" ? " pull" : ""}${what}`;
   return b.pace ? `${set} ${b.pace}` : set;
 };
@@ -233,7 +268,7 @@ export function workoutName(dateKey, title) {
 
 export function buildProgram(dateKey, session, blocks) {
   const setList = blocks.map(describe).join("\n");
-  // Short on purpose: this is the text shown on the watch. The full note stays in plan.js.
+  // Short on purpose: this is the text shown on the watch. The full note stays in the plan.
   const overview = `${setList}\nTotal: ${totalYards(blocks).toLocaleString("en-US")}y`;
   return {
     access: 1, authorId: "0", deleted: 0, distance: 0, distanceDisplayUnit: 4, duration: 0, elevGain: 0,
@@ -301,11 +336,24 @@ function snippet(jobs, logName, sync = null) {
 }
 
 // ── CLI ──────────────────────────────────────────────────────────────────────
+const VICTORIA_START = victoriaPlan.startKey;
+const victoriaSwims = victoriaPlan.sessions
+  .filter((s) => s.category === "swim" && !/^OWS\b/.test(s.title))
+  .map((s) => ({
+    date: s.dateKey,
+    session: {
+      title: s.title,
+      note: s.details,
+      yards: s.parts.filter((p) => p.cat === "swim").reduce((sum, p) => sum + p.yards, 0),
+    },
+  }));
+
 function swimSessions(from, to) {
-  return Object.keys(plannedSessionsByDate)
-    .filter((d) => d >= from && d <= to)
+  const fall = Object.keys(plannedSessionsByDate)
+    .filter((d) => d >= from && d <= to && d < VICTORIA_START)
     .sort()
     .flatMap((date) => plannedSessionsByDate[date].filter((s) => s.categories?.includes("swim")).map((session) => ({ date, session })));
+  return [...fall, ...victoriaSwims.filter(({ date }) => date >= from && date <= to)];
 }
 
 function copyToClipboard(text) {

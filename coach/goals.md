@@ -32,13 +32,13 @@ Process goals:
 
 ## Current benchmarks & zones
 
-- **Swim CSS:** 1:45/100 yd, from the Nov 10 2026 retest (400 TT in 6:34). Zones per 100 yd:
-  - easy 2:03–2:10
-  - aerobic 1:55–2:00
-  - CSS 1:43–1:47
-  - fast 1:37–1:40
-  - sprint 1:30–1:35
-- **CSS may need to drop to ~1:50/100.** CSS sets in Dec 2026 came in at 1:48–1:50 and felt hard; Dec 21 4×300 averaged 1:50 with rest-peak HR of 162–173. The Dec 29 retest decides. Until then, treat 1:50 as an honest CSS effort, not a miss.
+- **Swim CSS:** 1:48/100 yd, from the Dec 29 2026 retest (400 TT in 6:48 after a 1:32 opening 100; 200 PR 3:11). Zones per 100 yd:
+  - easy 2:06–2:13
+  - aerobic 1:58–2:03
+  - CSS 1:46–1:50
+  - fast 1:40–1:43
+  - sprint 1:33–1:38
+- **Swim is technique-limited, not fitness-limited.** Pacing 400s (negative split, every ~2 weeks in the Friday long swim) teach even pacing; Thursday is a structured tools session (fins drills, breaststroke, kickboard, buoy + paddles). Paddles ≤800 yd/wk for the first month. Abid plans 2–3 private lessons with underwater video in Jan–Feb. Next CSS retest Mon Feb 8: go in rested, open the 400 at ~1:40–1:42.
 - **Swim HR is unreliable.** Wrist HR under-reads in the water. Never judge swim effort from in-water average HR, and never conclude "there was more in the tank" from it. Use pace, RPE and the peak HR in the first seconds of each rest (watch out of the water) as the effort proxy.
 - **Bike FTP:** 186 W (Oct 1 2026). Z2 is about 104–140 W at HR 130–145; threshold HR is 155–165. Retest in the first week of January.
 - **Run:** mile PR 5:44; 5k 22:50, run after a swim and a bike. Easy HR 140–152; steady/tempo HR 158–168.

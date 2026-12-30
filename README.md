@@ -110,7 +110,7 @@ See the [iPhone setup guide](widgets/README.md). Run `npm run test:widget` for t
 │   ├── build.mjs          # production build (esbuild bundle)
 │   ├── dev-server.mjs     # local dev server
 │   ├── fetch-strava.mjs   # Strava API fetch script (run by GitHub Actions)
-│   └── coros-swim.mjs     # plan.js swims → COROS Training Hub console snippet
+│   └── coros-swim.mjs     # plan swims (fall + Victoria) → COROS Training Hub console snippet
 ├── victoria-prep/         # 70.3 Victoria 2027 prep site, served at / (see below)
 ├── priya-workouts/        # Priya's independent calendar, served at /priya-workouts/
 ├── plan.js                # fall 2026 block (archive): phases, weekly sessions, swim/run/strength data
@@ -157,12 +157,14 @@ carry over unchanged.
 ## COROS swim workouts
 
 The COROS MCP can schedule workouts but can't create pool swims, so
-`scripts/coros-swim.mjs` turns `plan.js` swim sessions into structured COROS
+`scripts/coros-swim.mjs` turns plan swim sessions into structured COROS
 workouts (warm-up → sets → cool-down, 25 yd pool, stroke labels, lap-button rest
-inside repeats) via the unofficial Training Hub API:
+inside repeats) via the unofficial Training Hub API. Dates before Jan 4, 2027 come from
+`plan.js`; from Jan 4 on, it reads the Victoria plan (`victoria-prep/plan-data.js`) and
+skips the open-water (OWS) sessions:
 
 ```bash
-npm run coros:swim -- 2026-12-09 --copy          # one day
+npm run coros:swim -- 2027-01-04 2027-01-10 --copy  # a Victoria week
 npm run coros:swim -- 2026-12-07 2026-12-13      # a range
 npm run coros:swim -- 2026-12-22 2026-12-27 --sync  # also unschedule swims no longer in the plan
 npm run coros:swim -- --check                    # parse every swim, compare to its yards
@@ -177,7 +179,7 @@ Then schedule the new workouts onto the calendar with the COROS MCP
 unless you pass `--force`.
 
 After the plan changes, use `--sync`. It first removes scheduled pool swims in the range
-whose day and name no longer match `plan.js`. Days before today and non-swim items are
+whose day and name no longer match the plan. Days before today and non-swim items are
 never touched. Library copies stay in place. The workout description on the watch is a
 short set list with send-offs and pace, for example `4×100y at CSS 1:48–1:52 on 2:10`.
 No HR targets are set, because in-water HR is unreliable.

@@ -369,7 +369,7 @@ export const planData = {
    "title": "Swim — CSS pyramid 2,400 yd",
    "label": "CSS pyramid 2,400 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) · CD 200",
+   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:46–1:50 (20 s rest) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -440,7 +440,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,000 yd",
    "label": "50s intervals 2,000 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 200 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -487,7 +487,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,300 yd",
    "label": "technique / tools 1,300 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 4 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 25 kick (kickboard, small fast kick from the hips) · 4 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -500,7 +500,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-01-07-swim",
@@ -559,7 +559,7 @@ export const planData = {
    "title": "Swim — long continuous 2,600 yd",
    "label": "long continuous 2,600 yd",
    "category": "swim",
-   "details": "WU 300 · 2,100 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 2,100 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -696,7 +696,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,100 yd",
    "label": "50s intervals 2,100 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 300 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -743,7 +743,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,300 yd",
    "label": "technique / tools 1,300 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 4 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 25 kick (kickboard, small fast kick from the hips) · 4 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -756,7 +756,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-01-14-swim",
@@ -815,7 +815,7 @@ export const planData = {
    "title": "Swim — long continuous 2,700 yd",
    "label": "long continuous 2,700 yd",
    "category": "swim",
-   "details": "WU 300 · 2,200 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 400 continuous @ 1:52 → 1:46, negative split (pacing 400: first 200 ~1:52, second 200 ~1:46; first 100 no faster than 1:50) · 1,800 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -881,7 +881,7 @@ export const planData = {
    "title": "Swim — CSS pyramid 2,600 yd",
    "label": "CSS pyramid 2,600 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 4 × 50 fast on 1:00 · CD 200",
+   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:46–1:50 (20 s rest) + 4 × 50 fast on 1:00 · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -952,7 +952,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,200 yd",
    "label": "50s intervals 2,200 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 200 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -999,7 +999,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,400 yd",
    "label": "technique / tools 1,400 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 6 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 25 kick (kickboard, small fast kick from the hips) · 4 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -1012,7 +1012,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-01-21-swim",
@@ -1071,7 +1071,7 @@ export const planData = {
    "title": "Swim — long continuous 2,800 yd",
    "label": "long continuous 2,800 yd",
    "category": "swim",
-   "details": "WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 2,300 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1208,7 +1208,7 @@ export const planData = {
    "title": "Swim — 50s intervals 1,800 yd",
    "label": "50s intervals 1,800 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1232,7 +1232,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,200 yd",
    "label": "technique / tools 1,200 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 4 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -1245,7 +1245,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-01-28-swim",
@@ -1280,7 +1280,7 @@ export const planData = {
    "title": "Swim — long continuous 2,400 yd",
    "label": "long continuous 2,400 yd",
    "category": "swim",
-   "details": "WU 300 · 1,900 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 400 continuous @ 1:52 → 1:46, negative split (pacing 400: first 200 ~1:52, second 200 ~1:46; first 100 no faster than 1:50) · 1,500 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1346,7 +1346,7 @@ export const planData = {
    "title": "Swim — CSS pyramid 2,600 yd",
    "label": "CSS pyramid 2,600 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 4 × 50 fast on 1:00 · CD 200",
+   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:46–1:50 (20 s rest) + 4 × 50 fast on 1:00 · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1441,7 +1441,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,200 yd",
    "label": "50s intervals 2,200 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 200 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1488,7 +1488,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,400 yd",
    "label": "technique / tools 1,400 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 6 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 25 kick (kickboard, small fast kick from the hips) · 4 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -1501,7 +1501,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-02-04-swim",
@@ -1560,7 +1560,7 @@ export const planData = {
    "title": "Swim — long continuous 2,800 yd",
    "label": "long continuous 2,800 yd",
    "category": "swim",
-   "details": "WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 2,300 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1626,7 +1626,7 @@ export const planData = {
    "title": "Swim — CSS TEST 2,200 yd",
    "label": "CSS TEST 2,200 yd",
    "category": "swim",
-   "details": "WU 600 incl. 4 × 50 build · 400 TT all-out · 10 min easy/kick · 200 TT all-out (a true max — no fade-to-cruise) · CD 600+",
+   "details": "WU 600 incl. 4 × 50 build · 400 TT all-out, EVEN-PACED: first 100 at ~1:40–1:42 (not 1:32), hold it, build the last 100 · 10 min easy/kick · 200 TT all-out (a true max — no fade-to-cruise) · CD 600+",
    "parts": [
     {
      "cat": "swim",
@@ -1721,7 +1721,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,300 yd",
    "label": "50s intervals 2,300 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 300 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1768,7 +1768,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,400 yd",
    "label": "technique / tools 1,400 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 6 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 25 kick (kickboard, small fast kick from the hips) · 4 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -1781,7 +1781,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-02-11-swim",
@@ -1840,7 +1840,7 @@ export const planData = {
    "title": "Swim — long continuous 3,000 yd",
    "label": "long continuous 3,000 yd",
    "category": "swim",
-   "details": "WU 300 · 2,500 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 400 continuous @ 1:52 → 1:46, negative split (pacing 400: first 200 ~1:52, second 200 ~1:46; first 100 no faster than 1:50) · 2,100 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1906,7 +1906,7 @@ export const planData = {
    "title": "Swim — CSS pyramid 2,600 yd",
    "label": "CSS pyramid 2,600 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 4 × 50 fast on 1:00 · CD 200",
+   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:46–1:50 (20 s rest) + 4 × 50 fast on 1:00 · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -1977,7 +1977,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,300 yd",
    "label": "50s intervals 2,300 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 300 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2025,7 +2025,7 @@ export const planData = {
    "title": "Swim — long continuous 3,000 yd",
    "label": "long continuous 3,000 yd",
    "category": "swim",
-   "details": "WU 300 · 2,500 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 2,500 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2364,7 +2364,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,000 yd",
    "label": "50s intervals 2,000 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 20 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 200 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2412,7 +2412,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,200 yd",
    "label": "technique / tools 1,200 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 4 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -2425,7 +2425,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-03-04-swim",
@@ -2483,7 +2483,7 @@ export const planData = {
    "title": "Swim — long continuous 2,400 yd",
    "label": "long continuous 2,400 yd",
    "category": "swim",
-   "details": "WU 300 · 1,900 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 1,900 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2644,7 +2644,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,300 yd",
    "label": "50s intervals 2,300 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 300 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 300 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2691,7 +2691,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,400 yd",
    "label": "technique / tools 1,400 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 6 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 25 kick (kickboard, small fast kick from the hips) · 4 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -2704,7 +2704,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-03-11-swim",
@@ -2763,7 +2763,7 @@ export const planData = {
    "title": "Swim — long continuous 3,000 yd",
    "label": "long continuous 3,000 yd",
    "category": "swim",
-   "details": "WU 300 · 2,500 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 400 continuous @ 1:52 → 1:46, negative split (pacing 400: first 200 ~1:52, second 200 ~1:46; first 100 no faster than 1:50) · 2,100 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2853,7 +2853,7 @@ export const planData = {
    "title": "Swim — CSS pyramid 2,700 yd",
    "label": "CSS pyramid 2,700 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 6 × 50 fast on 1:00 · CD 200",
+   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:46–1:50 (20 s rest) + 6 × 50 fast on 1:00 · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2948,7 +2948,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,400 yd",
    "label": "50s intervals 2,400 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 400 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 400 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -2995,7 +2995,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,500 yd",
    "label": "technique / tools 1,500 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 6 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 25 kick (kickboard, small fast kick from the hips) · 5 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -3008,7 +3008,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-03-18-swim",
@@ -3067,7 +3067,7 @@ export const planData = {
    "title": "Swim — long continuous 3,200 yd",
    "label": "long continuous 3,200 yd",
    "category": "swim",
-   "details": "WU 300 · 2,700 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 2,700 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3252,7 +3252,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,200 yd",
    "label": "50s intervals 2,200 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 200 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3299,7 +3299,7 @@ export const planData = {
    "title": "Swim — long continuous 2,800 yd",
    "label": "long continuous 2,800 yd",
    "category": "swim",
-   "details": "WU 300 · 2,300 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 2,300 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3411,7 +3411,7 @@ export const planData = {
    "title": "Swim — CSS pyramid 2,700 yd",
    "label": "CSS pyramid 2,700 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 6 × 50 fast on 1:00 · CD 200",
+   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:46–1:50 (20 s rest) + 6 × 50 fast on 1:00 · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3506,7 +3506,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,400 yd",
    "label": "50s intervals 2,400 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 400 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 400 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3553,7 +3553,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,500 yd",
    "label": "technique / tools 1,500 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 6 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 25 kick (kickboard, small fast kick from the hips) · 5 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -3566,7 +3566,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-04-01-swim",
@@ -3625,7 +3625,7 @@ export const planData = {
    "title": "Swim — long continuous 3,200 yd",
    "label": "long continuous 3,200 yd",
    "category": "swim",
-   "details": "WU 300 · 2,700 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 400 continuous @ 1:52 → 1:46, negative split (pacing 400: first 200 ~1:52, second 200 ~1:46; first 100 no faster than 1:50) · 2,300 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3810,7 +3810,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,500 yd",
    "label": "50s intervals 2,500 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 500 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -3857,7 +3857,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,500 yd",
    "label": "technique / tools 1,500 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 6 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 25 kick (kickboard, small fast kick from the hips) · 5 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -3870,7 +3870,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-04-08-swim",
@@ -3929,7 +3929,7 @@ export const planData = {
    "title": "Swim — long continuous 3,300 yd",
    "label": "long continuous 3,300 yd",
    "category": "swim",
-   "details": "WU 300 · 2,800 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 2,800 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -4019,7 +4019,7 @@ export const planData = {
    "title": "Swim — CSS TEST 2,400 yd",
    "label": "CSS TEST 2,400 yd",
    "category": "swim",
-   "details": "WU 600 incl. 4 × 50 build · 400 TT all-out · 10 min easy/kick · 200 TT all-out (a true max — no fade-to-cruise) · CD 800+",
+   "details": "WU 600 incl. 4 × 50 build · 400 TT all-out, EVEN-PACED: first 100 at ~1:40–1:42 (not 1:32), hold it, build the last 100 · 10 min easy/kick · 200 TT all-out (a true max — no fade-to-cruise) · CD 800+",
    "parts": [
     {
      "cat": "swim",
@@ -4114,7 +4114,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,500 yd",
    "label": "50s intervals 2,500 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 500 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -4161,7 +4161,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,500 yd",
    "label": "technique / tools 1,500 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 6 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 25 kick (kickboard, small fast kick from the hips) · 5 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -4174,7 +4174,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-04-15-swim",
@@ -4233,7 +4233,7 @@ export const planData = {
    "title": "Swim — long continuous 3,400 yd",
    "label": "long continuous 3,400 yd",
    "category": "swim",
-   "details": "WU 300 · 2,900 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 400 continuous @ 1:52 → 1:46, negative split (pacing 400: first 200 ~1:52, second 200 ~1:46; first 100 no faster than 1:50) · 2,500 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -4418,7 +4418,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,200 yd",
    "label": "50s intervals 2,200 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 200 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 200 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -4442,7 +4442,7 @@ export const planData = {
    "title": "Swim — technique / tools 1,200 yd",
    "label": "technique / tools 1,200 yd",
    "category": "swim",
-   "details": "drills (scull / closed-fist / single-arm) · breaststroke timing · fins + snorkel kick · optional",
+   "details": "WU 200 · 6 × 50 drill with fins (catch-up / fingertip drag / 6-1-6, breathe to the LEFT on drill lengths) · 4 × 50 breaststroke (pull–breathe–kick–glide, hold the glide 2 s) · 4 × 100 pull (buoy + paddles: long catch, count strokes per 25, breathe 3s) · CD 100",
    "parts": [
     {
      "cat": "swim",
@@ -4455,7 +4455,7 @@ export const planData = {
     "ows": false,
     "outdoorOk": false,
     "test": false,
-    "optional": true,
+    "optional": false,
     "locked": false
    },
    "id": "2027-04-22-swim",
@@ -4490,7 +4490,7 @@ export const planData = {
    "title": "Swim — long continuous 2,600 yd",
    "label": "long continuous 2,600 yd",
    "category": "swim",
-   "details": "WU 300 · 2,100 continuous @ 1:55–2:00 (bilateral) · CD 200",
+   "details": "WU 300 · 2,100 continuous @ 1:58–2:03 (bilateral) · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -4556,7 +4556,7 @@ export const planData = {
    "title": "Swim — CSS pyramid 2,800 yd",
    "label": "CSS pyramid 2,800 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 8 × 50 fast on 1:00 · CD 200",
+   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:46–1:50 (20 s rest) + 8 × 50 fast on 1:00 · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -4651,7 +4651,7 @@ export const planData = {
    "title": "Swim — 50s intervals 2,500 yd",
    "label": "50s intervals 2,500 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:47–0:50, even @ CSS — ~10 s rest each) · 500 pull (buoy + small paddles) @ aerobic, breathe 3s · CD 200",
+   "details": "WU 400 · drill 200 (left-breathing single-arm) · 24 × 50 on 1:05 (odd fast 0:49–0:52, even @ CSS — ~10 s rest each) · 500 pull (buoy + paddles, count strokes per 25 and hold the count) @ aerobic, breathe 3s · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -4770,7 +4770,7 @@ export const planData = {
    "title": "Swim — long aerobic (pool) 2,500 yd",
    "label": "long aerobic (pool) 2,500 yd",
    "category": "swim",
-   "details": "WU 300 · 2,000 continuous @ 1:55–2:00 with a sighting lift every 6th length · CD 200. The usual Friday long swim, with sighting practice",
+   "details": "WU 300 · 2,000 continuous @ 1:58–2:03 with a sighting lift every 6th length · CD 200. The usual Friday long swim, with sighting practice",
    "parts": [
     {
      "cat": "swim",
@@ -5074,7 +5074,7 @@ export const planData = {
    "title": "Swim — long aerobic (pool) 2,400 yd",
    "label": "long aerobic (pool) 2,400 yd",
    "category": "swim",
-   "details": "WU 300 · 1,900 continuous @ 1:55–2:00 sighting every 6th length · CD 200",
+   "details": "WU 300 · 1,900 continuous @ 1:58–2:03 sighting every 6th length · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -5164,7 +5164,7 @@ export const planData = {
    "title": "Swim — CSS pyramid 2,800 yd",
    "label": "CSS pyramid 2,800 yd",
    "category": "swim",
-   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:43–1:47 (20 s rest) + 8 × 50 fast on 1:00 · CD 200",
+   "details": "WU 400 · drill 200 (6-1-6 / catch-up breathing left) · pyramid 100-200-300-400-300-200-100 @ 1:46–1:50 (20 s rest) + 8 × 50 fast on 1:00 · CD 200",
    "parts": [
     {
      "cat": "swim",
@@ -5725,7 +5725,7 @@ export const planData = {
    "title": "Swim — race-week sharpener 2,400 yd",
    "label": "race-week sharpener 2,400 yd",
    "category": "swim",
-   "details": "WU 500 · 8 × 100 @ CSS on 2:05 · 4 × 50 fast on 1:00 · 400 pull · CD 300",
+   "details": "WU 500 · 8 × 100 @ CSS on 2:05 · 4 × 50 fast on 1:00 · 400 pull · CD 500",
    "parts": [
     {
      "cat": "swim",

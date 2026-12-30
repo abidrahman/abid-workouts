@@ -36,13 +36,14 @@ export const ZONES = [
 ];
 
 // The CSS and FTP the plan's workout paces and watts were written against.
-export const PLAN_BASIS = { css: '1:45', ftp: 186 };
+export const PLAN_BASIS = { css: '1:48', ftp: 186 };
 
 // Results carried over from the fall block. Tests logged on the Info tab are added on top.
 export const TEST_HISTORY = [
   { id: 'h-css-1', kind: 'css', date: '2026-09-21', t400: '7:06', t200: '3:20', css: '1:53', note: 'Fall baseline.' },
   { id: 'h-css-2', kind: 'css', date: '2026-11-10', t400: '6:34', t200: '3:19', css: '1:45', note: '200 was not a true max, so working CSS = 400 pace + ~6 s.' },
   { id: 'h-css-3', kind: 'css', date: '2026-12-21', css: '1:50', note: 'Provisional: 4 × 300 at 1:45 felt too hard. Confirm at the Dec 29 retest.' },
+  { id: 'h-css-4', kind: 'css', date: '2026-12-29', t400: '6:48', t200: '3:11', css: '1:48', note: '400 opened at 1:32 and faded; 200 was a PR. Low-readiness day. Plan paces cut from 1:48.' },
   { id: 'h-ftp-1', kind: 'ftp', date: '2026-10-01', avg20: 196, ftp: 186, note: 'Fall baseline (Keiser). Opened too hard, 12% fade.' },
 ];
 
@@ -73,7 +74,7 @@ export const WEEKLY_SHAPE = {
     ['Mon', 'Threshold swim + S-FULL-A (easy day after the long ride)'],
     ['Tue', 'Keiser tempo ride + short brick'],
     ['Wed', '50s swim + S-FULL-B'],
-    ['Thu', 'Technique / tools swim (optional) + easy ride'],
+    ['Thu', 'Technique / tools swim (fins, kickboard, buoy + paddles, breaststroke) + easy ride'],
     ['Fri', 'Easy / long run + M-RUN + long swim'],
     ['Sat', 'Rest / active rest — hike or ski, easy, optional'],
     ['Sun', 'Long ride in the morning (+ short brick from mid-March)'],
@@ -83,7 +84,7 @@ export const WEEKLY_SHAPE = {
 
 export const GUARDRAILS = [
   ['Shins', 'Low-run plan: 1 run/wk in January, 2/wk Feb–early Mar, max 3/wk from Mar 8 (two are always ~15-min bricks; the 3rd run only happens if the last one left the shins quiet). Long run grows ≤0.5 mi/wk and caps at 7 mi. Any run can swap for equal-time Keiser, stairmaster or ski erg — never make it up later. Pain that changes your gait or soreness the next morning → skip the next run. Orthotics + soft surface for every run.'],
-  ['Swim streak', 'Mon + Wed + Fri clear ~6,000 yd in most weeks. The Thursday technique swim is the first to drop. Japan week (Wk 8) is a planned pause.'],
+  ['Swim streak', 'Mon + Wed + Fri clear ~6,000 yd in most weeks. Thursday tools swim is the key stroke session until the private lessons: drop the Wed pull before it. Paddles: ≤800 yd/wk for the first month; swap to buoy only if a shoulder pinches. Japan week (Wk 8) is a planned pause.'],
   ['Strength + mobility', '2×/wk through Wk 19 (S-FULL-B becomes a 30-min lite version from March), 1× in down weeks and taper. Last session Mon May 17. M-RUN after every run and on Saturday rest days — this replaces the run mileage.'],
   ['Fuelling', 'Practise race nutrition on every ride ≥ 2 h. Build to 60–80 g carbs/hr by April.'],
   ['Weekend swap', 'Saturday is rest / active rest: an easy hike or ski is welcome but optional, and not a workout. Long ride Sunday morning. Skiing or hiking Sunday instead? Swap: long ride Saturday, drop the brick off it (Friday’s run is the day before). Big leg day on Saturday → trim Sunday’s ride by up to 30 min.'],
@@ -103,22 +104,22 @@ export const WORKOUT_TYPES = [
     how: ['Swim: start controlled, sight every 6–8 strokes, settle to aerobic-plus.', 'Bike: 150–160 W, first 20 min ~145 W, eat and drink on schedule.', 'Run: run/walk 9:1 from the start, walk every aid station. Drop the walk breaks only after mile 9 if the shins are quiet.'] },
   { id: 'css-test', cat: 'swim', name: 'CSS test', match: (s) => /css test/i.test(s.title),
     why: 'Re-sets your swim pace zones.',
-    how: ['Long warm-up with builds.', '400 all-out, 10 min easy, then 200 all-out.', 'CSS ≈ (400 time − 200 time) / 2 per 100.'] },
+    how: ['Go in rested: no hard swim or leg day the day before.', 'Long warm-up with builds.', '400 all-out but EVEN: first 100 at ~1:40–1:42, not 1:32. Hold, then build the last 100.', '10 min easy, then 200 all-out.', 'CSS ≈ (400 time − 200 time) / 2 per 100.'] },
   { id: 'css-pyramid', cat: 'swim', name: 'CSS pyramid', match: (s) => /pyramid/i.test(s.title),
     why: 'Holds threshold pace while the rep length changes, which teaches pacing.',
-    how: ['100-200-300-400-300-200-100 at 1:43–1:47 / 100.', '~20 s rest.', 'Breathe bilateral on the way down.'] },
+    how: ['100-200-300-400-300-200-100 at 1:46–1:50 / 100.', '~20 s rest.', 'Breathe bilateral on the way down.'] },
   { id: 'threshold', cat: 'swim', name: 'Threshold reps', match: (s) => /threshold|sharpener/i.test(s.title),
     why: 'Raises CSS. Hold pace with short rest.',
     how: ['Hold every rep at CSS on a tight send-off.', 'The last rep should match the first.', 'Keep the stroke long, not just faster.'] },
   { id: 'fifties', cat: 'swim', name: '50s intervals', match: (s) => /50s/i.test(s.title),
     why: 'Speed plus turnover with lots of resets for technique.',
-    how: ['Odd fast (0:47–0:50), even at CSS.', 'Quiet kick, early catch.', 'Use the pull set to groove left-side breathing.'] },
+    how: ['Odd fast (0:49–0:52), even at CSS.', 'Quiet kick, early catch.', 'Pull set with buoy + paddles: count strokes per 25 and hold that count; breathe 3s.'] },
   { id: 'long-swim', cat: 'swim', name: 'Long continuous swim', match: (s) => /long continuous|aerobic/i.test(s.title) && s.category === 'swim',
     why: 'Race-specific endurance. Can you hold form for 30–40 min?',
-    how: ['1:55–2:00 / 100 yd, bilateral breathing.', 'Sight every 6th length from April.', 'Negative-split the second half.'] },
+    how: ['1:58–2:03 / 100 yd, bilateral breathing.', 'Every ~2 weeks it opens with a pacing 400: first 200 ~1:52, second ~1:46, first 100 no faster than 1:50. Learn what even feels like.', 'Sight every 6th length from April.', 'Negative-split the second half.'] },
   { id: 'technique', cat: 'swim', name: 'Technique / tools', match: (s) => /technique/i.test(s.title),
-    why: 'Drills, breaststroke and toys. First swim to drop if the week is tight.',
-    how: ['Scull, closed-fist, single-arm, catch-up.', 'Breaststroke timing (pull–breathe–kick–glide).', 'Fins + snorkel kick for body position.'] },
+    why: 'Your swim is technique-limited: this is the stroke session. Fins let drills run at real speed; paddles exaggerate the catch; breaststroke and kick round you out.',
+    how: ['Fins: catch-up, fingertip drag, 6-1-6 — breathe LEFT on drill lengths.', 'Breaststroke: pull–breathe–kick–glide, hold the glide 2 s.', 'Kickboard 25s: small, fast kick from the hips.', 'Pull 100s with buoy + paddles: long catch, count strokes per 25, breathe 3s.', 'Paddles ≤800 yd/wk at first; drop them if a shoulder pinches.'] },
   { id: 'ows', cat: 'swim', name: 'Open-water swim', match: (s) => s.flags?.ows,
     why: 'Wetsuit, cold water, sighting and starts. The race-day skills you can’t get in a pool.',
     how: ['Never alone: buddy + tow float.', 'Neoprene cap/booties under 58°F; under 55°F cut it short.', 'Sight every 6–8 strokes on a fixed shore target.'] },
@@ -166,8 +167,8 @@ export const GEAR = [
   { section: 'prep', label: 'Prep', blurb: 'What you need to train well between now and race week.', groups: [
     { group: 'Swim', items: [
       { id: 'swim-fins', name: 'Short fins', note: 'Technique days', by: '2027-01-03' },
-      { id: 'swim-snorkel', name: 'Centre-mount snorkel', note: 'Technique days', by: '2027-01-03' },
-      { id: 'swim-paddles', name: 'Small paddles', note: 'For pull sets', by: '2027-01-04' },
+      { id: 'swim-snorkel', name: 'Centre-mount snorkel (optional)', note: 'Nice to have for drills; the plan no longer needs it', by: '2027-02-01' },
+      { id: 'swim-paddles', name: 'Paddles', note: 'Wed + Thu pull sets', by: '2027-01-04' },
       { id: 'swim-wetsuit', name: 'Full-sleeve wetsuit', note: 'Get it before the first OWS (Apr 29); try it in the pool', by: '2027-04-15' },
       { id: 'swim-neoprene', name: 'Neoprene cap + booties', note: 'For lake swims under 58°F', by: '2027-04-25' },
       { id: 'swim-towfloat', name: 'Tow float', note: 'Every lake swim', by: '2027-04-25' },
