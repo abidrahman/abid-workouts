@@ -1,7 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { planData } from '../victoria-prep/plan-data.js';
-import { calendar, lastEntry, liftHistory, movesFromOrders, scheduledWorkouts } from './plan.js';
+import { calendar, dateKey, lastEntry, liftHistory, movesFromOrders, scheduledWorkouts, scheduleWeeks } from './plan.js';
+
+test('week navigation follows the 21 plan weeks, including a change of month and week off', () => {
+  const sessions = scheduledWorkouts({});
+  const weeks = scheduleWeeks(sessions);
+  assert.deepEqual(weeks, calendar.map(week => week.map(day => day.date)));
+  const [first, second] = sessions;
+  const extended = scheduleWeeks(scheduledWorkouts({
+    [first.workout.id]: '2027-01-01', [second.workout.id]: '2027-05-31',
+  }));
+  assert.deepEqual(extended[0].map(dateKey), ['2027-01-01', '2027-01-02', '2027-01-03']);
+  assert.deepEqual(extended.at(-1).map(dateKey), ['2027-05-31']);
+  assert.deepEqual(extended.slice(1, -1), weeks);
+});
 
 test('every available weekday has one session, excluding Victoria travel and skiing dates', () => {
   const away = new Set(planData.sessions.filter(s => ['ski', 'travel'].includes(s.category)).map(s => s.dateKey));

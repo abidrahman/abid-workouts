@@ -129,8 +129,8 @@ Info tabs use `priya-workouts/plan.js` for Jan 4 – May 30, 2027. Normal weeks 
 three strength sessions, one run and one StairMaster session. Four-day weeks use
 an upper/lower split, an easy run and a full-body lift. Trips and weekends start free.
 
-The calendar shows today’s details and a full month. Drag to a date number to
-move or onto a workout to swap, including on touchscreens. The workout sheet’s
+The calendar shows today’s details and a Monday–Sunday week. Drag the workout
+icon to a date number to move or onto a workout to swap. The workout sheet’s
 **Move or swap** control also works across months. All January–May dates are
 available, including occupied dates. **Info → Lifting progress** plots the
 heaviest set (least assistance for pull-ups) per session and lists all logged sets.

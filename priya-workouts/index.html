@@ -48,17 +48,17 @@
             <span id="month" aria-live="polite"></span>
             <small>2027</small>
             <svg class="chevron" aria-hidden="true"><use href="#arrow" /></svg>
-            <select id="months" aria-label="Jump to month"></select>
+            <select id="weeks" aria-label="Jump to week"></select>
           </h1>
           <button id="today" hidden>Today</button>
-          <button id="previous" class="circle" aria-label="Previous month"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
-          <button id="next" class="circle" aria-label="Next month"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
+          <button id="previous" class="circle" aria-label="Previous week"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
+          <button id="next" class="circle" aria-label="Next week"><svg aria-hidden="true"><use href="#arrow" /></svg></button>
         </div>
-        <div id="weekdays" aria-hidden="true">
-          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        <div id="week">
+          <div id="dates" aria-label="Days of the week"></div>
+          <div id="workouts" aria-live="polite"></div>
         </div>
-        <div id="workouts"></div>
-        <p class="hint">Tap for details. Drag to a date to move, or onto another workout to swap.</p>
+        <p class="hint">Tap for details. Drag the workout icon to a date to move, or onto another workout to swap.</p>
         <div id="feedback" hidden><span role="status"></span><button>Undo</button></div>
         <div id="drag-label" aria-hidden="true" hidden></div>
       </section>
@@ -90,7 +90,7 @@
         </article>
         <article>
           <h2>Using the calendar</h2>
-          <p>Tap the month to jump ahead. Drag a workout onto a date number to move it, or onto a workout to trade places. You can also open a workout and choose “Move or swap” for any date from January through May. The log moves with it.</p>
+          <p>Tap the month to pick a week. Drag a workout icon onto a date number to move it, or onto another workout to trade places. Hold the icon over an arrow to change weeks. You can also open a workout and choose “Move or swap” for any date from January through May. The log moves with it.</p>
           <p>Try to leave a day between hard sessions for the same muscles. The calendar won’t stop you from moving workouts onto weekends, trips or other training days.</p>
           <p>Log dumbbells per hand and barbells including the bar. Leave unused rows blank. “Last time” shows the most recent earlier entry for that exercise, even in a different workout.</p>
           <p>Sets, notes, swaps and check-offs save only in this browser on this device. They won’t sync to other devices, and clearing site data removes them.</p>

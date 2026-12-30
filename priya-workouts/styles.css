@@ -20,7 +20,7 @@
 [hidden] { display: none !important; }
 body, h1, h2, h3, p { margin: 0; }
 body:has(dialog[open]) { overflow: hidden; }
-header, main { width: min(960px, 92%); margin-inline: auto; }
+header, main { width: min(760px, 92%); margin-inline: auto; }
 header, nav, .brand, .toolbar, .card-top, .rest, .action, .sheet-heading, footer, .swap {
   display: flex;
   align-items: center;
@@ -61,7 +61,7 @@ h1 { font-size: clamp(1.8rem, 7vw, 3rem); line-height: 1.15; }
 }
 h1 small { font: 700 .5em "Segoe UI", system-ui, sans-serif; letter-spacing: 0; }
 .chevron { transform: rotate(90deg); width: 16px; height: 16px; }
-#months { position: absolute; width: 100%; height: 100%; inset: 0; opacity: 0; font: 1rem "Segoe UI", system-ui, sans-serif; }
+#weeks { position: absolute; width: 100%; height: 100%; inset: 0; opacity: 0; font: 1rem "Segoe UI", system-ui, sans-serif; }
 .circle {
   background: var(--butter);
   border-radius: 50%;
@@ -74,40 +74,38 @@ h1 small { font: 700 .5em "Segoe UI", system-ui, sans-serif; letter-spacing: 0; 
 #previous { transform: rotate(180deg); }
 #today { padding-inline: 8px; }
 .circle:disabled, #move:disabled { opacity: .45; }
-#weekdays, #workouts { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-#weekdays { text-align: center; font-weight: 700; margin-bottom: 10px; color: var(--leaf); }
-.day {
-  border-radius: 16px;
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--line);
-  padding: 4px;
-  min-height: 100px;
-  text-align: center;
-}
-.day time { display: block; font-weight: 700; padding-block: 4px; }
-.day[aria-current] { background: var(--lemon); box-shadow: inset 0 0 0 2px var(--ink); }
-.free { display: block; padding-top: 12px; color: #5b7268; font-size: .86rem; }
-.chip {
-  background: var(--card);
+#dates { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-bottom: 20px; }
+#dates button {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
+  border-radius: 50px;
+  padding: 8px 0;
+  width: min(100%, 62px);
+  justify-self: center;
+  font-size: .92rem;
+  -webkit-text-fill-color: currentColor;
+}
+#dates strong { font-size: 1.45rem; }
+#dates button:disabled { color: #64776c; }
+#dates [aria-current] { background: var(--lemon); color: var(--ink); }
+#dates i { width: 7px; height: 7px; border-radius: 50%; margin: 4px; background: var(--dot); }
+#dates svg { width: 15px; height: 15px; }
+#workouts { display: grid; gap: 12px; }
+#workouts .rest { padding: 8px 18px; }
+#workouts .chip {
+  display: block;
   width: 100%;
-  min-height: 60px;
-  padding: 5px;
-  font-size: .86rem;
-  line-height: 1.18;
-  border-radius: 12px;
-  touch-action: none;
+  padding: 18px 26px;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   cursor: grab;
 }
-.chip + .chip { margin-top: 4px; }
-.chip svg { width: 21px; height: 21px; }
-.short { display: none; }
+.chip .illustration { touch-action: none; }
+.chip .rainbow { right: 18%; width: 120px; height: 120px; opacity: .25; }
 .dragging { opacity: .4; }
 .drop-target { outline: 3px dashed var(--ink); outline-offset: -2px; }
 .hint { text-align: center; padding: 14px 0 32px; color: var(--leaf); font-size: .92rem; }
@@ -266,23 +264,17 @@ label { display: block; font-weight: 700; margin: 20px 0 8px; }
 .swap { gap: 10px; }
 #alternatives button { display: block; text-decoration: underline; }
 @media (hover: hover) {
-  .card:hover, .chip:hover, .circle:enabled:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+  .card:hover, #dates button:enabled:hover, .circle:enabled:hover { box-shadow: inset 0 0 0 2px var(--ink); }
   nav a:not([aria-current]):hover, #today:hover, .add:hover { text-decoration: underline; }
 }
 @media (max-width: 900px) {
-  .chip { flex-direction: column; font-size: .8rem; gap: 3px; }
   .illustration { width: 52px; }
   .card-top { gap: 10px; }
   .card-copy strong { font-size: 1.35rem; }
 }
 @media (max-width: 760px) {
   .card { grid-template-columns: 1fr; gap: 12px; }
-  .long { display: none; }
-  .short { display: inline; }
-  .day { padding: 2px; min-height: 84px; border-radius: 12px; }
-  .chip { font-size: .75rem; min-height: 52px; border-radius: 10px; padding-inline: 0; }
-  #weekdays, #workouts { gap: 3px; }
-  #weekdays, .free { font-size: .78rem; }
+  .chip .rainbow { width: 92px; height: 92px; }
 }
 @media (max-width: 570px) {
   header { padding-block: 18px; }
@@ -292,8 +284,11 @@ label { display: block; font-weight: 700; margin: 20px 0 8px; }
   .brand { gap: 6px; }
   .toolbar, .toolbar h1 { gap: 5px; }
   .toolbar { margin: 18px 0; }
-  .card { padding: 13px 14px; border-radius: 20px; }
-  .chip { font-size: clamp(.64rem, 2.8vw, .75rem); }
+  #dates { margin-bottom: 16px; }
+  #dates button { gap: 2px; padding: 7px 0; font-size: .8rem; }
+  #dates strong { font-size: 1.2rem; }
+  #workouts { gap: 10px; }
+  .card, #workouts .chip { padding: 13px 14px; border-radius: 20px; }
   .hint, .rest { font-size: .85rem; }
   .preview { padding: 10px 12px; font-size: .85rem; border-radius: 12px; }
   .illustration::after { width: 16px; height: 16px; }

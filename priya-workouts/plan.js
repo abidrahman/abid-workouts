@@ -156,6 +156,22 @@ export function scheduledWorkouts(moves) {
   }).sort((a, b) => a.date - b.date);
 }
 
+export function scheduleWeeks(sessions) {
+  const first = dateKey(calendar[0][0].date);
+  const last = dateKey(calendar.at(-1).at(-1).date);
+  const start = sessions[0].key < first ? firstDate : first;
+  const end = sessions.at(-1).key > last ? lastDate : last;
+  const weeks = [];
+  // Include the partial weeks at the edges of January and May only if used.
+  const date = new Date(`${start}T12:00:00`);
+  while (dateKey(date) <= end) {
+    if (!weeks.length || date.getDay() === 1) weeks.push([]);
+    weeks.at(-1).push(new Date(date));
+    date.setDate(date.getDate() + 1);
+  }
+  return weeks;
+}
+
 export function liftHistory(days, logs, exercise) {
   const history = [];
   for (const { date, workout } of days) {

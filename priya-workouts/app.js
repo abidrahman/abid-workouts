@@ -1,5 +1,5 @@
 import {
-  calendar, dateKey, exercises, firstDate, lastDate, lastEntry, liftHistory, movesFromOrders, scheduledWorkouts,
+  calendar, dateKey, exercises, firstDate, lastDate, lastEntry, liftHistory, movesFromOrders, scheduledWorkouts, scheduleWeeks,
 } from './plan.js';
 import { enableDrag } from './drag.js';
 
@@ -57,111 +57,114 @@ function renderStatus() {
 }
 
 const planDays = new Map(calendar.flat().map(day => [dateKey(day.date), day]));
-const months = [...new Set([...planDays.keys()].map(key => key.slice(0, 7)))];
+let weeks = scheduleWeeks(sessions);
 let today = dateKey(new Date());
-let month = today < firstDate ? months[0] : today > lastDate ? months.at(-1) : today.slice(0, 7);
+let weekIndex = weekOf(today);
 let selected;
 const labels = { strength: 'Strength', run: 'Run', stairs: 'StairMaster' };
-const compactLabels = {
-  squat: 'Back<br>Quads', hinge: 'Glutes<br>Delts', skill: 'Chest<br>Hams',
-  upper: 'Upper', lower: 'Lower', full: 'Full', run: 'Run', stairs: 'Stairs',
-};
-const monthLabel = key => fmt(new Date(`${key}-01T12:00:00`), { month: 'long' });
 const sessionsOn = key => sessions.filter(session => session.key === key);
 
-$('#months').innerHTML = months.map(key =>
-  `<option value="${key}">${monthLabel(key)}</option>`
-).join('');
+function weekOf(key) {
+  const index = weeks.findIndex(week => dateKey(week.at(-1)) >= key);
+  return index < 0 ? weeks.length - 1 : index;
+}
 
-function workoutCard(session) {
+function workoutCard(session, featured = false) {
   const { date, key, workout } = session;
   const done = state.logs[workout.id]?.done;
-  const preview = workout.moves
-    ? workout.moves.map(move => `<span class="prescription">${move.label}<b>${move.sets} × ${move.reps}</b></span>`).join('')
-    : `<span>${workout.focus}</span>`;
-  return `<button class="card ${workout.kind}" data-session="${sessions.indexOf(session)}">
+  const when = featured ? 'Today' : fmt(date, { weekday: 'short' });
+  const preview = workout.moves?.map(move =>
+    `<span class="prescription">${move.label}<b>${move.sets} × ${move.reps}</b></span>`
+  ).join('') ?? workout.focus;
+  return `<button class="card ${workout.kind} ${featured ? '' : 'chip'}" data-date="${key}" data-session="${sessions.indexOf(session)}">
     <span class="card-top">
       <span class="illustration">${icon(workout.kind)}</span>
       <span class="card-copy">
-        <span class="eyebrow">${key === today ? 'Today' : 'Up next'} · ${shortDate(date)} · ${workout.minutes} min</span>
+        <span class="eyebrow">${when} · ${shortDate(date)} · ${workout.minutes} min</span>
         <strong>${workout.title}</strong>
         <span class="action">${done ? `${icon('check')} Done · View log` : workout.moves ? 'Open workout & log sets' : 'Open workout'}</span>
       </span>
       <span class="rainbow" aria-hidden="true"></span>
       <span class="circle">${icon('arrow')}</span>
     </span>
-    <span class="preview">${preview}</span>
+    ${featured ? `<span class="preview">${preview}</span>` : ''}
   </button>`;
 }
 
-function restLabel(key, compact = false) {
+function restLabel(key) {
   const day = planDays.get(key);
-  if (day?.away) return compact ? 'Away' : 'Time off';
-  if (day && !day.workout) return compact ? 'Rest' : 'Active recovery';
-  return compact ? '' : 'No workout scheduled';
+  if (day?.away) return 'Time off';
+  if (day && !day.workout) return 'Active recovery';
+  return 'No workout scheduled';
 }
 
 function renderToday() {
   const list = sessionsOn(today);
-  const next = sessions.find(session => session.key > today);
-  $('#today-workouts').innerHTML = list.length ? list.map(workoutCard).join('') :
-    `<p class="rest">${icon('rest')} Today · ${shortDate(new Date())} · ${restLabel(today)}</p>
-    ${next ? workoutCard(next) : ''}`;
+  $('#today-workouts').hidden = !list.length && !planDays.has(today);
+  $('#today-workouts').innerHTML = list.length ? list.map(session => workoutCard(session, true)).join('') :
+    `<p class="rest">${icon('rest')} Today · ${shortDate(new Date())} · ${restLabel(today)}</p>`;
 }
 
-function chip(session) {
-  const { workout, date } = session;
-  const done = state.logs[workout.id]?.done;
-  const label = `${fullDate(date)}, ${workout.title}, ${workout.minutes} min${done ? ', done' : ''}`;
-  return `<button class="chip ${workout.kind}" data-session="${sessions.indexOf(session)}" aria-label="${label}" title="${label}">
-    ${icon(done ? 'check' : workout.kind)}
-    <span class="long">${workout.title}</span><span class="short">${compactLabels[workout.name]}</span>
-  </button>`;
-}
-
-function renderMonth(key) {
-  month = key;
-  $('#month').textContent = monthLabel(month);
-  $('#months').value = month;
-  $('#previous').disabled = month === months[0];
-  $('#next').disabled = month === months.at(-1);
-  $('#today').hidden = !months.includes(today.slice(0, 7)) || today.startsWith(month);
-  const date = new Date(`${month}-01T12:00:00`);
-  const offset = (date.getDay() + 6) % 7;
-  const cells = [];
-  while (dateKey(date).startsWith(month)) {
+function renderWeek(index) {
+  weekIndex = index;
+  const week = weeks[index];
+  const first = week[0];
+  const last = week.at(-1);
+  $('#month').textContent = first.getMonth() === last.getMonth()
+    ? fmt(first, { month: 'long' })
+    : `${fmt(first, { month: 'short' })}–${fmt(last, { month: 'short' })}`;
+  $('#weeks').value = index;
+  $('#previous').disabled = index === 0;
+  $('#next').disabled = index === weeks.length - 1;
+  $('#today').hidden = today < firstDate || today > lastDate || weekOf(today) === index;
+  const dates = [];
+  const cards = [];
+  for (const date of week) {
     const key = dateKey(date);
     const list = sessionsOn(key);
-    cells.push(`<div class="day" data-date="${key}" ${!cells.length ? `style="grid-column-start:${offset + 1}"` : ''}
-      ${key === today ? 'aria-current="date"' : ''}>
-      <time datetime="${key}">${date.getDate()}</time>
-      ${list.length ? list.map(chip).join('') : `<span class="free" aria-label="${restLabel(key)}">${restLabel(key, true)}</span>`}
-    </div>`);
-    date.setDate(date.getDate() + 1);
+    const done = list.length && list.every(s => state.logs[s.workout.id]?.done);
+    const label = list.map(s => s.workout.title).join(', ') || restLabel(key);
+    dates.push(`<button class="day" data-date="${key}" ${list.length ? '' : 'disabled'}
+        aria-label="${fullDate(date)}, ${label}${done ? ', done' : ''}" ${key === today ? 'aria-current="date"' : ''}>
+      <span>${fmt(date, { weekday: 'narrow' })}</span>
+      <strong>${date.getDate()}</strong>
+      ${done ? icon('check') : `<i class="${list[0]?.workout.kind ?? ''}"></i>`}
+    </button>`);
+    if (list.length) cards.push(...list.map(session => workoutCard(session)));
+    else cards.push(`<div class="day rest" data-date="${key}">${icon('rest')} ${shortDate(date)} · ${label}</div>`);
   }
-  $('#workouts').innerHTML = cells.join('');
+  $('#dates').innerHTML = dates.join('');
+  $('#workouts').innerHTML = cards.join('');
 }
 
 function renderCalendar() {
   renderToday();
-  renderMonth(month);
+  $('#weeks').innerHTML = weeks.map((week, i) => {
+    const number = i + (weeks[0].length === 7 ? 1 : 0);
+    const prefix = week.length === 7 ? `Week ${number} · ` : '';
+    const range = week.length > 1 ? ` – ${shortDate(week.at(-1))}` : '';
+    return `<option value="${i}">${prefix}${shortDate(week[0])}${range}</option>`;
+  }).join('');
+  renderWeek(weekIndex);
 }
 
-$('#previous').onclick = () => renderMonth(months[months.indexOf(month) - 1]);
-$('#next').onclick = () => renderMonth(months[months.indexOf(month) + 1]);
-$('#months').onchange = event => renderMonth(event.target.value);
-$('#today').onclick = () => renderMonth(today.slice(0, 7));
+$('#previous').onclick = () => renderWeek(weekIndex - 1);
+$('#next').onclick = () => renderWeek(weekIndex + 1);
+$('#weeks').onchange = event => renderWeek(Number(event.target.value));
+$('#today').onclick = () => renderWeek(weekOf(today));
 $('#calendar').onclick = event => {
-  const button = event.target.closest('button[data-session]');
+  const button = event.target.closest('button[data-date]');
   if (!button) return;
-  selected = Number(button.dataset.session);
+  selected = button.dataset.session === undefined
+    ? sessions.findIndex(session => session.key === button.dataset.date)
+    : Number(button.dataset.session);
   openWorkout();
 };
 
 document.addEventListener('visibilitychange', () => {
   const key = dateKey(new Date());
   if (document.hidden || key === today) return;
-  if (today.startsWith(month) && months.includes(key.slice(0, 7))) month = key.slice(0, 7);
+  if (weekIndex === weekOf(today)) weekIndex = weekOf(key);
   today = key;
   renderCalendar();
 });
@@ -286,7 +289,8 @@ let feedbackTimer;
 function applyMoves(moves, key, id) {
   sessions = scheduledWorkouts(moves);
   state.moves = moves;
-  month = key.slice(0, 7);
+  weeks = scheduleWeeks(sessions);
+  weekIndex = weekOf(key);
   selected = sessions.findIndex(session => session.workout.id === id);
   save();
   if (sheet.open) sheet.close();
@@ -312,7 +316,7 @@ function moveWorkout(index, target, other) {
   feedbackTimer = setTimeout(() => { feedback.hidden = true; }, 7000);
 }
 
-enableDrag($('#workouts'), (index, target, otherIndex) => moveWorkout(index, target, sessions[otherIndex]));
+enableDrag($('#week'), (index, target, otherIndex) => moveWorkout(index, target, sessions[otherIndex]));
 
 $('#done').onclick = () => {
   if ($('.exercise input:invalid')) return $('.exercise input:invalid').reportValidity();
