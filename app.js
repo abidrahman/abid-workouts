@@ -42,8 +42,8 @@ const calendarMonthNames = [
   "November",
   "December",
 ];
-const calendarStartDate = new Date(2026, 8, 21);
-const calendarEndDate = new Date(2026, 11, 31);
+const calendarStartDate = parseCalendarDateKey(blockMeta.startDateKey);
+const calendarEndDate = parseCalendarDateKey(blockMeta.endDateKey);
 
 // Legacy bridge from the retired June 2026 block. Intentionally empty.
 const weekOneTrackingIdsByDate = {};
@@ -2533,6 +2533,7 @@ const strengthExerciseAliases = [
   { regex: /\bface pulls?\b/i, name: "Face pull" },
   { regex: /\bhammer curls?\b/i, name: "Hammer curl" },
   { regex: /\bcurls?\b/i, name: "Biceps curl" },
+  { regex: /\btriceps extensions?\b/i, name: "Triceps extension" },
   { regex: /\brdl\b|\bromanian deadlifts?\b/i, name: "Romanian deadlift" },
   { regex: /\bdeadlifts?\b/i, name: "Deadlift" },
   { regex: /\bhip thrusts?\b/i, name: "Hip thrust" },

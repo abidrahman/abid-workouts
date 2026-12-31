@@ -660,6 +660,22 @@ export const workoutLibrary = [
     ],
   },
   {
+    key: "S-BACK-ARMS",
+    category: "strength",
+    name: "Back & Arms",
+    compactDescriptor: "back & arms",
+    defaultDuration: "45 min",
+    focus: "Lats, mid-back, biceps and triceps.",
+    intent: "Upper body only before skiing. Use supported positions and leave 3 good reps in reserve.",
+    exercises: [
+      "Warm-up · shoulder circles, band pull-aparts and two easy assisted sets",
+      "A · Overhand pull-up (use assistance as needed) — 3 × 4–6",
+      "B · Chest-supported row — 3 × 8–10",
+      "C1 · Seated dumbbell curl — 3 × 10–12",
+      "C2 · Lying dumbbell triceps extension — 3 × 10–12",
+    ],
+  },
+  {
     key: "S-HAM",
     category: "strength",
     retired: true,
@@ -1953,7 +1969,7 @@ export const planWeeks = [
     phase: "winterbase",
     theme: "Close the block",
     focus:
-      "Bridge week into the Victoria build (Mon Jan 4). Retest CSS on Tuesday in your home pool — the same water as Weeks 1 and 8, so the numbers are comparable — and that result sets January's swim paces. Two full-body lifts, one longer ride, three swims (6,400 yd keeps the 6k streak), a ski day and a true rest day. Still no running; the restart is Fri Jan 8.",
+      "Bridge week into the Victoria build (Mon Jan 4). Retest CSS on Tuesday in your home pool — the same water as Weeks 1 and 8, so the numbers are comparable — and that result sets January's swim paces. Full body A on Monday, Back & Arms on Friday, one longer ride, three swims (6,400 yd keeps the 6k streak), a ski day and a true rest day. Still no running; the restart is Fri Jan 8.",
     travel: "Home in Seattle all week",
     // Bridge week (Mon Dec 28 – Sun Jan 3) set by Abid: two lifts, one ride, a ski day
     // and active rest. Runs paused until Jan 8 (shins); Saturday is a ski day, not the flex slot.
@@ -1986,7 +2002,7 @@ export const planWeeks = [
         ),
       ],
       "2027-01-01": [
-        strength("S-FULL-B", "Full body B to open the year. Give the calf raises, tibialis raises and single-leg work full attention — they are what makes the Jan 8 run restart stick. Check holiday hours; swap to the home gym if the main gym is closed."),
+        strength("S-BACK-ARMS", "Keep your legs fresh for Saturday’s ski day. Leave 3 good reps in reserve, especially after Thursday’s swim. Rest 2 min between back sets and 60–90 sec between arm sets. Check holiday gym hours."),
       ],
       "2027-01-02": [
         hike("Half or full day", "Ski day", "Downhill or cross-country — easy, social, no agenda. Fuel and hydrate like a long ride. Warm up the calves before the first run and stop if the shins or anterior compartment tighten in the boots."),

@@ -46,7 +46,7 @@
         <div class="toolbar">
           <h1>
             <span id="month" aria-live="polite"></span>
-            <small>2027</small>
+            <small id="year"></small>
             <svg class="chevron" aria-hidden="true"><use href="#arrow" /></svg>
             <select id="weeks" aria-label="Jump to week"></select>
           </h1>
@@ -58,13 +58,14 @@
           <div id="dates" aria-label="Days of the week"></div>
           <div id="workouts" aria-live="polite"></div>
         </div>
+        <button id="add-workout">+ Add workout</button>
         <p class="hint">Tap for details. Drag the workout icon to a date to move, or onto another workout to swap.</p>
         <div id="feedback" hidden><span role="status"></span><button>Undo</button></div>
         <div id="drag-label" aria-hidden="true" hidden></div>
       </section>
       <section id="info" hidden>
         <h1>Getting stronger</h1>
-        <p class="intro">January 4 – May 30, 2027 · 21 weeks toward a first strict overhand pull-up.</p>
+        <p class="intro">Dec 28, 2026 – May 30, 2027 · A first strict pull-up and stronger legs for Mount Rainier.</p>
         <article id="progress">
           <h2>Lifting progress</h2>
           <select id="lift" aria-label="Choose a lift"></select>
@@ -72,9 +73,15 @@
         </article>
         <article>
           <h2>How the week works</h2>
-          <p>Lift Monday, Wednesday and Friday. Upper and lower body get the same number of working sets. Run easy on Tuesday and climb on Thursday. Both are for fitness, not speed.</p>
+          <p>After the opening week, lift Monday, Wednesday and Friday. Finish each lift with 15–20 minutes of easy stairs or cycling, included in the 60–70 minutes shown. Upper and lower body get equal working sets.</p>
+          <p>Tuesday alternates between easy runs and uphill treadmill walks. Thursday builds up to an hour on the StairMaster. Four-day weeks use an upper/lower split, a run and a full-body lift.</p>
           <p>Weekends are yours. Hike, ski or rest. A hard day on the mountain counts as hard work: if your legs are still tired, lighten your next lift or skip the last leg exercise.</p>
-          <p>On four-day weeks, do upper body, lower body, an easy run and a lighter full-body lift. Time off is built in, but you can move a session there if you want.</p>
+        </article>
+        <article>
+          <h2>Building for Rainier</h2>
+          <p>Step-ups train the climb. Lower slowly to practice controlling the descent. On treadmill days, work up to 30 minutes at 15% grade and 3 mph. Keep the pace conversational, even if that means lowering the settings.</p>
+          <p>Start the StairMaster unweighted. In April, try 5 lb for 10 minutes. Build toward 15 lb for 20 minutes in May only if the previous session felt steady and you recovered well. Repeat a lighter week if needed. Keep lift finishers unweighted.</p>
+          <p>Use trail days to practice long, steady climbs and descents in your boots. If a big hike is planned, replace the loaded stair session rather than stacking both. Gym work doesn’t replace altitude acclimatization or glacier skills.</p>
         </article>
         <article>
           <h2>One strict pull-up</h2>
@@ -90,14 +97,15 @@
         </article>
         <article>
           <h2>Using the calendar</h2>
-          <p>Tap the month to pick a week. Drag a workout icon onto a date number to move it, or onto another workout to trade places. Hold the icon over an arrow to change weeks. You can also open a workout and choose “Move or swap” for any date from January through May. The log moves with it.</p>
+          <p>Tap the month to pick a week. Tap a free day or choose “+ Add workout” to schedule a workout on any date, even one with a session already planned.</p>
+          <p>Drag a workout icon onto a date number to move it, or onto another workout to trade places. Hold the icon over an arrow to change weeks. You can also open a workout and choose “Move or swap”. The log moves with it.</p>
           <p>Try to leave a day between hard sessions for the same muscles. The calendar won’t stop you from moving workouts onto weekends, trips or other training days.</p>
-          <p>Log dumbbells per hand and barbells including the bar. Leave unused rows blank. “Last time” shows the most recent earlier entry for that exercise, even in a different workout.</p>
+          <p>Log dumbbells per hand and barbells including the bar. Weights start with your most recent logged sets for that exercise. Change them as needed. Enter reps to accept a suggested weight. Untouched suggestions don’t count as logged sets.</p>
           <p>Sets, notes, swaps and check-offs save only in this browser on this device. They won’t sync to other devices, and clearing site data removes them.</p>
         </article>
       </section>
     </main>
-    <dialog aria-labelledby="workout-title">
+    <dialog id="workout-sheet" aria-labelledby="workout-title">
       <div class="sheet-heading">
         <div>
           <p id="workout-date"></p>
@@ -106,10 +114,32 @@
         <button id="close" class="circle" aria-label="Close workout" autofocus>×</button>
       </div>
       <div id="details"></div>
+      <button id="remove-extra" hidden>Remove added workout</button>
       <footer>
         <span id="save-status" role="status"></span>
         <button id="done"></button>
       </footer>
+    </dialog>
+    <dialog id="add-sheet" aria-labelledby="add-title">
+      <form>
+        <div class="sheet-heading">
+          <h2 id="add-title">Add workout</h2>
+          <button type="button" class="circle" aria-label="Cancel">×</button>
+        </div>
+        <div class="fields">
+          <label for="add-date">Date</label>
+          <input id="add-date" type="date" required />
+          <label for="add-type">Workout</label>
+          <select id="add-type" required></select>
+          <fieldset id="custom-fields" disabled hidden>
+            <label for="add-name">Workout name</label>
+            <input id="add-name" placeholder="e.g. Trail hike" maxlength="80" pattern=".*\S.*" required />
+            <label for="add-minutes">Minutes</label>
+            <input id="add-minutes" type="number" min="1" step="1" inputmode="numeric" required />
+          </fieldset>
+        </div>
+        <footer><button type="submit">Add to calendar</button></footer>
+      </form>
     </dialog>
     <script type="module" src="./app.js"></script>
   </body>

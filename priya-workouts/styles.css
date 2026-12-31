@@ -38,14 +38,14 @@ svg { width: 24px; height: 24px; flex: none; stroke: currentColor; stroke-width:
 .brand { font-size: clamp(1rem, 4.6vw, 1.75rem); gap: 12px; }
 .brand img { width: clamp(36px, 9vw, 56px); height: auto; }
 nav { gap: 6px; }
-nav a, #done, #move {
+nav a, #done, #move, #add-workout, #add-sheet [type="submit"] {
   display: grid;
   place-items: center;
   padding: 10px 20px;
   border-radius: 40px;
   font-weight: 700;
 }
-nav [aria-current], #done, #move { background: var(--ink); color: var(--cream); }
+nav [aria-current], #done, #move, #add-sheet [type="submit"] { background: var(--ink); color: var(--cream); }
 .toolbar { gap: 10px; margin: 26px 0 24px; }
 h1 { font-size: clamp(1.8rem, 7vw, 3rem); line-height: 1.15; }
 .toolbar h1 { position: relative; margin-right: auto; display: flex; align-items: baseline; gap: 10px; }
@@ -89,12 +89,18 @@ h1 small { font: 700 .5em "Segoe UI", system-ui, sans-serif; letter-spacing: 0; 
   -webkit-text-fill-color: currentColor;
 }
 #dates strong { font-size: 1.45rem; }
-#dates button:disabled { color: #64776c; }
+#dates .free { color: var(--leaf); }
 #dates [aria-current] { background: var(--lemon); color: var(--ink); }
 #dates i { width: 7px; height: 7px; border-radius: 50%; margin: 4px; background: var(--dot); }
 #dates svg { width: 15px; height: 15px; }
 #workouts { display: grid; gap: 12px; }
-#workouts .rest { padding: 8px 18px; }
+#workouts .rest { padding: 8px 18px; text-align: left; }
+#workouts .rest::after { content: "+"; margin-left: auto; font-size: 1.3rem; color: var(--leaf); }
+#add-workout { margin: 16px auto 0; background: var(--butter); }
+#add-sheet .fields { padding: 0 24px 24px; }
+#custom-fields { margin: 0; border: none; padding: 0; min-width: 0; }
+#add-sheet footer { justify-content: flex-end; }
+#remove-extra { margin: 0 24px 14px; color: var(--leaf); text-decoration: underline; }
 #workouts .chip {
   display: block;
   width: 100%;
@@ -125,8 +131,10 @@ h1 small { font: 700 .5em "Segoe UI", system-ui, sans-serif; letter-spacing: 0; 
 #feedback button { color: var(--lemon); min-width: 44px; }
 #calendar:has(.dragging) #feedback { pointer-events: none; }
 .strength { --card: var(--mint); --dot: #24815c; }
-.run { --card: var(--peach); --dot: #c14715; }
+.run, .walk { --card: var(--peach); --dot: #c14715; }
 .stairs { --card: var(--butter); --dot: #a36700; }
+.recovery, .other { --card: var(--paper); --dot: var(--leaf); }
+.card.recovery, .card.other { border: 1px solid var(--line); }
 #today-workouts { display: grid; gap: 10px; }
 .card {
   display: grid;
@@ -142,7 +150,9 @@ h1 small { font: 700 .5em "Segoe UI", system-ui, sans-serif; letter-spacing: 0; 
   gap: 16px;
   position: relative;
   isolation: isolate;
+  overflow-wrap: anywhere;
 }
+.card-top:only-child { grid-column: 1 / -1; }
 .preview {
   background: rgb(255 255 255 / 58%);
   padding: 14px 16px;
@@ -150,6 +160,7 @@ h1 small { font: 700 .5em "Segoe UI", system-ui, sans-serif; letter-spacing: 0; 
   font-weight: 500;
   font-size: .94rem;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 .prescription { display: flex; justify-content: space-between; gap: 8px; }
 .prescription + .prescription { margin-top: 4px; }
@@ -196,7 +207,7 @@ h1 small { font: 700 .5em "Segoe UI", system-ui, sans-serif; letter-spacing: 0; 
   mask-image: radial-gradient(transparent 39%, black 40%);
   opacity: .16;
 }
-.run .rainbow, .stairs .rainbow { transform: rotate(-28deg); }
+.run .rainbow, .walk .rainbow, .stairs .rainbow { transform: rotate(-28deg); }
 .rest { gap: 8px; font-weight: 600; }
 #info { padding: 14px 0 48px; max-width: 760px; margin-inline: auto; }
 .intro { font-size: 1.1rem; margin: 12px 0 24px; }
@@ -231,7 +242,7 @@ dialog::backdrop { background: rgb(16 51 41 / 48%); }
 }
 .sheet-heading { top: 0; background: var(--mint); }
 #workout-date { margin-bottom: 4px; }
-#close { background: var(--cream); font-size: 1.6rem; }
+.sheet-heading .circle { background: var(--cream); font-size: 1.6rem; }
 footer { bottom: 0; border-top: 1px solid var(--line); background: var(--cream); }
 #save-status { font-size: .85rem; }
 #done { flex: none; }
@@ -243,7 +254,7 @@ footer { bottom: 0; border-top: 1px solid var(--line); background: var(--cream);
 #details .previous p { white-space: pre-wrap; margin: 4px 0 0; }
 .set-row { display: grid; grid-template-columns: 36px 1fr 1fr; gap: 12px; margin-top: 8px; align-items: center; text-align: center; }
 .headings { font-size: .875rem; font-weight: 700; margin-top: 16px; }
-input, textarea, #lift {
+input, textarea, #lift, #add-type {
   width: 100%;
   min-width: 0;
   font-size: 1rem;
@@ -264,7 +275,7 @@ label { display: block; font-weight: 700; margin: 20px 0 8px; }
 .swap { gap: 10px; }
 #alternatives button { display: block; text-decoration: underline; }
 @media (hover: hover) {
-  .card:hover, #dates button:enabled:hover, .circle:enabled:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+  .card:hover, #dates button:hover, #add-workout:hover, #workouts .rest:hover, .circle:enabled:hover { box-shadow: inset 0 0 0 2px var(--ink); }
   nav a:not([aria-current]):hover, #today:hover, .add:hover { text-decoration: underline; }
 }
 @media (max-width: 900px) {

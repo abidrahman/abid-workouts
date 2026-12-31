@@ -5,7 +5,7 @@ A personal web app for tracking my training blocks.
 **Current block: IRONMAN 70.3 Victoria prep — Mon Jan 4 to May 30, 2027**, served at `/`
 (see [Victoria 70.3 prep](#victoria-703-prep-)).
 
-**Previous block (archived at `/fall-2026/`): Fall 2026 base — Sep 21 to Dec 31, 2026 (15 weeks).**
+**Previous block (archived at `/fall-2026/`): Fall 2026 base — Sep 21, 2026 to Jan 3, 2027 (15 weeks).**
 
 The priorities, in order:
 
@@ -125,19 +125,25 @@ See the [iPhone setup guide](widgets/README.md). Run `npm run test:widget` for t
 ## Priya’s workouts (`/priya-workouts/`)
 
 Open `/priya-workouts/` on the dev or preview server. The standalone Calendar and
-Info tabs use `priya-workouts/plan.js` for Jan 4 – May 30, 2027. Normal weeks have
-three strength sessions, one run and one StairMaster session. Four-day weeks use
-an upper/lower split, an easy run and a full-body lift. Trips and weekends start free.
+Info tabs use `priya-workouts/plan.js` for a Dec 28, 2026 kickoff week and the
+Jan 4 – May 30, 2027 Victoria calendar. Normal weeks have three 60–70 minute
+lifts (including 15–20 minutes of cardio), a run or uphill treadmill walk, and
+40–60 minutes on the StairMaster. Step-ups and spring pack intervals build
+climbing endurance for Mount Rainier. Four-day weeks use an upper/lower split,
+an easy run and a full-body lift. Trips and weekends after kickoff start free.
 
 The calendar shows today’s details and a Monday–Sunday week. Drag the workout
 icon to a date number to move or onto a workout to swap. The workout sheet’s
-**Move or swap** control also works across months. All January–May dates are
-available, including occupied dates. **Info → Lifting progress** plots the
+**Move or swap** control also works across months. Tap a free day or use
+**+ Add workout** to add a template or custom session on any date from Dec 28
+through May 31, including occupied dates. **Info → Lifting progress** plots the
 heaviest set (least assistance for pull-ups) per session and lists all logged sets.
 
-Moves, check-offs, sets and notes live only in this browser’s `priya:2027:workouts`
+Extra workouts, moves, check-offs, sets and notes live only in this browser’s `priya:2027:workouts`
 localStorage entry. They move with the workout, and previous sets follow the
-rescheduled dates. Clearing site data erases the log. There is
+rescheduled dates. Weight fields use the latest prior session for that exercise,
+matching set numbers and using the last weight for additional sets. Suggestions
+aren’t logged until edited or used with reps. Clearing site data erases the log. There is
 no Strava or Firestore connection. Run `node --test priya-workouts/plan.test.js`
 to check the schedule against Victoria’s dates and exercise history after swaps.
 
@@ -219,10 +225,10 @@ The training block is data, not markup. Everything lives in `plan.js`:
 | `plannedSessionsByDate` | Derived `YYYY-MM-DD` → sessions map the calendar reads |
 | `swimPaceZones`, `swimSendOffs`, `swimDrillProgression` | Swim prescriptions |
 | `runRamp`, `lowerLegProtocol` | Run volume table and injury guardrails |
-| `strengthTemplates` | The two lifting days |
+| `strengthTemplates` | Lifting prescriptions for each session type |
 
-To start a new block, rewrite `planWeeks` and update `calendarStartDate` /
-`calendarEndDate` in `app.js`. Session objects look like:
+To start a new block, rewrite `planWeeks` and update `blockMeta.startDateKey` /
+`blockMeta.endDateKey` in `plan.js`. Session objects look like:
 
 ```js
 {

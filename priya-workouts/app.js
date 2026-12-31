@@ -1,5 +1,6 @@
 import {
-  calendar, dateKey, exercises, firstDate, lastDate, lastEntry, liftHistory, movesFromOrders, scheduledWorkouts, scheduleWeeks,
+  calendar, dateKey, defaultWeight, exercises, firstDate, lastDate, lastEntry, liftHistory,
+  movesFromOrders, scheduledWorkouts, scheduleWeeks, templates,
 } from './plan.js';
 import { enableDrag } from './drag.js';
 
@@ -11,9 +12,10 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
 const fmt = (date, options) => date.toLocaleDateString('en-US', options);
 const shortDate = date => fmt(date, { month: 'short', day: 'numeric' });
 const fullDate = date => fmt(date, { weekday: 'long', month: 'long', day: 'numeric' });
-const sheet = $('dialog');
+const sheet = $('#workout-sheet');
+const addSheet = $('#add-sheet');
 const storageKey = 'priya:2027:workouts';
-let state = { moves: {}, logs: {} };
+let state = { moves: {}, logs: {}, extras: {} };
 let sessions = scheduledWorkouts(state.moves);
 let canWrite = true;
 
@@ -28,8 +30,9 @@ try {
   if (stored !== null) {
     if (!(stored.moves || stored.orders) || !stored.logs) throw new Error('Missing calendar data');
     const moves = stored.moves ?? movesFromOrders(stored.orders);
-    sessions = scheduledWorkouts(moves);
-    state = { moves, logs: stored.logs };
+    const extras = stored.extras ?? {};
+    sessions = scheduledWorkouts(moves, extras);
+    state = { moves, logs: stored.logs, extras };
   }
 } catch (error) {
   canWrite = false; // Do not overwrite unreadable logs.
@@ -61,7 +64,8 @@ let weeks = scheduleWeeks(sessions);
 let today = dateKey(new Date());
 let weekIndex = weekOf(today);
 let selected;
-const labels = { strength: 'Strength', run: 'Run', stairs: 'StairMaster' };
+const labels = { strength: 'Strength', run: 'Run', walk: 'Incline walk', stairs: 'StairMaster', recovery: 'Recovery', other: 'Workout' };
+const icons = { walk: 'run', recovery: 'rest', other: 'rest' };
 const sessionsOn = key => sessions.filter(session => session.key === key);
 
 function weekOf(key) {
@@ -73,28 +77,29 @@ function workoutCard(session, featured = false) {
   const { date, key, workout } = session;
   const done = state.logs[workout.id]?.done;
   const when = featured ? 'Today' : fmt(date, { weekday: 'short' });
-  const preview = workout.moves?.map(move =>
+  const preview = workout.moves ? workout.moves.map(move =>
     `<span class="prescription">${move.label}<b>${move.sets} × ${move.reps}</b></span>`
-  ).join('') ?? workout.focus;
+  ).join('') + `<span class="prescription">Cardio finish<b>${workout.finisher.minutes} min</b></span>`
+    : workout.focus ?? esc(state.logs[workout.id]?.note);
   return `<button class="card ${workout.kind} ${featured ? '' : 'chip'}" data-date="${key}" data-session="${sessions.indexOf(session)}">
     <span class="card-top">
-      <span class="illustration">${icon(workout.kind)}</span>
+      <span class="illustration">${icon(icons[workout.kind] ?? workout.kind)}</span>
       <span class="card-copy">
         <span class="eyebrow">${when} · ${shortDate(date)} · ${workout.minutes} min</span>
-        <strong>${workout.title}</strong>
+        <strong>${esc(workout.title)}</strong>
         <span class="action">${done ? `${icon('check')} Done · View log` : workout.moves ? 'Open workout & log sets' : 'Open workout'}</span>
       </span>
       <span class="rainbow" aria-hidden="true"></span>
       <span class="circle">${icon('arrow')}</span>
     </span>
-    ${featured ? `<span class="preview">${preview}</span>` : ''}
+    ${featured && preview ? `<span class="preview">${preview}</span>` : ''}
   </button>`;
 }
 
 function restLabel(key) {
   const day = planDays.get(key);
   if (day?.away) return 'Time off';
-  if (day && !day.workout) return 'Active recovery';
+  if (day && !day.workout && [0, 6].includes(day.date.getDay())) return 'Active recovery';
   return 'No workout scheduled';
 }
 
@@ -113,6 +118,8 @@ function renderWeek(index) {
   $('#month').textContent = first.getMonth() === last.getMonth()
     ? fmt(first, { month: 'long' })
     : `${fmt(first, { month: 'short' })}–${fmt(last, { month: 'short' })}`;
+  $('#year').textContent = first.getFullYear() === last.getFullYear()
+    ? first.getFullYear() : `${first.getFullYear()}–${fmt(last, { year: '2-digit' })}`;
   $('#weeks').value = index;
   $('#previous').disabled = index === 0;
   $('#next').disabled = index === weeks.length - 1;
@@ -124,14 +131,14 @@ function renderWeek(index) {
     const list = sessionsOn(key);
     const done = list.length && list.every(s => state.logs[s.workout.id]?.done);
     const label = list.map(s => s.workout.title).join(', ') || restLabel(key);
-    dates.push(`<button class="day" data-date="${key}" ${list.length ? '' : 'disabled'}
-        aria-label="${fullDate(date)}, ${label}${done ? ', done' : ''}" ${key === today ? 'aria-current="date"' : ''}>
+    dates.push(`<button class="day${list.length ? '' : ' free'}" data-date="${key}"
+        aria-label="${fullDate(date)}, ${esc(label)}${done ? ', done' : ''}${list.length ? '' : ', add workout'}" ${key === today ? 'aria-current="date"' : ''}>
       <span>${fmt(date, { weekday: 'narrow' })}</span>
       <strong>${date.getDate()}</strong>
       ${done ? icon('check') : `<i class="${list[0]?.workout.kind ?? ''}"></i>`}
     </button>`);
     if (list.length) cards.push(...list.map(session => workoutCard(session)));
-    else cards.push(`<div class="day rest" data-date="${key}">${icon('rest')} ${shortDate(date)} · ${label}</div>`);
+    else cards.push(`<button class="day rest free" data-date="${key}" aria-label="Add workout on ${fullDate(date)}, ${label}">${icon('rest')} ${shortDate(date)} · ${label}</button>`);
   }
   $('#dates').innerHTML = dates.join('');
   $('#workouts').innerHTML = cards.join('');
@@ -140,8 +147,7 @@ function renderWeek(index) {
 function renderCalendar() {
   renderToday();
   $('#weeks').innerHTML = weeks.map((week, i) => {
-    const number = i + (weeks[0].length === 7 ? 1 : 0);
-    const prefix = week.length === 7 ? `Week ${number} · ` : '';
+    const prefix = i === 0 ? 'Kickoff · ' : week.length === 7 ? `Week ${i} · ` : '';
     const range = week.length > 1 ? ` – ${shortDate(week.at(-1))}` : '';
     return `<option value="${i}">${prefix}${shortDate(week[0])}${range}</option>`;
   }).join('');
@@ -155,6 +161,7 @@ $('#today').onclick = () => renderWeek(weekOf(today));
 $('#calendar').onclick = event => {
   const button = event.target.closest('button[data-date]');
   if (!button) return;
+  if (button.classList.contains('free')) return openAdd(button.dataset.date);
   selected = button.dataset.session === undefined
     ? sessions.findIndex(session => session.key === button.dataset.date)
     : Number(button.dataset.session);
@@ -169,14 +176,64 @@ document.addEventListener('visibilitychange', () => {
   renderCalendar();
 });
 
-function setRow(move, i, set = {}) {
+$('#add-date').min = firstDate;
+$('#add-date').max = lastDate;
+$('#add-type').innerHTML = `<option value="">Choose a workout</option>` + templates.map(workout =>
+  `<option value="${workout.name}">${esc(workout.title)} · ${workout.minutes} min</option>`
+).join('') + '<option value="custom">Custom workout</option>';
+$('#add-type').onchange = () => {
+  const fields = $('#custom-fields');
+  fields.hidden = fields.disabled = $('#add-type').value !== 'custom';
+};
+
+function openAdd(date) {
+  $('#add-sheet form').reset();
+  $('#add-date').value = date;
+  $('#add-type').onchange();
+  addSheet.showModal();
+}
+
+$('#add-workout').onclick = () => {
+  const week = weeks[weekIndex];
+  openAdd(week.some(date => dateKey(date) === today) ? today : dateKey(week[0]));
+};
+$('#add-sheet .circle').onclick = () => addSheet.close();
+$('#add-sheet form').onsubmit = event => {
+  event.preventDefault();
+  const date = $('#add-date').value;
+  const type = $('#add-type').value;
+  const id = `x-${crypto.getRandomValues(new Uint32Array(2)).join('-')}`;
+  const extra = { date, type };
+  if (type === 'custom') {
+    extra.title = $('#add-name').value.trim();
+    extra.minutes = $('#add-minutes').valueAsNumber;
+  }
+  state.extras[id] = extra;
+  addSheet.close();
+  applySchedule(state.moves, date, id);
+  openWorkout();
+};
+
+$('#remove-extra').onclick = () => {
+  const { key, workout } = sessions[selected];
+  if (!workout.extra || !confirm(`Remove ${workout.title} and its log from this browser?`)) return;
+  delete state.extras[workout.id];
+  delete state.moves[workout.id];
+  delete state.logs[workout.id];
+  applySchedule(state.moves, key);
+};
+
+const countUnit = key => key === 'plank' ? 'seconds' : 'reps';
+
+function setRow(move, i, set) {
   const label = `${move.label}, set ${i + 1}`;
+  const weight = set?.weight ?? (set?.reps ? '' : defaultWeight(sessions, state.logs, selected, move.key, i));
   return `<div class="set-row" data-set="${i}">
     <span>${i + 1}</span>
     <input type="number" inputmode="decimal" min="0" step="any" data-field="weight"
-      aria-label="${label}, ${move.unit}" value="${esc(set?.weight)}" />
+      aria-label="${label}, ${move.unit}" value="${esc(weight)}" />
     <input type="number" inputmode="numeric" min="1" step="1" data-field="reps"
-      aria-label="${label}, reps" value="${esc(set?.reps)}" />
+      aria-label="${label}, ${countUnit(move.key)}" value="${esc(set?.reps)}" />
   </div>`;
 }
 
@@ -185,7 +242,7 @@ function previousSets(move) {
   if (!entry) return '';
   const sets = entry.sets.filter(set => set?.weight || set?.reps);
   return `<div class="previous"><strong>Last time · ${shortDate(entry.date)}</strong>
-    ${sets.length ? `<p>${move.unit} × reps: ${formatSets(sets)}</p>` : ''}
+    ${sets.length ? `<p>${move.unit} × ${countUnit(move.key)}: ${formatSets(sets)}</p>` : ''}
     ${entry.note ? `<p>${esc(entry.note)}</p>` : ''}</div>`;
 }
 
@@ -196,7 +253,7 @@ function exercise(move, entry, index) {
     <strong class="target">${move.sets} × ${move.reps} &nbsp;·&nbsp; Rest ${move.rest}</strong>
     <p>${move.cue}</p>
     ${previousSets(move)}
-    <div class="set-row headings"><span>Set</span><span>${move.unit}</span><span>Reps</span></div>
+    <div class="set-row headings"><span>Set</span><span>${move.unit}</span><span>${move.key === 'plank' ? 'Seconds' : 'Reps'}</span></div>
     <div class="sets">${Array.from({ length: Math.max(move.sets, sets.length) }, (_, i) => setRow(move, i, sets[i])).join('')}</div>
     <button class="add" type="button">+ Add set</button>
     <input class="note" type="text" placeholder="Exercise note (optional)" aria-label="${move.label} note" value="${esc(entry?.note)}" />
@@ -209,6 +266,7 @@ function openWorkout() {
   const previous = lastEntry(sessions, state.logs, selected);
   $('#workout-date').textContent = `${fullDate(date)} · ${labels[workout.kind]} · ${workout.minutes} min`;
   $('#workout-title').textContent = workout.title;
+  $('#remove-extra').hidden = !workout.extra;
   $('#details').innerHTML = `
     <details>
       <summary>Move or swap</summary>
@@ -218,13 +276,14 @@ function openWorkout() {
       </div>
       <div id="alternatives"></div>
     </details>
-    <div class="instructions">
+    ${workout.focus ? `<div class="instructions">
       <p><strong>Warm-up</strong> ${workout.warmup}</p>
       <p><strong>${workout.moves ? 'Today’s focus' : 'Main set'}</strong> ${workout.focus}</p>
       ${previous ? `<div class="previous"><strong>Previous workout note · ${shortDate(previous.date)}</strong><p>${esc(previous.note)}</p></div>` : ''}
-    </div>
+    </div>` : ''}
     ${(workout.moves ?? []).map((move, i) => exercise(move, log.exercises?.[move.key], i)).join('')}
-    <p><strong>Cool-down</strong> ${workout.cooldown}</p>
+    ${workout.finisher ? `<p><strong>Cardio finish · ${workout.finisher.minutes} min</strong> ${workout.finisher.cue}</p>` : ''}
+    ${workout.cooldown ? `<p><strong>Cool-down</strong> ${workout.cooldown}</p>` : ''}
     <label for="notes">Workout notes (optional)</label>
     <textarea id="notes" rows="2" placeholder="How did it feel?">${esc(log.note)}</textarea>`;
   $('#done').textContent = log.done ? 'Undo done' : 'Mark done';
@@ -233,7 +292,7 @@ function openWorkout() {
     const disabled = !event.target.validity.valid || key === target;
     $('#move').disabled = disabled;
     $('#alternatives').innerHTML = disabled ? '' : sessionsOn(target).map(other =>
-      `<button data-swap="${sessions.indexOf(other)}">Swap with ${other.workout.title}</button>`
+      `<button data-swap="${sessions.indexOf(other)}">Swap with ${esc(other.workout.title)}</button>`
     ).join('');
   };
   $('#move').onclick = () => moveWorkout(selected, $('#destination').value);
@@ -263,8 +322,13 @@ $('#details').oninput = event => {
     if (field.classList.contains('note')) {
       entry.note = field.value;
     } else {
-      const i = Number(field.closest('[data-set]').dataset.set);
+      const row = field.closest('[data-set]');
+      const i = Number(row.dataset.set);
       const set = entry.sets[i] ??= {};
+      if (field.dataset.field === 'reps' && field.value && set.weight == null) {
+        const weight = row.querySelector('[data-field="weight"]');
+        if (weight.validity.valid) set.weight = weight.value;
+      }
       set[field.dataset.field] = field.value;
     }
   }
@@ -286,8 +350,9 @@ $('#details').onclick = event => {
 };
 
 let feedbackTimer;
-function applyMoves(moves, key, id) {
-  sessions = scheduledWorkouts(moves);
+function applySchedule(moves, key, id) {
+  $('#feedback').hidden = true;
+  sessions = scheduledWorkouts(moves, state.extras);
   state.moves = moves;
   weeks = scheduleWeeks(sessions);
   weekIndex = weekOf(key);
@@ -304,14 +369,11 @@ function moveWorkout(index, target, other) {
   const previous = state.moves;
   const moves = { ...previous, [workout.id]: target };
   if (other) moves[other.workout.id] = key;
-  applyMoves(moves, target, workout.id);
+  applySchedule(moves, target, workout.id);
   const feedback = $('#feedback');
   feedback.hidden = false;
   $('#feedback span').textContent = `${other ? 'Swapped' : 'Moved'} ${workout.title} to ${shortDate(sessions[selected].date)}`;
-  $('#feedback button').onclick = () => {
-    applyMoves(previous, key, workout.id);
-    feedback.hidden = true;
-  };
+  $('#feedback button').onclick = () => applySchedule(previous, key, workout.id);
   clearTimeout(feedbackTimer);
   feedbackTimer = setTimeout(() => { feedback.hidden = true; }, 7000);
 }
@@ -336,9 +398,9 @@ function formatSets(sets) {
   return sets.map(set => `${esc(set.weight || '–')} × ${esc(set.reps || '–')}`).join(' · ');
 }
 
-function trend(entries, unit) {
-  if (!entries.length) return '<p>Enter both weight and reps to see the trend.</p>';
-  const summary = ({ date, best }) => `<strong>${esc(best.weight)} ${unit} × ${esc(best.reps)}</strong><br>${shortDate(date)}`;
+function trend(entries, unit, count) {
+  if (!entries.length) return `<p>Enter both weight and ${count} to see the trend.</p>`;
+  const summary = ({ date, best }) => `<strong>${esc(best.weight)} ${unit} × ${esc(best.reps)} ${count}</strong><br>${shortDate(date)}`;
   if (entries.length === 1) return `<p>${summary(entries[0])}</p><p>Log another session to see your trend.</p>`;
   const weights = entries.map(entry => Number(entry.best.weight));
   const high = Math.max(...weights);
@@ -373,11 +435,11 @@ function renderProgress() {
   const pull = key === 'pull';
   const unit = pull ? 'lb assist' : exercises[key][3] ?? 'lb';
   $('#history').innerHTML = `
-    <p>${pull ? 'Lowest assistance per session. Less support at the same reps means progress.' : 'Heaviest set per session. Compare reps as well as weight.'}</p>
-    ${trend(history.filter(entry => entry.best), unit)}
+    <p>${pull ? 'Lowest assistance per session. Less support at the same reps means progress.' : `Heaviest set per session. Compare ${countUnit(key)} as well as weight.`}</p>
+    ${trend(history.filter(entry => entry.best), unit, countUnit(key))}
     <details>
       <summary>All sets · ${history.length} ${history.length === 1 ? 'session' : 'sessions'}</summary>
-      <p>${unit} × reps</p>
+      <p>${unit} × ${countUnit(key)}</p>
       ${history.reverse().map(entry => `<div class="history-row">
         <b>${shortDate(entry.date)}</b><span>${formatSets(entry.sets)}${entry.note ? `<br>${esc(entry.note)}` : ''}</span>
       </div>`).join('')}
