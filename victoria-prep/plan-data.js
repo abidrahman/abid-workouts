@@ -416,7 +416,7 @@ export const planData = {
    "title": "Bike — FTP test (Keiser) 1:00 (≈16 mi)",
    "label": "FTP test (Keiser) 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "FTP RETEST (Keiser): WU 20 incl. 3 × 1 min high cadence · 5 min hard · 10 easy · 20-min all-out · CD. FTP = 95% of 20-min avg; re-cut all zones",
+   "details": "FTP RETEST (Keiser): WU 20 incl. 3 × 1 min high cadence · 5 min hard · 10 easy · 20-min all-out · CD. FTP = 95% of 20-min avg; re-cut all zones. 📸 Keiser: after the 10 easy, stop 3 s + reset (lever bottom→top ×2 while avgs flash) · 20-min all-out · at 20:00 stop 3 s, photo avg W/RPM/HR. FTP = 95% of that avg W",
    "parts": [
     {
      "cat": "bike",
@@ -511,7 +511,7 @@ export const planData = {
    "title": "Bike — easy ride 45 min (≈12 mi)",
    "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, cadence 85–95",
+   "details": "Easy Z2 104–140 W, cadence 85–95. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -601,7 +601,7 @@ export const planData = {
    "title": "Bike — long ride 2:00 (≈32 mi)",
    "label": "long ride 2:00 (≈32 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, last 20 min at top of Z2. Fuel 40–60 g carbs/hr, building to 60–80 g by April",
+   "details": "Easy Z2 104–140 W, last 20 min at top of Z2. Fuel 40–60 g carbs/hr, building to 60–80 g by April. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour",
    "parts": [
     {
      "cat": "bike",
@@ -672,7 +672,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
    "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
-   "details": "WU 15 · 2 × 12 min sweet spot 164–173 W (5 min easy between) · rest Z2 104–140 W",
+   "details": "WU 15 · 2 × 12 min sweet spot 164–173 W (5 min easy between) · rest Z2 104–140 W. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -767,7 +767,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, single-leg drills",
+   "details": "Easy Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -857,7 +857,7 @@ export const planData = {
    "title": "Bike — long ride 2:30 (≈40 mi)",
    "label": "long ride 2:30 (≈40 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, morning. Fuel 40–60 g carbs/hr, building to 60–80 g by April",
+   "details": "Easy Z2 104–140 W, morning. Fuel 40–60 g carbs/hr, building to 60–80 g by April. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour",
    "parts": [
     {
      "cat": "bike",
@@ -928,7 +928,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
    "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
-   "details": "WU 15 · 3 × 10 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W",
+   "details": "WU 15 · 3 × 10 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -1023,7 +1023,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, single-leg drills",
+   "details": "Easy Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -1113,7 +1113,7 @@ export const planData = {
    "title": "Bike — long ride 3:00 (≈48 mi)",
    "label": "long ride 3:00 (≈48 mi)",
    "category": "bike",
-   "details": "First 3-hour ride: easy Z2 104–140 W, morning. Drink every 15 min, eat every 20. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
+   "details": "First 3-hour ride: easy Z2 104–140 W, morning. Drink every 15 min, eat every 20. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour",
    "parts": [
     {
      "cat": "bike",
@@ -1184,7 +1184,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, cadence 85–95; 4 × 1 min high-cadence spin-ups",
+   "details": "Easy Z2 104–140 W, cadence 85–95; 4 × 1 min high-cadence spin-ups. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -1322,7 +1322,7 @@ export const planData = {
    "title": "Bike — long ride 2:00 (≈32 mi)",
    "label": "long ride 2:00 (≈32 mi)",
    "category": "bike",
-   "details": "Down week: easy Z2 104–140 W",
+   "details": "Down week: easy Z2 104–140 W. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour",
    "parts": [
     {
      "cat": "bike",
@@ -1393,7 +1393,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
    "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
-   "details": "WU 15 · 2 × 15 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W",
+   "details": "WU 15 · 2 × 15 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -1512,7 +1512,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, single-leg drills",
+   "details": "Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -1602,7 +1602,7 @@ export const planData = {
    "title": "Bike — long ride 3:00 (≈48 mi)",
    "label": "long ride 3:00 (≈48 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, morning. Fuel 60 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
+   "details": "Easy Z2 104–140 W, morning. Fuel 60 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour",
    "parts": [
     {
      "cat": "bike",
@@ -1673,7 +1673,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
    "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
-   "details": "WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W",
+   "details": "WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -1792,7 +1792,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, single-leg drills",
+   "details": "Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -1882,7 +1882,7 @@ export const planData = {
    "title": "Bike — long ride 3:30 (≈56 mi)",
    "label": "long ride 3:30 (≈56 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, morning. Fuel 60 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
+   "details": "Easy Z2 104–140 W, morning. Fuel 60 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour",
    "parts": [
     {
      "cat": "bike",
@@ -1953,7 +1953,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
    "label": "tempo (Keiser) 1:30 (≈24 mi)",
    "category": "bike",
-   "details": "WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W",
+   "details": "WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -2049,7 +2049,7 @@ export const planData = {
    "title": "Bike — long ride 2:00 (≈32 mi)",
    "label": "long ride 2:00 (≈32 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W. Last ride before the trip",
+   "details": "Easy Z2 104–140 W. Last ride before the trip. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour",
    "parts": [
     {
      "cat": "bike",
@@ -2340,7 +2340,7 @@ export const planData = {
    "title": "Bike — easy ride 45 min (≈12 mi)",
    "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, jet-lag flush",
+   "details": "Easy Z2 104–140 W, jet-lag flush. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -2525,7 +2525,7 @@ export const planData = {
    "title": "Bike — long ride 2:30 (≈40 mi)",
    "label": "long ride 2:30 (≈40 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, steady. Back on the long-ride ladder after Japan",
+   "details": "Easy Z2 104–140 W, steady. Back on the long-ride ladder after Japan. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour",
    "parts": [
     {
      "cat": "bike",
@@ -2596,7 +2596,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
    "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
-   "details": "WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W",
+   "details": "WU 15 · 3 × 12 min sweet spot 164–173 W (4 min easy) · rest Z2 104–140 W. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -2715,7 +2715,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, single-leg drills",
+   "details": "Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -2805,7 +2805,7 @@ export const planData = {
    "title": "Bike — long ride 3:30 (≈56 mi)",
    "label": "long ride 3:30 (≈56 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W. Fuel 60–70 g carbs/hr",
+   "details": "Z2 104–140 W; 3 × 15 min tempo 145–155 W. Fuel 60–70 g carbs/hr. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour · tempo/race-power blocks: reset at the start, photo at the end",
    "parts": [
     {
      "cat": "bike",
@@ -2900,7 +2900,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
    "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
-   "details": "WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W",
+   "details": "WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -3019,7 +3019,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, single-leg drills",
+   "details": "Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -3109,7 +3109,7 @@ export const planData = {
    "title": "Bike — long ride 4:00 (≈64 mi)",
    "label": "long ride 4:00 (≈64 mi)",
    "category": "bike",
-   "details": "First 4-hour ride: easy Z2 104–140 W with 2 × 20 min tempo 145–155 W in hour 3. Fuel 60–80 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed",
+   "details": "First 4-hour ride: easy Z2 104–140 W with 2 × 20 min tempo 145–155 W in hour 3. Fuel 60–80 g carbs/hr. Indoors on the Keiser is fine: 5-min off-bike break each hour allowed. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour · tempo/race-power blocks: reset at the start, photo at the end",
    "parts": [
     {
      "cat": "bike",
@@ -3204,7 +3204,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:15 (≈20 mi)",
    "label": "tempo (Keiser) 1:15 (≈20 mi)",
    "category": "bike",
-   "details": "WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W",
+   "details": "WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -3323,7 +3323,7 @@ export const planData = {
    "title": "Bike — long ride 1:45 (≈28 mi)",
    "label": "long ride 1:45 (≈28 mi)",
    "category": "bike",
-   "details": "Long ride pulled forward from Sun — Whistler weekend: Z2 104–140 W",
+   "details": "Long ride pulled forward from Sun — Whistler weekend: Z2 104–140 W. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour",
    "parts": [
     {
      "cat": "bike",
@@ -3458,7 +3458,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
    "label": "tempo (Keiser) 1:30 (≈24 mi)",
    "category": "bike",
-   "details": "WU 15 · 3 × 15 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W",
+   "details": "WU 15 · 3 × 15 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -3577,7 +3577,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, single-leg drills",
+   "details": "Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -3667,7 +3667,7 @@ export const planData = {
    "title": "Bike — long ride 3:30 (≈56 mi)",
    "label": "long ride 3:30 (≈56 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W. Fuel 60–80 g/hr. Any dry Sunday in Apr/May (or Saturday on a swap week) can go outside",
+   "details": "Z2 104–140 W; 2 × 20 min tempo 145–155 W. Fuel 60–80 g/hr. Any dry Sunday in Apr/May (or Saturday on a swap week) can go outside. 📸 Keiser (if indoors): each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour · tempo/race-power blocks: reset at the start, photo at the end",
    "parts": [
     {
      "cat": "bike",
@@ -3762,7 +3762,7 @@ export const planData = {
    "title": "Bike — FTP test (Keiser) 1:00 (≈16 mi)",
    "label": "FTP test (Keiser) 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "FTP RETEST (Keiser): WU 20 incl. 3 × 1 min high cadence · 5 min hard · 10 easy · 20-min all-out · CD. FTP = 95% of 20-min avg; re-cut all zones",
+   "details": "FTP RETEST (Keiser): WU 20 incl. 3 × 1 min high cadence · 5 min hard · 10 easy · 20-min all-out · CD. FTP = 95% of 20-min avg; re-cut all zones. 📸 Keiser: after the 10 easy, stop 3 s + reset (lever bottom→top ×2 while avgs flash) · 20-min all-out · at 20:00 stop 3 s, photo avg W/RPM/HR. FTP = 95% of that avg W",
    "parts": [
     {
      "cat": "bike",
@@ -3881,7 +3881,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, single-leg drills",
+   "details": "Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -3971,7 +3971,7 @@ export const planData = {
    "title": "Bike — long ride 3:30 (≈56 mi)",
    "label": "long ride 3:30 (≈56 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 3 × 15 min @ race power 150–160 W. Fuel 60–80 g/hr",
+   "details": "Z2 104–140 W; 3 × 15 min @ race power 150–160 W. Fuel 60–80 g/hr. 📸 Keiser: each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour · tempo/race-power blocks: reset at the start, photo at the end",
    "parts": [
     {
      "cat": "bike",
@@ -4066,7 +4066,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:30 (≈24 mi)",
    "label": "tempo (Keiser) 1:30 (≈24 mi)",
    "category": "bike",
-   "details": "WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W",
+   "details": "WU 15 · 2 × 20 min sweet spot 164–173 W (5 min easy) · rest Z2 104–140 W. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -4185,7 +4185,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, single-leg drills",
+   "details": "Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -4275,7 +4275,7 @@ export const planData = {
    "title": "Bike — long ride 4:00 (≈64 mi)",
    "label": "long ride 4:00 (≈64 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 2 × 25 min @ race power in hours 2–3. Fuel 60–80 g/hr. Outside if dry",
+   "details": "Z2 104–140 W; 2 × 25 min @ race power in hours 2–3. Fuel 60–80 g/hr. Outside if dry. 📸 Keiser (if indoors): each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour · tempo/race-power blocks: reset at the start, photo at the end",
    "parts": [
     {
      "cat": "bike",
@@ -4370,7 +4370,7 @@ export const planData = {
    "title": "Bike — easy ride 1:00 (≈16 mi)",
    "label": "easy ride 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "Easy Z2 104–140 W, cadence 85–95; 4 × 1 min high-cadence spin-ups",
+   "details": "Easy Z2 104–140 W, cadence 85–95; 4 × 1 min high-cadence spin-ups. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -4532,7 +4532,7 @@ export const planData = {
    "title": "Bike — long ride 2:30 (≈38 mi)",
    "label": "long ride 2:30 (≈38 mi)",
    "category": "bike",
-   "details": "Good first outdoor ride of the season (weather permitting): easy Z2, bike-handling, cornering, gearing on hills, drinking from bottles, ~38 mi (e.g. East Lake Sammamish Trail / Issaquah loop). Fallback: 2:30 Keiser Z2",
+   "details": "Good first outdoor ride of the season (weather permitting): easy Z2, bike-handling, cornering, gearing on hills, drinking from bottles, ~38 mi (e.g. East Lake Sammamish Trail / Issaquah loop). Fallback: 2:30 Keiser Z2. 📸 Keiser (if indoors): each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour",
    "parts": [
     {
      "cat": "bike",
@@ -4603,7 +4603,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:45 (≈28 mi)",
    "label": "tempo (Keiser) 1:45 (≈28 mi)",
    "category": "bike",
-   "details": "WU 15 · 3 × 20 min @ 70.3 race power 150–160 W (≈80–84% FTP, re-cut after April test), 5 min easy · practise fuelling every 20 min",
+   "details": "WU 15 · 3 × 20 min @ 70.3 race power 150–160 W (≈80–84% FTP, re-cut after April test), 5 min easy · practise fuelling every 20 min. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -4722,7 +4722,7 @@ export const planData = {
    "title": "Bike — easy ride 45 min (≈12 mi)",
    "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, single-leg drills",
+   "details": "Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -4812,7 +4812,7 @@ export const planData = {
    "title": "Bike — long ride 3:30 (≈56 mi)",
    "label": "long ride 3:30 (≈56 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W; 3 × 20 min @ race power 150–160 W. Outside on rolling terrain if dry. Full race nutrition",
+   "details": "Z2 104–140 W; 3 × 20 min @ race power 150–160 W. Outside on rolling terrain if dry. Full race nutrition. 📸 Keiser (if indoors): each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour · tempo/race-power blocks: reset at the start, photo at the end",
    "parts": [
     {
      "cat": "bike",
@@ -4907,7 +4907,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:45 (≈28 mi)",
    "label": "tempo (Keiser) 1:45 (≈28 mi)",
    "category": "bike",
-   "details": "WU 15 · 2 × 25 min @ race power 150–160 W + 10 min sweet spot · aero/low position on Keiser, fuel as on race day",
+   "details": "WU 15 · 2 × 25 min @ race power 150–160 W + 10 min sweet spot · aero/low position on Keiser, fuel as on race day. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -5026,7 +5026,7 @@ export const planData = {
    "title": "Bike — easy ride 45 min (≈12 mi)",
    "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, single-leg drills",
+   "details": "Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -5116,7 +5116,7 @@ export const planData = {
    "title": "Bike — long ride 4:00 (≈62 mi)",
    "label": "long ride 4:00 (≈62 mi)",
    "category": "bike",
-   "details": "Longest ride. Best done outside, ~62 mi: mostly Z2, rolling terrain (e.g. Sammamish–Issaquah–Fall City). Last 45 min @ race power. Full race nutrition + bottles. Fallback: 4:00 Keiser",
+   "details": "Longest ride. Best done outside, ~62 mi: mostly Z2, rolling terrain (e.g. Sammamish–Issaquah–Fall City). Last 45 min @ race power. Full race nutrition + bottles. Fallback: 4:00 Keiser. 📸 Keiser (if indoors): each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour · tempo/race-power blocks: reset at the start, photo at the end",
    "parts": [
     {
      "cat": "bike",
@@ -5211,7 +5211,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:45 (≈28 mi)",
    "label": "tempo (Keiser) 1:45 (≈28 mi)",
    "category": "bike",
-   "details": "WU 15 · 3 × 20 min @ 70.3 race power 150–160 W (≈80–84% FTP, re-cut after April test), 5 min easy · practise fuelling every 20 min",
+   "details": "WU 15 · 3 × 20 min @ 70.3 race power 150–160 W (≈80–84% FTP, re-cut after April test), 5 min easy · practise fuelling every 20 min. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -5330,7 +5330,7 @@ export const planData = {
    "title": "Bike — easy ride 45 min (≈12 mi)",
    "label": "easy ride 45 min (≈12 mi)",
    "category": "bike",
-   "details": "Z2 104–140 W, single-leg drills",
+   "details": "Z2 104–140 W, single-leg drills. 📸 Keiser: stop 3 s at the end, photo the avgs before they vanish (~60 s)",
    "parts": [
     {
      "cat": "bike",
@@ -5420,7 +5420,7 @@ export const planData = {
    "title": "Bike — long ride 3:00 (≈48 mi)",
    "label": "long ride 3:00 (≈48 mi)",
    "category": "bike",
-   "details": "RACE SIM on a Sunday, like race day — outside if possible, ~48 mi: 30 min Z2 · 2 × 45 min @ race power 150–160 W · Z2 to finish. Race kit, race nutrition, race-morning breakfast. Fallback: Keiser",
+   "details": "RACE SIM on a Sunday, like race day — outside if possible, ~48 mi: 30 min Z2 · 2 × 45 min @ race power 150–160 W · Z2 to finish. Race kit, race nutrition, race-morning breakfast. Fallback: Keiser. 📸 Keiser (if indoors): each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour · tempo/race-power blocks: reset at the start, photo at the end",
    "parts": [
     {
      "cat": "bike",
@@ -5515,7 +5515,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 1:00 (≈16 mi)",
    "label": "tempo (Keiser) 1:00 (≈16 mi)",
    "category": "bike",
-   "details": "WU 15 · 3 × 8 min @ race power (4 min easy) · easy spin out",
+   "details": "WU 15 · 3 × 8 min @ race power (4 min easy) · easy spin out. 📸 Keiser: before each main interval stop 3 s + reset (lever bottom→top ×2 while avgs flash) · at the end of each, stop 3 s + photo the avgs",
    "parts": [
     {
      "cat": "bike",
@@ -5677,7 +5677,7 @@ export const planData = {
    "title": "Bike — long ride 1:45 (≈28 mi)",
    "label": "long ride 1:45 (≈28 mi)",
    "category": "bike",
-   "details": "Outdoor taper ride ~28 mi: Z2 with 3 × 10 min @ race power. Final check of the race bike setup. Fallback: Keiser",
+   "details": "Outdoor taper ride ~28 mi: Z2 with 3 × 10 min @ race power. Final check of the race bike setup. Fallback: Keiser. 📸 Keiser (if indoors): each hour (in the 5-min break) stop 3 s + photo the avgs, then reset (lever bottom→top ×2 while avgs flash) so each photo = that hour · tempo/race-power blocks: reset at the start, photo at the end",
    "parts": [
     {
      "cat": "bike",
@@ -5749,7 +5749,7 @@ export const planData = {
    "title": "Bike — tempo (Keiser) 45 min (≈12 mi)",
    "label": "tempo (Keiser) 45 min (≈12 mi)",
    "category": "bike",
-   "details": "Openers: WU 15 · 3 × 3 min @ race power + 3 × 30 s fast spin · easy",
+   "details": "Openers: WU 15 · 3 × 3 min @ race power + 3 × 30 s fast spin · easy. 📸 Keiser: stop 3 s at the end, photo the avgs",
    "parts": [
     {
      "cat": "bike",

@@ -21,7 +21,7 @@
  * Workouts mirror the structure of the hand-built "Fall 26" workouts: 25 yd pool,
  * warm-up step, 45 s rest after straight swims, repeats as a group of
  * [swim + lap-button rest], drills tagged as drill, breaststroke tagged as breaststroke,
- * then a cool-down step. Send-offs are not encoded — the lap-button rest lets you leave
+ * a 30 s timed rest after the last main-set block, then a cool-down step. Send-offs are not encoded — the lap-button rest lets you leave
  * on the clock. The workout description is a short set list with send-offs and pace
  * (e.g. "4×100y at CSS 1:48–1:52 on 2:10"); no HR targets are set, since in-water HR
  * is unreliable.
@@ -39,6 +39,7 @@ const SORT_STEP = 16777216;
 const CHILD_SORT_STEP = 65536;
 const REST_AFTER_STRAIGHT_SWIM_S = 45;
 const GROUP_REST_S = 30;
+const REST_BEFORE_COOLDOWN_S = 30;
 const NAME_MAX = 30;
 const OVERVIEW_MAX = 900;
 
@@ -183,7 +184,18 @@ const describe = (b) => {
 /** Unstructured notes ("About 1,000 yd total, all easy") become one easy swim of the planned yardage. */
 export function sessionBlocks(session) {
   const blocks = parseSwimNote(session.note);
-  return blocks.length ? blocks : [{ kind: "continuous", reps: 1, yards: session.yards, stroke: STROKE.free }];
+  return blocks.length ? withCooldownRest(blocks) : [{ kind: "continuous", reps: 1, yards: session.yards, stroke: STROKE.free }];
+}
+
+/** A timed rest between the last main-set block and the cool-down, unless the note already has one. */
+function withCooldownRest(blocks) {
+  const out = [];
+  blocks.forEach((b, i) => {
+    const prev = blocks[i - 1];
+    if (b.kind === "cooldown" && prev && prev.kind !== "rest") out.push({ kind: "rest", seconds: REST_BEFORE_COOLDOWN_S });
+    out.push(b);
+  });
+  return out;
 }
 
 // ── COROS payload ────────────────────────────────────────────────────────────

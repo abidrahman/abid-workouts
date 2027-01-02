@@ -88,3 +88,6 @@ Use `--dry-run` to preview the text without sending.
 ## Send to watch (only when asked)
 
 Search tools for `Coros-createSingleWorkout` / `Coros-createScheduledWorkout` and read their schemas before calling. Build each session from the plan text with the coach's adjustments: swim by yards with pace targets from the CSS zones, bike by minutes with power targets from FTP, run by minutes with HR cap 152 on easy runs. Confirm what was scheduled.
+
+- **Swims:** the MCP can't create them; use `node scripts/coros-swim.mjs <from> [to]`. Every swim gets a 30 s timed rest between the last main-set block and the cool-down (added automatically).
+- **Keiser rides:** the Keiser M3i doesn't pair with the watch or any app, so data comes from photos of the averages that flash for ~60 s after he stops pedalling for 3 s (reset: gear lever bottom→top twice while they flash). Every bike workout's notes must say when to stop and photo: end of easy rides, each hour of long rides, before/after each interval, the 20-min FTP effort. Record HR on the watch as Indoor Bike.
